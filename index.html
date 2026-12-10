@@ -205,6 +205,9 @@ form.addf{display:block;background:var(--surface);border:1px solid var(--line);b
 .ca .ab{width:auto;padding:0 10px;font-size:12px;font-weight:500}
 /* --- опросы 1–5 --- */
 .rw{font:500 16px Unbounded,Onest,sans-serif;margin:6px 0 2px}.rw.unset{font:400 14px Onest,sans-serif;color:var(--mute)}
+.ob{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.ob b{font:500 14px Unbounded,sans-serif}.ob ol{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.5}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink,#222);color:var(--bg,#fff);border-radius:12px;padding:12px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:50;font-size:14px}#toast.on{display:flex}#toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;min-height:0;padding:0 4px}
+.tabi{display:block;font-style:normal;line-height:0;margin-bottom:3px}.tabi svg{display:inline-block}
 </style>
 </head>
 <body>
@@ -251,8 +254,9 @@ function seed(){
 }
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.habits)S=seed();
+if(!S||!S.habits){S=seed();S.seen=false}
 function migrate(){
+  if(S.seen===undefined)S.seen=true;
   S.focus=S.focus||{};S.base=S.base||{};S.joy=S.joy||{};S.refl=S.refl||{};S.reflDone=S.reflDone||{};S.archR=S.archR||[];S.archT=S.archT||[];S.archN=S.archN||[];S.notes=S.notes||'';S.notesAt=S.notesAt||'';S.main=S.main||{};S.snap=S.snap||{};
   Object.keys(S.focus).forEach(k=>{if(k[0]==='q')S.focus[k]=S.focus[k].map(x=>typeof x==='string'?{id:uid(),text:x}:x).slice(0,1)});
   S.tasks.forEach(t=>{if(!t.status)t.status=t.done?'done':'todo'});
@@ -272,7 +276,7 @@ function archTask(t){const g=S.goals.find(x=>x.id===t.goal)||S.tasks.find(x=>x.i
 function autoArchive(){const old=S.tasks.filter(t=>t.status==='done'&&!t.ev&&ty(t)<Y);if(!old.length)return;old.forEach(archTask);S.tasks=S.tasks.filter(t=>!old.includes(t))}
 migrate();
 function save(){try{autoArchive();S.snap=S.snap||{};S.snap[iso(mon(new Date()))]=gAvg(g=>(g.end||'').slice(0,4)===String(Y));localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-let tab='today',cur=iso(new Date());
+let tab=(()=>{try{const t=localStorage.getItem('ritm-tab');return ['today','cal','board','goals','base','stats'].includes(t)?t:'today'}catch(e){return 'today'}})(),cur=iso(new Date());
 
 function streak(h){if(pw(h)<7)return wstreak(h);let d=new Date();if(!h.days[iso(d)])d=addDays(d,-1);let n=0;while(h.days[iso(d)]){n++;d=addDays(d,-1)}return n}
 function best(h){let b=0,c=0,p=null;for(const k of Object.keys(h.days).sort()){c=(p&&iso(addDays(p,1))===k)?c+1:1;p=parse(k);b=Math.max(b,c)}return b}
@@ -475,7 +479,7 @@ const TOP='<div class="topbar"><button data-a="set" aria-label="Настройк
 function viewSettings(){return `<div class="head"><div class="t"><h1>Настройки</h1><div class="sub">Life.OS</div></div></div>
   <div class="set"><button data-a="arch">Архив<small>Рефлексии, радости, заметки и выполненные задачи</small></button><button data-a="notes">Инсайты и заметки<small>Наблюдения о себе и о мире</small></button></div>
   <h2>Данные</h2>
-  ${confirmWipe?`<div class="verdict bad"><b>Стереть всё?</b><div>Все привычки, задачи, цели, отметки, архив и заметки будут удалены без возможности восстановления.</div></div><div class="mb"><button data-a="wipe" data-id="no">Отмена</button><button class="btn" data-a="wipe" data-id="yes">Да, стереть всё</button></div>`:`<div class="set"><button data-a="wipe" data-id="ask">Обнулить всю статистику<small>Чистое приложение без привычек, задач и отметок</small></button><button data-a="demo">Загрузить пример<small>Демонстрационные данные</small></button></div>`}`}
+  ${confirmWipe?`<div class="verdict bad"><b>Стереть всё?</b><div>Все привычки, задачи, цели, отметки, архив и заметки будут удалены без возможности восстановления.</div></div><div class="mb"><button data-a="wipe" data-id="no">Отмена</button><button class="btn" data-a="wipe" data-id="yes">Да, стереть всё</button></div>`:`<div class="set"><button data-a="wipe" data-id="ask">Обнулить всю статистику<small>Чистое приложение без привычек, задач и отметок</small></button><button data-a="exp">Сохранить копию данных<small>Файл с резервной копией всего приложения</small></button><button data-a="imp">Загрузить копию данных<small>Восстановить из файла</small></button><button data-a="demo">Загрузить пример<small>Демонстрационные данные</small></button></div>`}`}
 function viewMap(){
   const gr=(g,n)=>{const c=gcur(g);return `<div class="row sm ${c>=g.target?'done':''}"><span class="num">${n}</span><button class="chk" data-a="gt" data-id="${g.id}" aria-label="Отметить цель">✓</button><span class="n">${esc(g.name)}${g.target>1?` · ${c}/${g.target}`:''}</span><button class="x" data-a="dg" data-id="${g.id}" aria-label="Удалить цель">×</button></div>`};
   const mtr=(t,n)=>`<div class="row sm ${t.done?'done':''}"><span class="num">${n}</span><button class="chk" data-a="t" data-id="${t.id}" aria-label="Отметить задачу">✓</button><span class="n">${esc(t.text)}</span><button class="x" data-a="dt" data-id="${t.id}" aria-label="Удалить задачу">×</button></div>`;
@@ -496,20 +500,22 @@ function viewToday(){
   const d=parse(cur),isT=cur===iso(new Date());
   const label=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
   const n=S.habits.length,done=S.habits.filter(h=>h.days[cur]).length,pct=n?Math.round(done/n*100):0;
+  const hr=new Date().getHours(),hi=hr<5?'Доброй ночи':hr<12?'Доброе утро':hr<18?'Добрый день':'Добрый вечер',left=n-done,msg=!n?'Добавьте первую привычку: форма сразу под списком':left===0?'Все привычки выполнены. Отличный день! 🎉':left===1?'Осталась всего одна привычка':hr>=19&&left>1?'Вечер. Ещё не отмечено привычек: '+left:'Привычки: '+done+' из '+n+(done?', так держать':', начните с самой простой');
   const C=2*Math.PI*34,tasks=S.tasks.filter(t=>t.date===cur).sort(byTime);
-  return topCard()+`<div class="head"><div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--cell)" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--done)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><b>${pct}%</b></div>
-  <div class="t"><h1>${label}</h1><div class="sub">${n?`Привычки: ${done} из ${n}`:'Добавьте первую привычку'}</div></div></div>
+  return (S.seen?'':onb())+topCard()+`<div class="head"><div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--cell)" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--done)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><b>${pct}%</b></div>
+  <div class="t"><div class="sub">${isT?hi+'!':'Просмотр другого дня'}</div><h1>${label}</h1><div class="sub">${msg}</div></div></div>
   <div class="nav"><button data-a="day" data-id="-1" aria-label="Предыдущий день">‹ Назад</button><button data-a="day" data-id="1" aria-label="Следующий день">Вперёд ›</button>${isT?'':'<button data-a="today">Сегодня</button>'}</div>
   <h2>Привычки</h2>
-  ${S.habits.map(h=>{const s=streak(h);return `<div class="row ${h.days[cur]?'on':''}"><button class="chk" data-a="h" data-id="${h.id}" aria-label="Отметить: ${esc(h.name)}">✓</button><span class="n">${esc(h.name)}</span><button class="pw" data-a="pw" data-id="${h.id}" aria-label="Изменить число раз в неделю">${wcount(h,mon(parse(cur)))}/${pw(h)} в нед.</button>${s?`<span class="streak">${s} ${pw(h)<7?'нед.':'дн.'}</span>`:''}<button class="x" data-a="dh" data-id="${h.id}" aria-label="Удалить привычку">×</button></div>`}).join('')||'<div class="empty">Пока пусто. Начните с одной простой привычки.</div>'}
-  
-  
+  ${S.habits.map(h=>{const s=streak(h);return `<div class="row ${h.days[cur]?'on':''}"><button class="chk" data-a="h" data-id="${h.id}" aria-label="Отметить: ${esc(h.name)}">✓</button><span class="n">${esc(h.name)}</span><button class="pw" data-a="pw" data-id="${h.id}" aria-label="Изменить число раз в неделю">${wcount(h,mon(parse(cur)))}/${pw(h)} в нед.</button>${s?`<span class="streak">🔥 ${s} ${pw(h)<7?'нед.':'дн.'}</span>`:''}<button class="x" data-a="dh" data-id="${h.id}" aria-label="Удалить привычку">×</button></div>`}).join('')||'<div class="empty">Пока пусто. Начните с одной простой привычки.</div>'}
+  ${fHabit()}
   <h2>Задачи дня</h2>
   ${tasks.map(t=>`<div class="row ${t.done?'done':''}" style="border-left:4px solid ${SC[t.sp]||'var(--line)'}"><button class="chk" data-a="t" data-id="${t.id}" aria-label="Отметить задачу">✓</button><span class="n">${tmr(t)}${esc(t.text)}</span><button class="x" data-a="dt" data-id="${t.id}" aria-label="Удалить задачу">×</button></div>`).join('')||'<div class="empty">На этот день задач нет.</div>'}
   ${taskForm}
-  <h2>Радости дня</h2>${joyBlock()}
-  ${fHabit()}`;
+  <h2>Радости дня</h2>${joyBlock()}`;
 }
+function onb(){return `<div class="ob"><b>Добро пожаловать в Life.OS</b><ol><li><b>Сегодня</b>: отмечайте привычки и задачи дня</li><li><b>Календарь и Канбан</b>: планируйте дела и двигайте карточки</li><li><b>Цели</b>: цели кварталов и задачи месяцев</li><li><b>Забота</b>: оценки сна, питания, активности и рефлексия</li><li><b>Планёрка</b>: статистика и достижения</li></ol><div class="sub">Данные хранятся только на этом телефоне. Копию можно сохранить в Настройках.</div><button class="btn" data-a="seen" style="width:100%;margin-top:8px">Понятно, начинаем</button></div>`}
+function achHTML(){if(!S.habits.length)return '';const tp=S.habits.map(h=>[h,count(h,7)]).sort((a,b)=>b[1]-a[1])[0];
+  return `<h2>Достижения</h2>${tp[1]?`<div class="sub">Лучшая привычка недели: ${esc(tp[0].name)} (${tp[1]} из 7)</div>`:''}${S.habits.map(h=>{const b=best(h),lv=[[7,'🥉'],[30,'🥈'],[100,'🥇']],m=lv.filter(x=>b>=x[0]).pop(),nx=lv.find(x=>b<x[0]);return `<div class="row"><span class="n">${m?m[1]:'⚪'} ${esc(h.name)}</span><span class="sub">лучшая серия ${b}${nx?', до '+nx[1]+' ещё '+(nx[0]-b):''}</span></div>`}).join('')}`}
 function viewStats(){
   const n=S.habits.length;
   const days=[...Array(7)].map((_,i)=>addDays(new Date(),i-6));
@@ -524,6 +530,7 @@ function viewStats(){
   return `<div class="head"><div class="t"><h1>Планёрка</h1><div class="sub">Что получается, а что просело</div></div></div>
   <div class="stats"><div class="stat"><b>${wp}%</b><span>привычек за неделю</span></div><div class="stat"><b>${bs}</b><span>лучшая серия, дней</span></div><div class="stat"><b>${tdone}</b><span>задач закрыто за неделю</span></div></div>
   ${tip?`<div class="tip">${tip}</div>`:''}
+  ${achHTML()}
   
   
   
@@ -537,20 +544,29 @@ function viewStats(){
   ${winsHTML()}${insightsHTML()}${planBottom()}
   `;
 }
+const TI=Object.fromEntries(Object.entries({today:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',board:'<rect x="4" y="4" width="4.5" height="16" rx="1"/><rect x="10" y="4" width="4.5" height="10" rx="1"/><rect x="16" y="4" width="4" height="13" rx="1"/>',goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>',base:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.600-7 10-7 10z"/>',stats:'<path d="M5 20V11M12 20V5M19 20v-7"/>'}).map(([k,v])=>[k,`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>`]));
 function render(){
   $('#app').innerHTML=TOP+(setOn?(notesOn?viewNotes():arch?viewArchive():viewSettings()):({today:viewToday,cal:viewCal,board:viewBoard,goals:viewMap,stats:viewStats,base:viewBase})[tab]());
-    $('#tabs').innerHTML=[['today','Сегодня'],['cal','Календарь'],['board','Канбан'],['goals','Цели'],['base','Забота'],['stats','Планёрка']].map(([k,v])=>`<button data-a="tab" data-id="${k}" class="${tab===k?'a':''}">${v}</button>`).join('');
+    $('#tabs').innerHTML=[['today',TI.today,'Сегодня'],['cal',TI.cal,'Календарь'],['board',TI.board,'Канбан'],['goals',TI.goals,'Цели'],['base',TI.base,'Забота'],['stats',TI.stats,'Планёрка']].map(([k,i,v])=>`<button data-a="tab" data-id="${k}" class="${tab===k?'a':''}"><i class="tabi">${i}</i>${v}</button>`).join('');
 }
+const toastEl=document.createElement('div');toastEl.id='toast';document.body.appendChild(toastEl);let toastT;
+function toast(m,undo){toastEl.innerHTML='<span></span>'+(undo?'<button>Отменить</button>':'');toastEl.firstChild.textContent=m;toastEl.className='on';if(undo)toastEl.querySelector('button').onclick=()=>{undo();toastEl.className=''};clearTimeout(toastT);toastT=setTimeout(()=>toastEl.className='',6000)}
+async function expData(){const n='life-os-'+iso(new Date())+'.json',f=new File([JSON.stringify(S)],n,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});return}}catch(e){if(e.name==='AbortError')return}
+  const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=n;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Копия сохранена')}
+const impf=document.createElement('input');impf.type='file';impf.accept='.json,application/json';impf.hidden=true;document.body.appendChild(impf);
+impf.onchange=()=>{const f=impf.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||!Array.isArray(o.habits)||!Array.isArray(o.tasks))throw 0;if(!confirm('Заменить текущие данные копией из файла?'))return;S=o;migrate();save();render();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}});impf.value=''};
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;
   const a=el.dataset.a,id=el.dataset.id;
-  if(a==='tab'){tab=id;setOn=arch=notesOn=false;window.scrollTo(0,0)}
+  const DEL=['dh','dt','dg','dn'].includes(a),bef=DEL?JSON.stringify(S):null;
+  if(a==='tab'){tab=id;try{localStorage.setItem('ritm-tab',id)}catch(e){}setOn=arch=notesOn=false;window.scrollTo(0,0)}
   else if(a==='set'){setOn=!setOn;arch=notesOn=false;window.scrollTo(0,0)}
   else if(a==='pgv')pgv=id;
   else if(a==='qv')qv=id;
   else if(a==='day')cur=iso(addDays(parse(cur),+id));
   else if(a==='today')cur=iso(new Date());
-  else if(a==='h'){const h=S.habits.find(x=>x.id===id);if(h.days[cur])delete h.days[cur];else h.days[cur]=1}
+  else if(a==='h'){const h=S.habits.find(x=>x.id===id);if(h.days[cur])delete h.days[cur];else{h.days[cur]=1;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}}
   else if(a==='dh'){S.goals.forEach(g=>{if(g.habit===id){g.cur=gcur(g);g.habit=null}});S.habits=S.habits.filter(x=>x.id!==id)}
   else if(a==='t'){snap();const t=S.tasks.find(x=>x.id===id);t.done=!t.done;t.status=t.done?'done':(t.date?'planned':'todo')}
   else if(a==='pick')cur=id;
@@ -566,6 +582,9 @@ document.addEventListener('click',e=>{
   else if(a==='undo'){if(undoStack.length){const u=JSON.parse(undoStack.pop());S.tasks=u.t;S.archT=u.a}}
   else if(a==='nsave'){const t=document.querySelector('textarea[data-notes]'),v=t?t.value.trim():'';if(v){S.archN.push({id:uid(),date:iso(new Date()),text:v});S.notes=''}}
   else if(a==='dn'){S.archN=S.archN.filter(x=>x.id!==id)}
+  else if(a==='seen')S.seen=true;
+  else if(a==='exp')expData();
+  else if(a==='imp')impf.click();
   else if(a==='arc'){snap();const t=S.tasks.find(x=>x.id===id);if(t&&t.status==='done'){archTask(t);S.tasks=S.tasks.filter(x=>x!==t)}}
   else if(a==='arch'){arch=!arch;notesOn=false;window.scrollTo(0,0)}
   else if(a==='notes'){notesOn=!notesOn;arch=false;window.scrollTo(0,0)}
@@ -579,7 +598,7 @@ document.addEventListener('click',e=>{
   else if(a==='df'){const k=fkey(id),f=(S.focus[k]||[]).splice(+el.dataset.i,1)[0];if(f&&f.id)S.tasks=S.tasks.filter(t=>t.fid!==f.id)}
   else if(a==='demo'){S=seed();migrate();undoStack=[]}
   else if(a==='wipe'){if(id==='ask')confirmWipe=true;else if(id==='no')confirmWipe=false;else{S=empty();migrate();undoStack=[];confirmWipe=false;boardY=Y}}
-  save();render();if(toEnd){toEnd=false;window.scrollTo(0,document.body.scrollHeight)}
+  save();render();if(DEL)toast('Удалено',()=>{S=JSON.parse(bef);save();render()});if(toEnd){toEnd=false;const hf=document.querySelector('form[data-f=h]');if(hf)hf.scrollIntoView()}
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
@@ -613,7 +632,7 @@ document.addEventListener('change',e=>{const s=e.target;if(s.name==='h'&&s.form)
 let sw=null;
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c||e.target.closest('button'))return;sw={c,x:e.clientX,dx:0}});
 document.addEventListener('pointermove',e=>{if(!sw)return;sw.dx=Math.min(0,e.clientX-sw.x);sw.c.style.transform=`translateX(${sw.dx}px)`});
-const swEnd=()=>{if(!sw)return;const{c,dx}=sw;sw=null;if(dx<-90){snap();S.tasks=S.tasks.filter(t=>t.id!==c.dataset.id);save();render()}else c.style.transform=''};
+const swEnd=()=>{if(!sw)return;const{c,dx}=sw;sw=null;if(dx<-90){const bef=JSON.stringify(S);snap();S.tasks=S.tasks.filter(t=>t.id!==c.dataset.id);save();render();toast('Удалено',()=>{S=JSON.parse(bef);save();render()})}else c.style.transform=''};
 document.addEventListener('pointerup',swEnd);document.addEventListener('pointercancel',swEnd);
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input,textarea,select'))document.body.classList.add('kb')});
 document.addEventListener('focusout',()=>document.body.classList.remove('kb'));
