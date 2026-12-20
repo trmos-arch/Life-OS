@@ -248,6 +248,25 @@ form.addf{display:block;background:var(--surface);border:1px solid var(--line);b
 .ktop .plus{width:52px;height:52px;font-size:30px;background:var(--ye);color:#222;transform:translateY(8px)}
 .row[data-hid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.row.dragging{opacity:.3}.row.over{box-shadow:0 0 0 2px var(--ye)}
 .tabi{display:block;font-style:normal;line-height:0;margin-bottom:3px}.tabi svg{display:inline-block}
+
+/* --- версия для компьютера --- */
+@media (hover:hover) and (min-width:900px){
+body{padding-left:210px;padding-bottom:24px}
+main{max-width:980px;padding:28px 32px}
+.tabs{top:0;bottom:0;right:auto;width:210px;flex-direction:column;justify-content:flex-start;gap:4px;border-top:0;border-right:1px solid var(--line);padding:24px 12px}
+.tabs button{max-width:none;flex:none;display:flex;align-items:center;gap:12px;font-size:14px;padding:12px 14px;text-align:left}
+.tabs button:hover:not(.a){background:var(--cell)}
+.tabi{margin:0}
+.pop{left:50%;right:auto;width:min(560px,calc(100vw - 260px));transform:translateX(-50%)}
+.sheet{left:210px}
+#toast{left:calc(50% + 105px);right:auto;width:min(480px,70vw);transform:translateX(-50%);bottom:24px}
+.fab{right:32px;bottom:32px}
+.board{margin:0;padding:0 0 8px;scroll-snap-type:none}
+.kc{flex:1 1 0;max-width:none}
+.row:hover,.card:hover{border-color:var(--mute)}
+.card{cursor:grab}
+}
+.kbd{font-size:12px;color:var(--mute);margin-top:10px}
 </style>
 </head>
 <body>
@@ -320,7 +339,7 @@ function migrate(){
 function archTask(t){const g=S.goals.find(x=>x.id===t.goal)||S.tasks.find(x=>x.id===t.goal);S.archT.push({id:t.id,text:t.text,year:ty(t),date:t.date||'',goal:g?(g.name||g.text):'',mo:t.mo==null?null:t.mo,at:iso(new Date())})}
 function autoArchive(){const old=S.tasks.filter(t=>t.status==='done'&&!t.ev&&ty(t)<Y);if(!old.length)return;old.forEach(archTask);S.tasks=S.tasks.filter(t=>!old.includes(t))}
 migrate();
-function save(){try{autoArchive();S.snap=S.snap||{};S.snap[iso(mon(new Date()))]=gAvg(g=>(g.end||'').slice(0,4)===String(Y));localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{autoArchive();S.snap=S.snap||{};S.snap[iso(mon(new Date()))]=gAvg(g=>(g.end||'').slice(0,4)===String(Y));S.mt=Date.now();localStorage.setItem(KEY,JSON.stringify(S));syncSoon()}catch(e){saveErr()}}
 let tab=(()=>{try{const t=localStorage.getItem('ritm-tab');return ['today','cal','board','goals','base','stats','notes'].includes(t)?t:'today'}catch(e){return 'today'}})(),cur=iso(new Date());
 
 function streak(h){if(pw(h)<7)return wstreak(h);let d=new Date();if(!h.days[iso(d)])d=addDays(d,-1);let n=0;while(h.days[iso(d)]){n++;d=addDays(d,-1)}return n}
@@ -618,7 +637,7 @@ function planBottom(){let H,G,L;
 const empty=()=>({habits:[],tasks:[],goals:[],focus:{},base:{},joy:{},refl:{},reflDone:{},archR:[],archT:[],archN:[],nts:[],folders:[],archJ:[],archH:[],bdays:[],lists:[],warned:{},notes:'',notesAt:'',main:{},snap:{},v:9});
 const TOP='<div class="topbar"><button data-a="set" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>';
 function viewSettings(){return `<div class="head"><div class="t"><h1>Настройки</h1><div class="sub">Life.OS</div></div></div>
-  <h2>Данные</h2>
+  <h2>Напоминания</h2>${ntUI()}<h2>Синхронизация</h2>${syncUI()}<h2>Данные</h2>
   ${confirmWipe?`<div class="verdict bad"><b>Стереть всё?</b><div>Все привычки, задачи, цели, отметки, архив и заметки будут удалены без возможности восстановления.</div></div><div class="mb"><button data-a="wipe" data-id="no">Отмена</button><button class="btn" data-a="wipe" data-id="yes">Да, стереть всё</button></div>`:`<div class="set"><button data-a="wipe" data-id="ask">Обнулить всю статистику<small>Чистое приложение без привычек, задач и отметок</small></button><button data-a="exp">Сохранить копию данных<small>Файл с резервной копией всего приложения</small></button><button data-a="imp">Загрузить копию данных<small>Восстановить из файла</small></button></div>`}`}
 let gtNow=false;function showGT(){if(!S.tipG){S.tipG=true;gtNow=true;save()}return gtNow}
 function viewMap(){const YY=gy||Y,Q=gq||(YY===Y?curQ:1),inY=g=>(g.end||'').slice(0,4)===String(YY),QM=['январь – март','апрель – июнь','июль – сентябрь','октябрь – декабрь'];
@@ -684,12 +703,13 @@ async function expData(){S.bkAt=iso(new Date());save();const n='life-os-'+iso(ne
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});return}}catch(e){if(e.name==='AbortError')return}
   const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=n;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Копия сохранена')}
 const impf=document.createElement('input');impf.type='file';impf.accept='.json,application/json';impf.hidden=true;document.body.appendChild(impf);
-impf.onchange=()=>{const f=impf.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||!Array.isArray(o.habits)||!Array.isArray(o.tasks))throw 0;if(!confirm('Заменить текущие данные копией из файла?'))return;S=o;migrate();save();render();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}});impf.value=''};
+impf.onchange=()=>{const f=impf.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||!Array.isArray(o.habits)||!Array.isArray(o.tasks))throw 0;if(!confirm('Заменить текущие данные копией из файла?'))return;try{localStorage.setItem('ritm-prev',JSON.stringify(S))}catch(e){}S=o;migrate();save();render();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}});impf.value=''};
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;
   const a=el.dataset.a,id=el.dataset.id;
   if(a&&a.startsWith('fp')){fpAct(a,el);return}
   if(a&&a.startsWith('br')){brAct(a);return}
+  if(a&&a.startsWith('syn-')){synAct(a);return}
   if(a==='hx'){S.hints=S.hints||{};S.hints[id]=1;save();document.getElementById('hintbox').innerHTML='';return}
   const DEL=['dh','dt','dg','dn','db','ldl'].includes(a),bef=DEL?JSON.stringify(S):null;
   if(a==='tab'){qedit=null;addH=addC=addT=false;tab=id;try{localStorage.setItem('ritm-tab',id)}catch(e){}setOn=arch=notesOn=false;window.scrollTo(0,0)}
@@ -883,6 +903,87 @@ function bkCheck(){const T=iso(new Date());S.bkAt=S.bkAt||T;bkOn=!!S.seen&&Math.
 function dayRoll(){const t=iso(new Date());if(t===lastToday)return;if(t.slice(0,4)!==String(Y)){location.reload();return}if(cur===lastToday){cur=t;calM=t.slice(0,8)+'01'}lastToday=t;bkCheck();render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayRoll()});window.addEventListener('focus',dayRoll);window.addEventListener('pageshow',dayRoll);setInterval(dayRoll,30000);
 {const _r=render;render=function(){_r();setTimeout(showHint,400)};setTimeout(showHint,2600)}
+
+/* ===== синхронизация (приватный GitHub Gist), копии, десктоп ===== */
+var SK='ritm-sync',cfg=(function(){try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}})(),syT=null,syBusy=false,syApplying=false,syMsg='',syLast=0,errT=0;
+function cfgSave(){try{localStorage.setItem(SK,JSON.stringify(cfg))}catch(e){}}
+function saveErr(){if(Date.now()-errT<30000)return;errT=Date.now();try{toast('Не удалось сохранить: память браузера переполнена или закрыта. Сделайте копию в Настройках.')}catch(e){}}
+function gh(p,o){o=o||{};return fetch('https://api.github.com'+p,Object.assign({},o,{headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}})).then(function(r){if(!r.ok)throw new Error(String(r.status));return r.json()})}
+async function gistRead(){const g=await gh('/gists/'+cfg.gid),f=g.files&&g.files['life-os.json'];if(!f)return null;const t=f.truncated?await (await fetch(f.raw_url)).text():f.content;return t?JSON.parse(t):null}
+async function gistPush(){const body=JSON.stringify({files:{'life-os.json':{content:JSON.stringify(S)}}});await gh('/gists/'+cfg.gid,{method:'PATCH',body});cfg.base=S.mt||0;cfgSave();setBase()}
+function applyRemote(R){if(!R||!Array.isArray(R.habits)||!Array.isArray(R.tasks))return;syApplying=true;try{try{localStorage.setItem('ritm-prev',JSON.stringify(S))}catch(e){}S=R;migrate();localStorage.setItem(KEY,JSON.stringify(S));cfg.base=S.mt||0;cfgSave();setBase()}finally{syApplying=false}render();toast('Данные обновлены с другого устройства')}
+function syncSoon(){if(!cfg.gid||syApplying)return;clearTimeout(syT);syT=setTimeout(function(){sync()},4000)}
+async function sync(manual){if(!cfg.gid||syBusy)return;if(!navigator.onLine){if(manual)toast('Нет интернета');return}
+  const ae=document.activeElement,typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);syBusy=true;
+  try{const R=await gistRead(),rm=R&&R.mt||0,base=cfg.base||0,lm=S.mt||0;
+    if(R&&rm>base&&lm>base&&getBase()){try{localStorage.setItem('ritm-conflict',JSON.stringify(R))}catch(e){}mergeIn(R);await gistPush()}
+    else if(R&&rm>base&&lm>base){const keep=confirm('Данные менялись на двух устройствах.\nOK — оставить версию с этого устройства.\nОтмена — взять версию из облака.\n(Вторая версия сохранится как резервная.)');
+      try{localStorage.setItem('ritm-conflict',JSON.stringify(keep?R:S))}catch(e){}
+      if(keep)await gistPush();else applyRemote(R)}
+    else if(R&&rm>base){if(!typing)applyRemote(R)}
+    else if(lm>base||!R)await gistPush();
+    syLast=Date.now();syMsg='';if(manual)toast('Синхронизировано')}
+  catch(e){syMsg=e.message==='401'?'Токен не подошёл. Подключите заново.':'Нет связи, повторю позже';if(manual)toast(syMsg)}
+  finally{syBusy=false;if(setOn)render()}}
+function syncUI(){const hm=syLast?new Date(syLast).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'ещё не было';
+  if(cfg.gid)return `<div class="set"><button data-a="syn-now">Синхронизировать сейчас<small>${syMsg?esc(syMsg):'Включена · последняя: '+hm}</small></button><button data-a="syn-code">Показать код для другого устройства<small>Не передавайте его другим: в нём ключ доступа</small></button><button data-a="syn-off">Отключить синхронизацию<small>Данные на этом устройстве останутся</small></button></div>`;
+  return `<div class="set"><button data-a="syn-on">Включить синхронизацию<small>Нужен бесплатный аккаунт GitHub и токен с правом gist (инструкция в README)</small></button><button data-a="syn-join">У меня уже есть код с другого устройства<small>Подключить этот телефон или компьютер</small></button></div>`}
+async function synAct(a){try{
+  if(a==='syn-on'){const t=(prompt('Вставьте токен GitHub (право только gist):')||'').trim();if(!t)return;cfg={token:t};const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:'Life.OS sync',public:false,files:{'life-os.json':{content:JSON.stringify(S)}}})});cfg.gid=g.id;cfg.base=S.mt||0;cfgSave();setBase();prompt('Скопируйте этот код и вставьте на втором устройстве:',btoa(cfg.token+'|'+cfg.gid));toast('Синхронизация включена');render()}
+  else if(a==='syn-code'){prompt('Код для второго устройства:',btoa(cfg.token+'|'+cfg.gid))}
+  else if(a==='syn-join'){const c=(prompt('Вставьте код с другого устройства:')||'').trim();if(!c)return;const p=atob(c).split('|');if(p.length!==2)throw new Error('bad');cfg={token:p[0],gid:p[1]};const R=await gistRead();if(R&&confirm('Заменить данные на этом устройстве данными из облака?\n(Текущие сохранятся как резервная копия.)')){applyRemote(R)}else{cfg.base=R?R.mt||0:0}cfgSave();render()}
+  else if(a==='syn-ntf'){if(nt.on)nt.on=false;else if('Notification' in window)nt.on=(await Notification.requestPermission())==='granted';else toast('Этот браузер не поддерживает уведомления');if(!nt.on&&'Notification' in window&&Notification.permission==='denied')toast('Уведомления запрещены в настройках браузера');ntSave();render()}
+  else if(a==='syn-lead'){const L=[0,10,30];nt.lead=L[(L.indexOf(nt.lead==null?10:nt.lead)+1)%3];ntSave();render()}
+  else if(a==='syn-eve'){const L=['','19:00','20:00','21:00'];nt.eve=L[(L.indexOf(nt.eve||'')+1)%4];ntSave();render()}
+  else if(a==='syn-now')sync(true);
+  else if(a==='syn-off'){if(confirm('Отключить синхронизацию на этом устройстве?')){cfg={};cfgSave();render()}}
+}catch(e){cfg=cfg.gid?cfg:{};toast(e.message==='401'||e.message==='404'?'Токен или код не подошёл':'Не получилось. Проверьте код и интернет.')}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-syLast>20000)sync()});
+window.addEventListener('online',function(){sync()});setInterval(function(){if(!document.hidden)sync()},90000);setTimeout(function(){sync()},1500);
+/* несколько вкладок / окон: подхватываем изменения друг друга */
+window.addEventListener('storage',function(e){if(e.key!==KEY||!e.newValue)return;const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;try{const o=JSON.parse(e.newValue);if(o&&o.habits){S=o;migrate();render()}}catch(_){}});
+/* не даём браузеру стереть данные; на повторном запуске пропускаем заставку */
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+try{if(sessionStorage.getItem('ls')){const sp=document.getElementById('splash');if(sp)sp.remove()}else sessionStorage.setItem('ls','1')}catch(e){}
+/* горячие клавиши на компьютере: 1–6 вкладки, N добавить, Ctrl+Z отменить */
+document.addEventListener('keydown',function(e){const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){const u=document.querySelector('[data-a="undo"]');if(u){e.preventDefault();u.click()}return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;const T=['today','cal','board','goals','base','stats'],i=+e.key;
+  if(i>=1&&i<=6){const b=document.querySelector('[data-a="tab"][data-id="'+T[i-1]+'"]');if(b)b.click()}
+  else if(e.key==='n'||e.key==='т'){const b=document.querySelector('.fab,.ktop .plus,.hh .plus');if(b){e.preventDefault();b.click()}}});
+
+/* ===== автослияние правок с двух устройств (трёхстороннее) ===== */
+function getBase(){try{return JSON.parse(localStorage.getItem('ritm-base'))}catch(e){return null}}
+function setBase(){try{localStorage.setItem('ritm-base',JSON.stringify(S))}catch(e){}}
+function jeq(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function isObj(x){return x&&typeof x==='object'&&!Array.isArray(x)}
+function idArr(a){return Array.isArray(a)&&a.length>0&&a.every(function(x){return isObj(x)&&x.id!=null})}
+function merge3(b,l,r){
+  if(jeq(l,r))return l;if(jeq(b,l))return r;if(jeq(b,r))return l;
+  if(l===undefined)return r;if(r===undefined)return l;
+  if(isObj(l)&&isObj(r)){const o={},bb=isObj(b)?b:{};new Set(Object.keys(l).concat(Object.keys(r))).forEach(function(k){const v=merge3(bb[k],l[k],r[k]);if(v!==undefined)o[k]=v});return o}
+  if(Array.isArray(l)&&Array.isArray(r)&&(idArr(l)||idArr(r)||(!l.length&&idArr(r)))){
+    const bm={},lm={},rm={};(Array.isArray(b)?b:[]).forEach(function(x){if(x&&x.id!=null)bm[x.id]=x});l.forEach(function(x){lm[x.id]=x});r.forEach(function(x){rm[x.id]=x});
+    const ids=l.map(function(x){return x.id}).concat(r.filter(function(x){return !(x.id in lm)}).map(function(x){return x.id})),out=[];
+    ids.forEach(function(id){const v=merge3(bm[id],lm[id],rm[id]);if(v!==undefined)out.push(v)});return out}
+  return l}
+function mergeIn(R){syApplying=true;try{try{localStorage.setItem('ritm-prev',JSON.stringify(S))}catch(e){}S=merge3(getBase(),S,R);migrate();S.mt=Date.now();localStorage.setItem(KEY,JSON.stringify(S));cfg.base=S.mt;cfgSave()}finally{syApplying=false}render();toast('Изменения с двух устройств объединены')}
+/* ===== напоминания (работают, пока приложение открыто, в том числе в фоне) ===== */
+var NK='ritm-ntf',nt=(function(){try{return JSON.parse(localStorage.getItem(NK))||{}}catch(e){return{}}})();
+function ntSave(){try{localStorage.setItem(NK,JSON.stringify(nt))}catch(e){}}
+function ntShow(t,b,tag){const o={body:b,icon:'icon-192.png',tag:tag};if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){return r.showNotification(t,o)}).catch(function(){try{new Notification(t,o)}catch(e){}});else{try{new Notification(t,o)}catch(e){}}}
+function ntTick(){if(!nt.on||!('Notification' in window)||Notification.permission!=='granted')return;
+  const now=new Date(),T=iso(now),hm=now.getHours()*60+now.getMinutes(),lead=nt.lead==null?10:nt.lead;nt.f=nt.f||{};Object.keys(nt.f).forEach(function(k){if(k.slice(0,10)!==T)delete nt.f[k]});
+  S.tasks.forEach(function(t){if(t.date!==T||!t.time||t.done||t.rep)return;const p=t.time.split(':').map(Number),at=p[0]*60+p[1],k=T+'t'+t.id;
+    if(!nt.f[k]&&hm>=at-lead&&hm<=at+30){nt.f[k]=1;ntShow(t.ev?'Событие':'Задача',t.text+(hm<at?' · через '+(at-hm)+' мин':' · сейчас'),k)}});
+  if(nt.eve){const p=nt.eve.split(':').map(Number),k=T+'eve';
+    if(!nt.f[k]&&hm>=p[0]*60+p[1]&&hm<p[0]*60+p[1]+120){nt.f[k]=1;const left=S.habits.filter(function(x){return !x.days[T]&&!(x.end&&x.end<T)});
+      if(left.length)ntShow('Привычки на сегодня','Не отмечено: '+left.slice(0,4).map(function(x){return x.name}).join(', ')+(left.length>4?' и ещё '+(left.length-4):''),k)}}
+  ntSave()}
+function ntUI(){const ok='Notification' in window,on=ok&&nt.on&&Notification.permission==='granted',L=nt.lead==null?10:nt.lead;
+  if(!ok)return '<div class="set"><button disabled>Уведомления недоступны<small>На iPhone нужен iOS 16.4+ и установка приложения на экран «Домой»</small></button></div>';
+  return `<div class="set"><button data-a="syn-ntf">Напоминания: ${on?'включены':'выключены'}<small>О задачах и событиях со временем, а также вечером о неотмеченных привычках</small></button>${on?`<button data-a="syn-lead">За сколько напоминать о задаче: ${L?L+' мин':'в момент начала'}<small>Нажмите, чтобы сменить</small></button><button data-a="syn-eve">Вечернее напоминание о привычках: ${nt.eve||'выключено'}<small>Нажмите, чтобы сменить время</small></button><div class="kbd">Напоминания приходят, пока приложение открыто или работает в фоне. Закрытое приложение без сервера уведомить не может.</div>`:''}</div>`}
+setInterval(ntTick,30000);setTimeout(ntTick,3000);document.addEventListener('visibilitychange',function(){if(!document.hidden)ntTick()});
 bkCheck();
 {const go=new URLSearchParams(location.search).get('go');if(go==='notes')tab='notes';else if(['today','cal','board','goals','base','stats'].includes(go))tab=go}
 render();
