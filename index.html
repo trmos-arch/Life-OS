@@ -247,26 +247,89 @@ form.addf{display:block;background:var(--surface);border:1px solid var(--line);b
 .plus.y{background:var(--ye);color:#222;flex:none}.hh .plus{width:40px;height:40px;font-size:26px}
 .ktop .plus{width:52px;height:52px;font-size:30px;background:var(--ye);color:#222;transform:translateY(8px)}
 .row[data-hid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.row.dragging{opacity:.3}.row.over{box-shadow:0 0 0 2px var(--ye)}
-.tabi{display:block;font-style:normal;line-height:0;margin-bottom:3px}.tabi svg{display:inline-block}
-
-/* --- версия для компьютера --- */
-@media (hover:hover) and (min-width:900px){
-body{padding-left:210px;padding-bottom:24px}
-main{max-width:980px;padding:28px 32px}
-.tabs{top:0;bottom:0;right:auto;width:210px;flex-direction:column;justify-content:flex-start;gap:4px;border-top:0;border-right:1px solid var(--line);padding:24px 12px}
-.tabs button{max-width:none;flex:none;display:flex;align-items:center;gap:12px;font-size:14px;padding:12px 14px;text-align:left}
-.tabs button:hover:not(.a){background:var(--cell)}
-.tabi{margin:0}
-.pop{left:50%;right:auto;width:min(560px,calc(100vw - 260px));transform:translateX(-50%)}
-.sheet{left:210px}
-#toast{left:calc(50% + 105px);right:auto;width:min(480px,70vw);transform:translateX(-50%);bottom:24px}
-.fab{right:32px;bottom:32px}
-.board{margin:0;padding:0 0 8px;scroll-snap-type:none}
-.kc{flex:1 1 0;max-width:none}
-.row:hover,.card:hover{border-color:var(--mute)}
-.card{cursor:grab}
+.hgrp{background:rgba(128,128,128,.12);border:1px solid var(--line);border-radius:16px;padding:8px;margin:8px 0}.hgrp .row{background:transparent}.gh2{display:flex;justify-content:space-between;align-items:center;padding:0 6px 4px;color:var(--mute);font-size:13px}.hgrp>.sub{padding:2px 6px 0;font-size:12px}
+button{cursor:pointer}
+@media (min-width:1000px){
+ body{padding-bottom:0;padding-left:220px}
+ .tabs{top:0;bottom:auto;right:auto;width:220px;flex-direction:column;justify-content:flex-start;gap:6px;padding:24px 12px;border-top:0;border-right:1px solid var(--line)}
+ .tabs button{max-width:none;flex:none;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;font-size:15px}
+ .tabs button .tabi{margin:0;display:inline-flex}
+ main{max-width:980px;padding:28px 36px}
+ .board,.board.z0,.board.z1,.board.z2{overflow:visible;scroll-snap-type:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+ .board .kc,.board.z1 .kc,.board.z2 .kc{max-width:none;padding:12px}
+ .board.z2 .card,.board.z2 .ct{font-size:inherit}.board.z2 :is(.cm,.ca){display:flex}
+ .kzoom,.kz{display:none!important}
+ .pop{left:50%;right:auto;width:min(520px,92vw);transform:translateX(-50%)}
+ .day{aspect-ratio:auto!important;min-height:64px}
+ .addf{max-width:620px}
 }
-.kbd{font-size:12px;color:var(--mute);margin-top:10px}
+.tabi{display:block;font-style:normal;line-height:0;margin-bottom:3px}.tabi svg{display:inline-block}
+.ic{flex:none;vertical-align:-3px}
+.hi{display:inline-flex;vertical-align:-3px;margin-right:8px;color:var(--warm)}
+.h3{font:500 14px Unbounded,Onest,sans-serif;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.h3 .ic{color:var(--warm)}
+.dbox{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.dbox.g{border-left-color:var(--done)}.dbox.m{border-left-color:#e0a82e}.dbox.b{border-left-color:#c9553d}
+.dbn{font:600 26px Unbounded,sans-serif;min-width:76px;text-align:center}
+.dbr{min-width:0}
+.dch{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:13px;color:var(--mute)}
+.dch span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.rc{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.rc>b{display:flex;gap:8px;align-items:flex-start;font-weight:600}
+.rc>b .ic{margin-top:2px;color:var(--warm)}
+.rc .wl{margin:4px 0 0}
+.wl.nb{list-style:none;padding-left:0}.wl.nb li{display:flex;align-items:flex-start;gap:6px;margin:3px 0}.wl.nb li .ic{margin-top:3px}
+ul.wl.pr{padding:8px 10px}
+.q{font-weight:500;margin:12px 0 6px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}.opts.col{flex-direction:column}
+.opt{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;flex:1 1 auto;text-align:center}
+.opts.col .opt{text-align:left}
+.opt.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.ck{display:flex;align-items:center;gap:10px;padding:8px 2px}
+.ck input{flex:none;width:20px;height:20px;accent-color:var(--accent)}
+input.tm2{flex:none;width:auto;display:block}
+.chs{display:flex;flex-wrap:wrap;gap:6px}
+.cx{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--surface);display:inline-flex;align-items:center;gap:6px}
+.cx.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.cxx{opacity:.7;padding:0 2px;font-size:16px}
+.chs.ro{margin-top:8px}
+.link2{color:var(--warm);font-size:14px;text-decoration:underline;padding:6px 0}
+.btn[disabled]{opacity:.45;cursor:default}
+.phs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pht{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--cell)}
+.pht>button:first-child{display:block;width:100%;height:100%}
+.pht img{width:100%;height:100%;object-fit:cover;display:block}
+.phx{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1}
+.phadd{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;margin:6px 0;position:relative;overflow:hidden}
+.phadd input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+.phmiss{font-size:11px;color:var(--mute);padding:4px;text-align:center;display:grid;place-items:center;height:100%}
+.hg{display:flex;gap:6px}.hb{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 0;font-size:16px}
+.hb.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.hgl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:4px 0}
+.why{background:var(--bg);border-radius:12px;padding:4px 10px 10px;margin-top:10px}
+.jrow{display:flex;gap:8px;margin:8px 0}
+.jf{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.jf>input{width:100%;margin-bottom:8px}
+.jta{width:100%;min-height:180px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font:inherit;color:inherit;resize:vertical}
+.jt{font-weight:600;margin:4px 0}
+.srch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0 10px;margin:8px 0}
+.srch input{border:0;background:none;padding:10px 0}
+.dh{margin:10px 0 4px;font-weight:500}
+.lb{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.lbo{z-index:59;background:rgba(0,0,0,.88)}
+.lb img{max-width:100%;max-height:86vh;border-radius:8px;pointer-events:auto}
+.lbc,.lbn{position:absolute;pointer-events:auto;color:#fff;background:rgba(255,255,255,.2);width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1}
+.lbc{top:calc(12px + env(safe-area-inset-top,0px));right:12px}.lbn.l{left:8px}.lbn.r{right:8px}
+.lbi{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));color:#fff;font-size:13px}
+.disc .big{font:600 30px Unbounded,sans-serif;margin:2px 0 6px}
+.up{color:#4f9d6b;display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:500;font-style:normal}
+.dn{color:#c9553d;display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:500;font-style:normal}
+b>i.up,b>i.dn{display:inline-flex;margin:0 0 0 4px;vertical-align:-2px}
+.hist{display:grid;grid-template-columns:1fr auto auto;gap:8px 16px;align-items:baseline;padding:10px 12px}
+.hist b:nth-child(-n+3){font-size:12px;color:var(--mute);font-weight:500}
+.ef{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.mdl{font-size:22px;line-height:1.2}
+.pop.xp{max-width:520px;margin:0 auto}
+.fd .tl{display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -275,6 +338,7 @@ main{max-width:980px;padding:28px 32px}
 <nav class="tabs" id="tabs"></nav>
 <script>
 const KEY='ritm-v1';
+let SYNC=(()=>{try{return JSON.parse(localStorage.getItem('ritm-sync'))||{}}catch(e){return {}}})();var syncT=0,syncBusy=false,syncConflict=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -330,7 +394,7 @@ function migrate(){
     S.goals=S.goals.filter(g=>g.period!=='month');S.v=6}
   if(S.v<7){if((S.notes||'').trim())S.archN.push({id:uid(),date:S.notesAt||iso(new Date()),text:S.notes.trim()});S.notes='';S.v=7}
   if(S.v<8){Object.values(S.base).forEach(b=>{if(b.well)b.well=Math.max(1,Math.round(b.well/2))});S.v=8}
-  S.nts=S.nts||[];S.folders=S.folders||[];S.archJ=S.archJ||[];S.archH=S.archH||[];S.bkAt=S.bkAt||iso(new Date());
+  S.nts=S.nts||[];S.hgroups=S.hgroups||[];S.folders=S.folders||[];S.archJ=S.archJ||[];S.archH=S.archH||[];S.bkAt=S.bkAt||iso(new Date());S.diary=S.diary||[];S.journal=S.journal||[];S.actH=S.actH||{};if(!S.restOpts)S.restOpts=xDefRest();if(!S.rituals)S.rituals=xDefRit();Object.values(S.base).forEach(b=>{if(b.mood&&!b.am&&!b.pm)b.am=b.mood});
   if(S.v<9){(S.archN||[]).forEach(n=>S.nts.push({id:n.id,cat:'note',text:n.text,date:n.date,pin:false,f:null}));if((S.notes||'').trim())S.nts.push({id:uid(),cat:'note',text:S.notes.trim(),date:iso(new Date()),pin:false,f:null});S.notes='';S.archN=[];
     Object.keys(S.joy||{}).sort().forEach(k=>{const it=(S.joy[k]||[]).filter(Boolean);if(it.length&&k<iso(new Date()))S.archJ.push({id:uid(),date:k,items:it})});S.archR.forEach(r=>{if(!r.id)r.id=uid()});S.v=9}
   S.tasks.forEach(t=>{if(!t.date&&t.status!=='done'&&t.mo==null&&(t.year||Y)<Y)t.year=Y});
@@ -339,7 +403,7 @@ function migrate(){
 function archTask(t){const g=S.goals.find(x=>x.id===t.goal)||S.tasks.find(x=>x.id===t.goal);S.archT.push({id:t.id,text:t.text,year:ty(t),date:t.date||'',goal:g?(g.name||g.text):'',mo:t.mo==null?null:t.mo,at:iso(new Date())})}
 function autoArchive(){const old=S.tasks.filter(t=>t.status==='done'&&!t.ev&&ty(t)<Y);if(!old.length)return;old.forEach(archTask);S.tasks=S.tasks.filter(t=>!old.includes(t))}
 migrate();
-function save(){try{autoArchive();S.snap=S.snap||{};S.snap[iso(mon(new Date()))]=gAvg(g=>(g.end||'').slice(0,4)===String(Y));S.mt=Date.now();localStorage.setItem(KEY,JSON.stringify(S));syncSoon()}catch(e){saveErr()}}
+function save(){try{autoArchive();S.upd=Date.now();S.snap=S.snap||{};S.snap[iso(mon(new Date()))]=gAvg(g=>(g.end||'').slice(0,4)===String(Y));localStorage.setItem(KEY,JSON.stringify(S));if(SYNC.url){clearTimeout(syncT);syncT=setTimeout(syncNow,4000)}}catch(e){}}
 let tab=(()=>{try{const t=localStorage.getItem('ritm-tab');return ['today','cal','board','goals','base','stats','notes'].includes(t)?t:'today'}catch(e){return 'today'}})(),cur=iso(new Date());
 
 function streak(h){if(pw(h)<7)return wstreak(h);let d=new Date();if(!h.days[iso(d)])d=addDays(d,-1);let n=0;while(h.days[iso(d)]){n++;d=addDays(d,-1)}return n}
@@ -359,7 +423,7 @@ const rm=(t,k)=>{const r=t.rep;if(!r||k<t.date)return false;const a=parse(t.date
 const dayItems=k=>{const o=[];S.tasks.forEach(t=>{if(!t.date)return;if(t.rep&&(t.date===k||rm(t,k)))o.push({...t,_k:k,done:!!(t.rdone&&t.rdone[k])});else if(t.date===k)o.push(t)});return o.sort(byTime)};
 const bdOn=k=>S.bdays.filter(b=>b.md===k.slice(5));
 const plate=t=>`<span class="pt ${t.done?'f':''}" style="background:${SC[t.sp]||'var(--line)'}">${esc(t.text)}</span>`;
-function bdBanner(){const T=parse(iso(new Date())),o=[];S.bdays.forEach(b=>{const n=new Date(T.getFullYear(),+b.md.slice(0,2)-1,+b.md.slice(3));if(n<T)n.setFullYear(T.getFullYear()+1);const d=Math.round((n-T)/864e5);if([0,1,7].includes(d))o.push((d===0?'Сегодня':d===1?'Завтра':'Через 7 дней')+': день рождения, '+esc(b.name))});return o.length?`<div class="tip">${o.join('<br>')}</div>`:''}
+function bdBanner(){const T=parse(iso(new Date())),o=[];S.bdays.forEach(b=>{const n=new Date(T.getFullYear(),+b.md.slice(0,2)-1,+b.md.slice(3));if(n<T)n.setFullYear(T.getFullYear()+1);const d=Math.round((n-T)/864e5);if(d>=0&&d<=7)o.push((d===0?'Сегодня':d===1?'Завтра':'Через '+d+' дн.')+': день рождения, '+esc(b.name))});return o.length?`<div class="tip">${o.join('<br>')}</div>`:''}
 const loadPop=()=>loadMsg?`<div class="ov" data-a="lx"></div><div class="pop"><button class="x" data-a="lx" aria-label="Закрыть">×</button><b>День загружен</b><p>На ${fmt(loadMsg)} уже запланировано 5 задач. Будьте осторожны с нагрузкой.</p><button class="btn" data-a="ln" style="width:100%">Больше не показывать</button></div>`:'';
 function viewCal(){if(calV==='year')return viewYear();
   const m=parse(calM),y=m.getFullYear(),mo=m.getMonth(),off=(m.getDay()+6)%7,len=new Date(y,mo+1,0).getDate(),td=iso(new Date()),cd=parse(cur),mon=addDays(cd,-((cd.getDay()+6)%7)),sun=addDays(mon,6);
@@ -392,8 +456,9 @@ const tmr=t=>(t.ev?'<small class="evb">мероприятие</small> ':'')+(t.a
 function viewBoard(){if(boardY<Y)boardY=Y;const T0=parse(iso(new Date())),dd=t=>t.dl?Math.round((parse(t.dl)-T0)/864e5):null;
   return `<div class="head"><div class="t"><h1>Канбан</h1></div><button class="undo" data-a="undo" aria-label="Отменить последнее действие">↶</button></div>
   <div class="nav yrs ktop">${[Y,Y+1].map(y=>`<button class="${y===boardY?'yel':''}" data-a="byy" data-id="${y}">${y}</button>`).join('')}<button class="gbig" data-a="tab" data-id="goals">Цели года</button><button class="plus" data-a="atp" aria-label="Добавить задачу">+</button></div>
+  ${xKToday()}<h2>Доска задач</h2>
   ${S.hints&&S.hints.kz?'':'<div class="tip kz"><button class="x" data-a="kzx" aria-label="Закрыть">×</button>Чтобы перенести задачу из одного столбца в другой, отдалите доску: все столбцы поместятся на экране.</div>'}
-  <div class="nav"><button data-a="bz" data-id="1" ${bz>=2?'disabled':''}>− Отдалить</button><button data-a="bz" data-id="-1" ${bz<=0?'disabled':''}>+ Приблизить</button></div>
+  <div class="nav kzoom"><button data-a="bz" data-id="1" ${bz>=2?'disabled':''}>− Отдалить</button><button data-a="bz" data-id="-1" ${bz<=0?'disabled':''}>+ Приблизить</button></div>
   <div class="sub">Удерживайте карточку и перетащите в другой столбец</div>
   <div class="lg">${Object.keys(SC).map(k=>`<span><i style="background:${SC[k]}"></i>${SN[k]}</span>`).join('')}</div>
   <div class="board z${bz}">${COLS.map(([k,nm],i)=>{const u=t=>k!=='done'&&dd(t)!==null&&dd(t)<=5,ts=S.tasks.filter(t=>t.status===k&&!t.ev&&bY(t)===boardY).sort((a,b)=>(u(b)-u(a))||(u(a)&&u(b)?dd(a)-dd(b):0)||byDate(a,b));return `<section class="kc ${k==='planned'?'pl':''}" data-col="${k}"><h3>${nm}</h3>${ts.map(t=>{const g=S.goals.find(x=>x.id===t.goal)||S.tasks.find(x=>x.id===t.goal);return `<div class="card ${u(t)?'dlr':t.dl&&k!=='done'?'dly':''}" data-id="${t.id}" style="border-left:4px solid ${SC[t.sp]||'var(--line)'}"><div class="ct">${g?`<span class="gic">${TI.goals.replace('width="22" height="22"','width="13" height="13"')}</span>`:''}${esc(t.text)}</div>${t.dl?`<div class="cm">Дедлайн: ${fmt(t.dl)}</div>`:''}${t.note?`<div class="cm" style="white-space:pre-wrap">${esc(t.note)}</div>`:''}${g?`<div class="cm">Цель: ${esc(g.name||g.text)}</div>`:''}${t.mo!=null?`<div class="cm">Задача месяца: ${new Date(Y,t.mo,1).toLocaleDateString('ru-RU',{month:'long'})}</div>`:''}<div class="cm">${t.date?`<button class="go" data-a="gocal" data-id="${t.date}" aria-label="Открыть в календаре">${fmt(t.date)}${t.time?' · '+t.time:''} · в календарь ›</button>`:'без даты'}</div><div class="ca">${EDB('t',t.id)}<button class="x" data-a="dt" data-id="${t.id}" aria-label="Удалить задачу">×</button>${k==='done'?`<button class="ab" data-a="arc" data-id="${t.id}" aria-label="Убрать в архив">В архив</button>`:''}</div></div>`}).join('')||'<div class="empty">Пусто</div>'}</section>`}).join('')}</div>`;
@@ -407,14 +472,14 @@ const PEN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="c
 const EDB=(k,id,l)=>`<button class="ed" data-a="ed" data-k="${k}" data-id="${id}" ${l?`data-l="${l}"`:''} aria-label="Редактировать">${PEN}</button>`;
 const fpRow=(k,l,x='')=>`<div class="fpr ${x}"><span>${l}</span><span class="fpv" data-chip="${k}">не задан</span><button type="button" class="fpb" data-a="fpo" data-id="${k}" aria-label="Добавить: ${l}">+</button><input type="hidden" name="${k}"></div>`;
 let edt=null,fpCur=null;
-const edObj=()=>{if(!edt)return null;const k=edt.k;return k==='h'?S.habits.find(x=>x.id===edt.id):k==='g'?S.goals.find(x=>x.id===edt.id):k==='n'?S.nts.find(x=>x.id===edt.id):k==='f'?S.folders.find(x=>x.id===edt.id):k==='l'?S.lists.find(x=>x.id===edt.id):k==='li'?(S.lists.find(x=>x.id===edt.l)||{items:[]}).items.find(x=>x.id===edt.id):S.tasks.find(x=>x.id===edt.id)};
-const edPop=()=>{const o=edObj();if(!o)return '';const k=edt.k,tx=k==='l'?o.title:(k==='h'||k==='g'||k==='f')?o.name:o.text,cat=k==='n'?o.cat:k==='l'?(o.type==='table'?'table':'list'):'',inp='style="width:100%;margin-bottom:8px"';
+const edObj=()=>{if(!edt)return null;const k=edt.k;return k==='h'?S.habits.find(x=>x.id===edt.id):k==='g'?S.goals.find(x=>x.id===edt.id):k==='n'?S.nts.find(x=>x.id===edt.id):k==='f'?S.folders.find(x=>x.id===edt.id):k==='gr'?S.hgroups.find(x=>x.id===edt.id):k==='l'?S.lists.find(x=>x.id===edt.id):k==='li'?(S.lists.find(x=>x.id===edt.l)||{items:[]}).items.find(x=>x.id===edt.id):S.tasks.find(x=>x.id===edt.id)};
+const edPop=()=>{const o=edObj();if(!o)return '';const k=edt.k,tx=k==='l'?o.title:(k==='h'||k==='g'||k==='f'||k==='gr')?o.name:o.text,cat=k==='n'?o.cat:k==='l'?(o.type==='table'?'table':'list'):'',inp='style="width:100%;margin-bottom:8px"';
   const gl=k==='t'?S.goals.filter(g=>(g.end||'').slice(0,4)===String(ty(o))):[];
   return `<div class="ov" data-a="edx"></div><form class="pop addf" data-f="ed" style="top:8%"><button type="button" class="x" data-a="edx" aria-label="Закрыть">×</button><h3>Исправить</h3><textarea class="auto" name="n" rows="${k==='n'?5:2}" maxlength="${k==='n'?3000:200}">${esc(tx)}</textarea>`
   +(k==='t'?`<textarea class="auto" name="nt" rows="2" placeholder="Комментарий" maxlength="500">${esc(o.note||'')}</textarea><div class="q">Дедлайн</div><input type="date" name="dl" value="${o.dl||''}" ${inp}><div class="q">Относится к какой-то из целей?</div><select name="g" class="gsel"><option value="">Нет</option>${gl.map(g=>`<option value="${g.id}" ${g.id===o.goal?'selected':''}>${g.period==='year'?'Год':g.period[1]+' кв.'} · ${esc(g.name)}</option>`).join('')}</select>`:'')
-  +(k==='h'?`<div class="q">Начало</div><input type="date" name="hs" value="${o.start||''}" ${inp}><div class="q">Конец (по желанию)</div><input type="date" name="he" value="${o.end||''}" ${inp}>`:'')
+  +(k==='h'?`<div class="q">Начало</div><input type="date" name="hs" value="${o.start||''}" ${inp}><div class="q">Конец (по желанию)</div><input type="date" name="he" value="${o.end||''}" ${inp}>${grpFields(o.grp)}`:'')
   +(k==='l'&&o.type==='table'?`<div class="q">Названия колонок через запятую (до 5)</div><input name="nc" value="${esc(o.cols.join(', '))}" maxlength="80" ${inp}>`:'')
-  +`<button class="btn">Сохранить</button></form>`};
+  +(k==='gr'?`<button type="button" data-a="gdel" data-id="${o.id}" style="width:100%;margin-bottom:8px">Расформировать группу</button>`:'')+`<button class="btn">Сохранить</button></form>`};
 function fpAct(a,el){const box=document.getElementById('fpbox');
   if(a==='fpo'){const f=el.closest('form'),k=el.dataset.id,cv=f.elements[k].value;fpCur={f,k};box.innerHTML=`<div class="ov" data-a="fpx"></div><div class="pop sm" style="top:12%"><button class="x" data-a="fpx" aria-label="Закрыть">×</button><b>${k==='dl'?'Дедлайн':'Комментарий'}</b><div style="margin:10px 0">${k==='dl'?`<input type="date" id="fpi" value="${esc(cv)}" style="width:100%">`:`<textarea id="fpi" rows="4" maxlength="500" placeholder="Адрес, что сделать, другая важная информация" style="width:100%;min-height:110px">${esc(cv)}</textarea>`}</div><button class="btn" data-a="fpd" style="width:100%">Готово</button><button data-a="fpc" style="width:100%;margin-top:6px">Очистить</button></div>`;return}
   if((a==='fpd'||a==='fpc')&&fpCur){const v=a==='fpc'?'':document.getElementById('fpi').value.trim(),{f,k}=fpCur;f.elements[k].value=v;f.querySelector(`[data-chip=${k}]`).textContent=v?(k==='dl'?fmt(v):v.replace(/\s+/g,' ').slice(0,40)):'не задан'}
@@ -428,10 +493,11 @@ const HINTS={streak:['.streak','Что значит «🔥 3 дн.»','Это с
   gic:['.card .gic','Значок цели','Значок мишени на карточке означает, что задача относится к одной из ваших целей.'],
   medal:['.medal','Медали','Медаль выдаётся за лучшую серию привычки: 🥉 7 дней, 🥈 30 дней, 🥇 100 дней.'],
   mood:['.mo7','Нейробаланс','Отметьте, как вы себя чувствуете. Зона баланса: 3 и 4. Остальные значения повод присмотреться к сну, нагрузке и отдыху.'],
+  hgrp:['.hgrp','Группа привычек','Привычки в одном полупрозрачном окошке разные, но относятся к одной сфере, например «Спорт». Объединить привычки можно в окне редактирования (значок карандаша).'],
   qscale:['.rw','Оценка по шкале','Двигайте ползунок: оценка от 1 до 5, а слово над ним расшифровывает значение.']};
 function showHint(){const box=document.getElementById('hintbox');if(!box||box.innerHTML||document.getElementById('splash')||document.querySelector('#app .ob,#app .pop,#fpbox .pop'))return;S.hints=S.hints||{};
   for(const[k,[sel,t,x]]of Object.entries(HINTS)){if(!S.hints[k]&&document.getElementById('app').querySelector(sel)){box.innerHTML=`<div class="ov"></div><div class="pop sm"><button class="x" data-a="hx" data-id="${k}" aria-label="Закрыть">×</button><b>${t}</b><p>${x}</p><button class="btn" data-a="hx" data-id="${k}" style="width:100%">Понятно</button></div>`;return}}}
-const fHabit=()=>`<form class="addf" data-f="h"><h3>Новая привычка</h3>${ta('Название привычки',120)}${fr('Раз в неделю',`<select name="w">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}">${n} в неделю</option>`).join('')}</select>`)}${fr('Начало',`<input type="date" name="hs" value="${iso(new Date())}">`)}${fr('Конец (по желанию)','<input type="date" name="he">')}${addBtn}</form>`;
+const fHabit=()=>`<form class="addf" data-f="h"><h3>Новая привычка</h3>${ta('Название привычки',120)}${fr('Раз в неделю',`<select name="w">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}">${n} в неделю</option>`).join('')}</select>`)}${fr('Начало',`<input type="date" name="hs" value="${iso(new Date())}">`)}${fr('Конец (по желанию)','<input type="date" name="he">')}${grpFields('')}${addBtn}</form>`;
 const fTask=()=>`<form class="addf" data-f="k2"><h3>Новая задача</h3>${ta('Что нужно сделать',200)}${spSel('personal')}<div class="q">Эта задача относится к какой-то из ваших целей?</div><select name="g" class="gsel"><option value="">Нет, не относится ни к одной</option>${S.goals.filter(g=>(g.end||'').slice(0,4)===String(boardY)).map(g=>`<option value="${g.id}">${g.period==='year'?'Год':g.period[1]+' кв.'} · ${esc(g.name)}</option>`).join('')}</select>${fpRow('dl','Дедлайн')}${fpRow('nt','Комментарий')}<div class="sub">Карточка появится в колонке «К выполнению»</div>${addBtn}</form>`;
 const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],NT='<textarea class="auto nb" name="nt" rows="2" placeholder="Комментарий: адрес, что сделать, другая важная информация"></textarea>';
 const fCal=()=>`<form class="addf" data-f="c2" data-k="task"><h3>Добавить на ${parse(cur).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</h3><div class="seg"><label class="sg"><input type="radio" name="kind" value="task" checked><span>Задача</span></label><label class="sg"><input type="radio" name="kind" value="event"><span>Мероприятие</span></label><label class="sg"><input type="radio" name="kind" value="bday"><span>День рождения</span></label></div>${ta('Название или имя',200)}${fr('Дата',`<input type="date" name="d" value="${cur}">`)}<label class="cyc nb"><input type="checkbox" name="ad"> Весь день</label>${fr('Время начала','<input type="time" name="tm" value="09:00">','nb tmr2')}${fr('Длительность',`<select name="dt">${opt([30,45,60,90,120,180])}</select><select name="de" hidden>${opt([60,90,120,180,240,360])}</select>`,'nb tmr2')}${fpRow('dl','Дедлайн','nb')}${fr('Повтор','<select name="rp"><option value="">Не повторять</option><option value="week">Каждую неделю</option><option value="month">Каждый месяц</option><option value="year">Каждый год</option></select>','nb')}<div class="wdrow nb">${WD.map((n,i)=>`<label><input type="checkbox" name="wd" value="${i}"><span>${n}</span></label>`).join('')}</div>${fpRow('nt','Комментарий','nb')}<div class="nb">${spSel('personal')}</div><div class="sub bdh" style="display:none">День рождения повторяется каждый год, напоминание за 7 дней и за 1 день.</div>${addBtn}</form>`;
@@ -443,13 +509,13 @@ function viewArchive(){const R=[...S.archR].reverse(),J=[...S.archJ].reverse(),H
   <h2>Рефлексии</h2>${R.map(r=>`<div class="pr"><div class="nh"><b>${fmt(r.date)} ${r.date.slice(0,4)}</b>${dl('ar',r.id)}</div>${(r.n||3)<3?`<div class="sub">Сохранено не полностью: ответов ${r.n} из 3</div>`:''}${RQ.map((q,i)=>`<div class="sub">${q}</div><div class="fbk">${esc(r.a[i]||'')||'<i>Без ответа</i>'}</div>`).join('')}</div>`).join('')||'<div class="empty">Пока пусто: записи появятся после первой рефлексии.</div>'}
   <h2>Радости дня</h2>${J.map(j=>`<div class="pr"><div class="nh"><b>${fmt(j.date)} ${j.date.slice(0,4)}</b>${dl('aj',j.id)}</div>${j.items.map(x=>`<div>• ${esc(x)}</div>`).join('')}</div>`).join('')||'<div class="empty">Радости дня попадают сюда после кнопки «Сохранить в архив».</div>'}
   <h2>Выполненные задачи</h2>${(()=>{const A=[...S.archT].reverse(),ys=[...new Set(A.map(x=>x.year))].sort().reverse();return ys.map(y=>{const l=A.filter(x=>x.year===y);return `<div class="pr"><b>${y} · задач: ${l.length}</b>${l.map(x=>`<div class="nh"><div>• ${esc(x.text)}<span class="sub">${x.mo!=null?' · задача месяца: '+new Date(y,x.mo,1).toLocaleDateString('ru-RU',{month:'long'}):''}${x.goal?' · цель: '+esc(x.goal):''}</span></div>${dl('at',x.id)}</div>`).join('')}</div>`}).join('')||'<div class="empty">Сюда уходят задачи из колонки «Сделано»: сами при смене года или по кнопке «В архив» на карточке.</div>'})()}
-  <h2>Завершённые привычки</h2>${HH.map(h=>`<div class="pr"><div class="nh"><b>${esc(h.name)}</b>${dl('ah',h.id)}</div><div class="sub">${h.start?fmt(h.start)+' – ':''}${h.end?fmt(h.end):''} · отмечено дней: ${h.done} · выполнение плана ${h.pct}% · лучшая серия ${h.best}</div></div>`).join('')||'<div class="empty">Здесь будут привычки, которые вы завершили.</div>'}`}
+  <h2>Завершённые привычки</h2>${HH.map(h=>`<div class="pr"><div class="nh"><b>${esc(h.name)}</b>${dl('ah',h.id)}</div><div class="sub">${h.start?fmt(h.start)+' – ':''}${h.end?fmt(h.end):''} · отмечено дней: ${h.done} · выполнение плана ${h.pct}% · лучшая серия ${h.best}</div></div>`).join('')||'<div class="empty">Здесь будут привычки, которые вы завершили.</div>'}${xArchive()}`}
 function listCard(l,ed){const h=`<h3><span>${esc(l.title)}</span>${ed?tools('l',l.id,l.pin):''}</h3>`;
   if(l.type==='todo')return `<div class="lst ${l.pin?'pn':''}">${h}${l.items.map(i=>ed?`<div class="row ${i.done?'done':''}"><button class="chk" data-a="lt" data-l="${l.id}" data-id="${i.id}" aria-label="Отметить">✓</button><span class="n">${esc(i.text)}</span>${EDB('li',i.id,l.id)}<button class="x" data-a="ld" data-l="${l.id}" data-id="${i.id}" aria-label="Удалить пункт">×</button></div>`:`<div class="sub">${i.done?'✓':'○'} ${esc(i.text)}</div>`).join('')||'<div class="sub">Пока пусто</div>'}${ed?`<form data-f="li" data-l="${l.id}"><input name="n" placeholder="Добавить пункт" maxlength="120" autocomplete="off"><button class="btn">Добавить</button></form>`:''}</div>`;
   return `<div class="lst ${l.pin?'pn':''}">${h}<div class="tb" style="grid-template-columns:repeat(${l.cols.length},minmax(0,1fr))${ed?' 30px':''}">${l.cols.map(c=>`<span class="th">${esc(c)}</span>`).join('')}${ed?'<span></span>':''}${l.rows.map((r,ri)=>r.map((c,ci)=>ed?`<input value="${esc(c)}" data-tc="${l.id}" data-row="${ri}" data-col="${ci}" aria-label="${esc(l.cols[ci])}" autocomplete="off">`:`<span>${esc(c)||'·'}</span>`).join('')+(ed?`<button class="x" data-a="lrd" data-l="${l.id}" data-id="${ri}" aria-label="Удалить строку">×</button>`:'')).join('')}</div>${ed?`<button class="btn" data-a="lr" data-l="${l.id}" style="width:100%;margin-top:8px">Добавить строку</button>`:''}</div>`}
 const noteCard=n=>`<div class="ncard ${n.pin?'pn':''}"><div class="nh"><b>${fmt(n.date)} ${n.date.slice(0,4)}</b>${tools('n',n.id,n.pin)}</div><div class="fbk nb2">${esc(n.text)}</div></div>`;
-function viewNotes(){const fo=null;
-  const cats=[['note','Заметки'],['insight','Инсайты'],['list','Списки'],['table','Таблицы']],isT=nc==='note'||nc==='insight',srt=a=>[...a].sort((x,y)=>(y.pin?1:0)-(x.pin?1:0));
+function viewNotes(){const fo=null;if(nc==='diary')return xDiaryView();
+  const cats=NOTE_CATS,isT=nc==='note'||nc==='insight',srt=a=>[...a].sort((x,y)=>(y.pin?1:0)-(x.pin?1:0));
   const mine=isT?S.nts.filter(n=>n.cat===nc):S.lists.filter(l=>(nc==='list')===(l.type==='todo')),items=srt(mine),fl=[];
   const fcard=f=>`<div class="fcard ${f.pin?'pn':''}"><button class="fo" data-a="nfo" data-id="${f.id}">${FOLD}<span>${esc(f.name)}</span><small>${mine.filter(x=>x.f===f.id).length}</small></button>${tools('f',f.id,f.pin)}</div>`;
   const add=isT?`<form class="addf" data-f="n2" data-cat="${nc}"><h3>${nc==='note'?'Новая заметка':'Новый инсайт'}</h3><textarea class="auto" name="n" rows="3" maxlength="3000" placeholder="${nc==='note'?'Что хотите записать?':'Какую закономерность вы заметили?'}"></textarea>${addBtn}</form>`:(nc==='list'?`<div class="nav">${['Посмотреть','Прочитать','Куда съездить'].map(n=>`<button data-a="lpre" data-id="${n}">+ ${n}</button>`).join('')}</div>`:'')+`<form class="addf" data-f="nl" data-t="${nc==='list'?'todo':'table'}"><h3>${nc==='list'?'Новый список':'Новая таблица'}</h3>${fr('Название','<input name="n" placeholder="'+(nc==='list'?'Например: Куда съездить':'Например: Вес и сон')+'" maxlength="60" autocomplete="off">')}${nc==='table'?fr('Колонки','<input name="c" placeholder="Дата, Вес, Сон (до 5)" maxlength="80" autocomplete="off">'):''}<button class="btn">Создать</button></form>`;
@@ -460,7 +526,7 @@ function viewNotes(){const fo=null;
   ${add}
   ${fl.length?`<h2>Папки</h2><div class="fgrid">${fl.map(fcard).join('')}</div>`:''}
   <h2>${cats.find(c=>c[0]===nc)[1]} · ${items.length}</h2><div>${items.map(isT?noteCard:l=>listCard(l,true)).join('')||'<div class="empty">Пока пусто.</div>'}</div>`}
-const cdPop=()=>{if(!delc)return '';const T={n:'эту запись',l:'этот список или таблицу',f:'эту папку вместе со всем, что в ней лежит',ar:'эту рефлексию',aj:'эту запись о радостях',at:'эту задачу из архива',ah:'эту привычку из архива'}[delc.k];return `<div class="ov" data-a="cdx"></div><div class="pop sm"><b>Вы уверены?</b><p>Вы удалите ${T}. Восстановить это будет нельзя.</p><button class="btn" data-a="cdy" style="width:100%">Да, удалить</button><button data-a="cdx" style="width:100%;margin-top:6px">Отмена</button></div>`};
+const cdPop=()=>{if(!delc)return '';const T={n:'эту запись',l:'этот список или таблицу',f:'эту папку вместе со всем, что в ней лежит',ar:'эту рефлексию',aj:'эту запись о радостях',at:'эту задачу из архива',ah:'эту привычку из архива',jr:'эту запись дневника',fd:'эту запись пищевого дневника'}[delc.k];return `<div class="ov" data-a="cdx"></div><div class="pop sm"><b>Вы уверены?</b><p>Вы удалите ${T}. Восстановить это будет нельзя.</p><button class="btn" data-a="cdy" style="width:100%">Да, удалить</button><button data-a="cdx" style="width:100%;margin-top:6px">Отмена</button></div>`};
 const MED=[[84,'🏆'],[28,'🥇'],[14,'🥈'],[7,'🥉']],sd=h=>pw(h)<7?streak(h)*7:streak(h),medalOf=h=>{const m=MED.find(x=>sd(h)>=x[0]);return m?m[1]:''},sdu=h=>pw(h)<7?streak(h)+' нед.':streak(h)+' дн.';
 function winsHTML(){const H=S.habits,td=parse(iso(new Date())),a=new Date(Y,td.getMonth(),1),L=[];
   H.filter(h=>sd(h)>=7&&sd(h)<=30).forEach(h=>L.push(`<span class="medal">${medalOf(h)}</span> «${esc(h.name)}»: серия ${sdu(h)}`));
@@ -522,7 +588,7 @@ function advice(){const H=S.habits;if(!H.length)return'';
   return `<p><b>Отстают от плана:</b> ${lag.length?f(lag):'таких привычек нет, так держать.'}</p><p><b>Идут строго по плану:</b> ${ahead.length?f(ahead):'пока нет таких привычек.'}</p>`}
 const MOODS=['Безразличие и апатия','Подавленность и пассивность','Удовлетворение, спокойствие, расслабленность','Устойчивость и сфокусированность','Повышенный энтузиазм и мотивация','Перевозбуждение и повышенная раздражительность','Тревога и паника'];
 const MC=['#6d7f94','#8798ad','#7fb77e','#4f9d6b','#e0a82e','#e0872e','#c9553d'];
-const QS=[['sleep','Сон'],['food','Питание'],['act','Активность']];
+const QS=[['sleep','Сон'],['food','Питание'],['act','Активность'],['rest','Восстановление'],['stress','Стресс']];
 function careAdvice(m){const b=S.base[cur]||{},d=parse(cur),o=[],g=[],bs=b.sleep&&b.sleep<=2,bw=b.well&&b.well<=2;
   if(bs||bw){const n=dayItems(cur).filter(t=>!t.done).length;o.push(`<div class="tip"><b>Сегодня лучше снизить нагрузку</b><p>${bs?'Вы плохо спали. ':''}${bw?'Самочувствие не очень хорошее. ':''}Оставьте на день только самое важное, остальное перенесите, добавьте паузы и отдых.${n>3?` Сейчас на этот день запланировано дел: ${n}.`:''}</p></div>`)}
   const mm=[...Array(8)].map((_,i)=>(S.base[iso(addDays(d,-i))]||{}).mood).filter(Boolean);
@@ -534,25 +600,6 @@ function moodBlock(){const d=parse(cur),gen=d.toLocaleDateString('ru-RU',{day:'n
   const chips=[['week','Неделя'],['month',nom[0].toUpperCase()+nom.slice(1)]].map(([k,n])=>`<button class="chip ${mv===k?'a':''}" data-a="mvw" data-id="${k}">${n}</button>`).join('');
   const ch=mv==='week'?lineChart([{c:'var(--gr)',v:wd.map(x=>(S.base[iso(x)]||{}).mood||null)}],wd.map(x=>x.toLocaleDateString('ru-RU',{weekday:'short'})),7,[3,4],v=>MC[v-1]):moodChart();
   return `<h2>${mv==='week'?'Состояние недели':'Состояние '+gen}</h2><div class="chips">${chips}</div>${ch}${moodSummary()}`}
-function viewBase(){const b=S.base[cur]||{},d=parse(cur),last=[...Array(14)].map((_,i)=>S.base[iso(addDays(d,i-13))]);
-  const lm=last.slice(-3).map(x=>x&&x.mood),off=lm.every(m=>[1,2,6,7].includes(m));
-  return `<div class="head"><div class="t"><h1>Забота о себе</h1><div class="sub">${d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</div></div></div>
-  <div class="nav"><button data-a="day" data-id="-1" class="${cur<iso(new Date())?'a':''}">‹ Назад</button><button data-a="day" data-id="1" class="${cur>iso(new Date())?'a':''}">Вперёд ›</button><button data-a="today" class="${cur===iso(new Date())?'a':''}">Сегодня</button></div>
-  <h2>Нейробаланс: как вы сегодня</h2>
-  ${MOODS.map((m,i)=>`<button class="mo7 ${b.mood===i+1?'on':''}" data-a="mood" data-id="${i+1}"><i style="background:${MC[i]}">${i+1}</i><span>${m}</span></button>`).join('')}
-  ${cur>iso(new Date())?'<div class="sub">Отметить состояние можно будет, когда наступит этот день.</div>':''}
-  <div class="sub">Зона баланса: 3 и 4. Высокие и низкие значения — повод присмотреться к сну, нагрузке и отдыху.</div>
-  ${moodBlock()}
-  ${off?'<div class="tip">Три дня подряд вне зоны баланса. Сделайте сегодня акцент на сне и отдыхе, а если тяжело — поговорите с близким или специалистом.</div>':''}
-  <h2>Самочувствие</h2>${wellRow()}
-  <h2>Закрытие базы</h2>
-  ${QS.map(([k])=>qRow(k)).join('')}
-  ${careAdvice()}
-  ${brHTML()}
-  ${careChart()}
-  
-  <h2>Анализ и совет</h2>${careAnalysis()}
-  `}
 const PH={m:{n:'Менструальная фаза',c:'#c4605f',t:'Энергии меньше. Нагрузка лёгкая: прогулки, растяжка, йога. Важные дела без спешки, больше отдыха и тепла.'},f:{n:'Фолликулярная фаза',c:'#8fb3a0',t:'Энергия растёт. Нагрузка средняя и высокая: силовые, новые проекты, обучение.'},o:{n:'Овуляция',c:'#d9b45a',t:'Пик энергии и общительности. Нагрузка высокая: интенсивные тренировки, переговоры, выступления.'},l:{n:'Лютеиновая фаза',c:'#9aa7c4',t:'Энергия постепенно снижается. Нагрузка умеренная: рутина, завершение дел, спокойные тренировки.'},p:{n:'ПМС',c:'#b69ac4',t:'Возможен упадок сил и раздражительность. Нагрузка сниженная: меньше задач и встреч, больше сна и отдыха, без сложных решений.'}};
 function phase(k){const c=S.cycle;if(!c||!c.on||!c.start)return null;const L=+c.len||28,P=+c.per||5,d=((Math.round((parse(k)-parse(c.start))/864e5)%L)+L)%L,ov=L-14;return d<P?'m':d<ov-1?'f':d<=ov+1?'o':d<L-5?'l':'p'}
 const phaseCard=()=>{const p=phase(cur);return p?`<div class="ph" style="border-color:${PH[p].c}"><b>${PH[p].n}</b><div>${PH[p].t}</div><div class="sub">Ориентир, а не медицинская рекомендация. При сильных симптомах обратитесь к врачу.</div></div>`:''};
@@ -580,14 +627,14 @@ const moodChart=()=>lineChart([{c:'var(--gr)',v:ser('mood')}],dayLabels(),7,[3,4
 
 const slRow=(k,n)=>{const v=(S.base[cur]||{})[k];return `<div class="sl"><div class="slh"><span>${n}</span><b>${v?v+'/10':'—'}</b></div><input type="range" class="rng ${v?'':'unset'}" min="1" max="10" step="1" value="${v||5}" data-k="${k}" aria-label="${n}">${lineChart([{c:'var(--ye)',v:ser(k)}],dayLabels(),10)}</div>`};
 const SCALE=['Очень плохо','Плохо','Удовлетворительно','Хорошо','Превосходно'];
-const QN={sleep:'Качество сна',food:'Качество питания',act:'Качество активности',well:'Самочувствие'};
+const QN={sleep:'Качество сна',food:'Качество питания',act:'Качество активности',well:'Самочувствие',stress:'Уровень стресса',rest:'Восстановление'};
 let qedit=null;
-const qRing=v=>{const C=2*Math.PI*40;return `<div class="sr" style="margin:6px auto 0"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--cell)" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="var(--gr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/5)}" transform="rotate(-90 48 48)"/></svg><b>${v}/5</b><span>${SCALE[v-1]} · ${v*20}%</span></div>`};
+const qRing=(v,k)=>{const C=2*Math.PI*40;return `<div class="sr" style="margin:6px auto 0"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--cell)" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="var(--gr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/5)}" transform="rotate(-90 48 48)"/></svg><b>${v}/5</b><span>${(SC5[k]||SCALE)[v-1]}${k==='stress'?'':' · '+v*20+'%'}</span></div>`};
 const qRow=k=>{const v=(S.base[cur]||{})[k],fut=cur>iso(new Date()),ed=qedit===k&&!!v;
   const hd=`<div class="slh"><span>${QN[k]}</span>${v&&!ed?`<button class="ed" data-a="qed" data-k="${k}" aria-label="Изменить оценку">${PEN}</button>`:(!v&&fut?'':`<b>${ed?v:3}/5</b>`)}</div>`;
-  if(v&&!ed)return `<div class="sl">${hd}${qRing(v)}</div>`;
+  if(v&&!ed)return `<div class="sl">${hd}${qRing(v,k)}${xCard(k,v)}</div>`;
   if(!v&&fut)return `<div class="sl">${hd}<div class="sub">Ответить можно будет ${fmt(cur)}, когда наступит этот день.</div></div>`;
-  return `<div class="sl">${hd}<div class="rw ${ed?'':'unset'}" data-w>${ed?SCALE[v-1]:'Подвиньте ползунок и нажмите «Ответить»'}</div><input type="range" class="rng ${ed?'':'unset'}" min="1" max="5" step="1" value="${ed?v:3}" data-k="${k}" aria-label="${QN[k]}"><button class="btn" data-a="qans" data-k="${k}" style="width:100%;margin-top:8px">${ed?'Сохранить':'Ответить'}</button>${ed?'<button data-a="qcx" style="width:100%;margin-top:6px">Отмена</button>':''}</div>`};
+  return `<div class="sl">${hd}<div class="rw ${ed?'':'unset'}" data-w>${ed?(SC5[k]||SCALE)[v-1]:'Подвиньте ползунок и нажмите «Ответить»'}</div><input type="range" class="rng ${ed?'':'unset'}" min="1" max="5" step="1" value="${ed?v:3}" data-k="${k}" aria-label="${QN[k]}"><button class="btn" data-a="qans" data-k="${k}" style="width:100%;margin-top:8px">${ed?'Сохранить':'Ответить'}</button>${ed?'<button data-a="qcx" style="width:100%;margin-top:6px">Отмена</button>':''}</div>`};
 const brHTML=()=>`<h2>Практика дыхания</h2><button class="btn" data-a="brs" style="width:100%"><span style="display:inline-flex;vertical-align:-5px;margin-right:8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span>Практика дыхания</button><div class="sub" style="margin-top:6px">Квадратное дыхание (4–4–4–4) помогает успокоиться, снять напряжение и вернуть концентрацию за пару минут.</div>`;
 let brRaf=0;
 function brAct(a){const box=document.getElementById('brbox');cancelAnimationFrame(brRaf);if(a==='brx'){box.innerHTML='';return}
@@ -597,7 +644,7 @@ function brAct(a){const box=document.getElementById('brbox');cancelAnimationFram
 function brDone(box){S.brN=(S.brN||0)+1;save();box.innerHTML=`<div class="ov"></div><div class="pop sm" style="text-align:center"><b>Практика завершена</b><p>${S.brN===1?'Отлично! Вы сделали вклад в своё состояние. Это ваша первая практика, очень достойное начало. Так держать!':'Вы сделали вклад в своё состояние. Здорово, что находите время на себя.'}</p><button class="btn" data-a="brx" style="width:100%">Вернуться</button><button data-a="brr" style="width:100%;margin-top:6px">Повторить</button></div>`}
 let qv='sleep';
 function careChart(){const v=ser(qv),got=v.filter(Boolean),avg=got.length?(got.reduce((a,b)=>a+b,0)/got.length).toFixed(1).replace('.',','):null,m=parse(cur).toLocaleDateString('ru-RU',{month:'long'}),mo=m[0].toUpperCase()+m.slice(1);
-  return `<h2>Сон, питание, активность</h2><div class="chips">${QS.map(([k,n])=>`<button class="chip ${qv===k?'a':''}" data-a="qv" data-id="${k}">${n}</button>`).join('')}</div><div class="sub" style="margin:8px 0 6px">${mo}: ${avg?`среднее ${avg} из 5, отмечено ${got.length} из ${v.length} дн.`:'пока нет отметок'}</div>${lineChart([{c:'var(--ye)',v}],dayLabels(),5)}`}
+  return `<h2>Динамика за месяц</h2><div class="chips">${QS.map(([k,n])=>`<button class="chip ${qv===k?'a':''}" data-a="qv" data-id="${k}">${n}</button>`).join('')}</div><div class="sub" style="margin:8px 0 6px">${mo}: ${avg?`среднее ${avg} из 5, отмечено ${got.length} из ${v.length} дн.`:'пока нет отметок'}</div>${lineChart([{c:'var(--ye)',v}],dayLabels(),5)}`}
 function wellRow(){const p=phase(cur);return qRow('well')+(p?`<div class="sub">${PH[p].n}: ${PH[p].t}</div>`:'')}
 function careAnalysis(){const ds=mdays().map(d=>S.base[d]).filter(x=>x&&x.mood);
   if(ds.length<5)return '<div class="empty">Отметьте состояние хотя бы за 5 дней месяца, и здесь появится анализ.</div>';
@@ -634,10 +681,20 @@ function planBottom(){let H,G,L;
   <h2>Прогресс года ${Y}</h2><div class="yr">${rings(hp,gp)}<div>${lg}${yearBars()}</div></div>
   <h2>Прогресс по неделям, месяцам и кварталам</h2><div class="chips">${chips}</div>${pgv==='month'?lg.replace('Цели','Задачи'):lg}${lineChart([{c:'var(--ye)',v:H},{c:'var(--gr)',v:G}],L,100)}
   ${reflHTML()}`}
-const empty=()=>({habits:[],tasks:[],goals:[],focus:{},base:{},joy:{},refl:{},reflDone:{},archR:[],archT:[],archN:[],nts:[],folders:[],archJ:[],archH:[],bdays:[],lists:[],warned:{},notes:'',notesAt:'',main:{},snap:{},v:9});
+const empty=()=>({habits:[],tasks:[],goals:[],focus:{},base:{},joy:{},refl:{},reflDone:{},archR:[],archT:[],archN:[],hgroups:[],nts:[],folders:[],archJ:[],archH:[],bdays:[],lists:[],warned:{},notes:'',notesAt:'',main:{},snap:{},v:9});
 const TOP='<div class="topbar"><button data-a="set" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>';
 function viewSettings(){return `<div class="head"><div class="t"><h1>Настройки</h1><div class="sub">Life.OS</div></div></div>
-  <h2>Напоминания</h2>${ntUI()}<h2>Синхронизация</h2>${syncUI()}<h2>Данные</h2>
+  <h2>Напоминания</h2>
+  <div class="tip">Приложение показывает напоминания только когда оно открыто: так устроены веб-приложения, закрытое приложение не может присылать уведомления. Надёжный способ получать напоминания всегда: добавить их в календарь телефона. Он пришлёт уведомление, даже если Life.OS закрыт. Нажмите кнопку, затем в открывшемся меню выберите «Календарь» (или откройте сохранённый файл) и «Добавить все».</div>
+  <div class="set"><button data-a="icsb">Дни рождения в календарь телефона<small>уведомления за 7 дней, за 1 день и в сам день, каждый год</small></button><button data-a="icst">Предстоящие задачи в календарь телефона<small>за 15 минут до начала (для задач «весь день» в 9:00)</small></button></div>
+  <form class="addf" data-f="ich"><h3>Ежедневное напоминание о привычках</h3>${fr('Время','<input type="time" name="tm" value="20:00">')}<button class="btn">Добавить в календарь телефона</button></form>
+  <h2>Синхронизация между устройствами</h2>
+  <div class="tip">Чтобы записи были одинаковыми на телефоне и компьютере, приложению нужен ваш собственный маленький сервер (инструкция в файле sync-server/README.txt, настройка занимает около 10 минут). Адрес и ключ вводятся один раз на каждом устройстве. Если изменения сделаны на двух устройствах одновременно, приложение спросит, какие данные оставить. Пока сервер не подключён, можно переносить данные файлом: «Сохранить копию данных» и «Загрузить копию данных» ниже.</div>
+  <form class="addf" data-f="sy"><h3>Свой сервер</h3>${fr('Адрес','<input name="u" value="'+esc(SYNC.url||'')+'" placeholder="https://…workers.dev" autocomplete="off">')}${fr('Ключ','<input name="k" type="password" value="'+esc(SYNC.key||'')+'" placeholder="ваш секретный ключ" autocomplete="off">')}<button class="btn">Сохранить и синхронизировать</button></form>
+  <div class="sub">${SYNC.err?'Ошибка: '+esc(SYNC.err):SYNC.last?'Последняя синхронизация: '+new Date(SYNC.last).toLocaleString('ru-RU'):SYNC.url?'Подключено, ждём первой синхронизации':'Не подключено'}</div>
+  ${SYNC.url?'<div class="nav"><button data-a="sysn">Синхронизировать сейчас</button><button data-a="syoff">Отключить</button></div>':''}
+  <h2>Данные</h2>
+  <div class="sub">Фото из дневников хранятся на этом устройстве и в файле резервной копии. Через сервер синхронизации передаются только записи.</div>
   ${confirmWipe?`<div class="verdict bad"><b>Стереть всё?</b><div>Все привычки, задачи, цели, отметки, архив и заметки будут удалены без возможности восстановления.</div></div><div class="mb"><button data-a="wipe" data-id="no">Отмена</button><button class="btn" data-a="wipe" data-id="yes">Да, стереть всё</button></div>`:`<div class="set"><button data-a="wipe" data-id="ask">Обнулить всю статистику<small>Чистое приложение без привычек, задач и отметок</small></button><button data-a="exp">Сохранить копию данных<small>Файл с резервной копией всего приложения</small></button><button data-a="imp">Загрузить копию данных<small>Восстановить из файла</small></button></div>`}`}
 let gtNow=false;function showGT(){if(!S.tipG){S.tipG=true;gtNow=true;save()}return gtNow}
 function viewMap(){const YY=gy||Y,Q=gq||(YY===Y?curQ:1),inY=g=>(g.end||'').slice(0,4)===String(YY),QM=['январь – март','апрель – июнь','июль – сентябрь','октябрь – декабрь'];
@@ -658,6 +715,10 @@ function viewMap(){const YY=gy||Y,Q=gq||(YY===Y?curQ:1),inY=g=>(g.end||'').slice
     <h3>Задачи по месяцам</h3><div class="sub">Они сами попадают на канбан в «К выполнению». Когда задача там станет «Сделано», здесь она отметится выполненной.</div>
     ${[Q*3-3,Q*3-2,Q*3-1].map(m=>`<div class="mf mm2"><b>${new Date(YY,m,1).toLocaleDateString('ru-RU',{month:'long'})}</b>${S.tasks.filter(t=>t.mo===m&&(t.year||Y)===YY).map(mtr).join('')}<form data-f="mt" data-m="${m}"><input name="n" placeholder="Новая задача месяца" maxlength="100" autocomplete="off"><button class="btn">Добавить</button></form></div>`).join('')}
   </div>`}
+const habRow=h=>{const s=streak(h);return `<div class="row ${h.days[cur]?'on':''}" data-hid="${h.id}"><button class="chk" data-a="h" data-id="${h.id}" aria-label="Отметить: ${esc(h.name)}">✓</button><span class="n">${esc(h.name)}</span><button class="pw" data-a="pw" data-id="${h.id}" aria-label="Изменить число раз в неделю">${wcount(h,mon(parse(cur)))}/${pw(h)} в нед.</button>${s?`<span class="streak">🔥 ${s} ${pw(h)<7?'нед.':'дн.'}</span>`:''}${EDB('h',h.id)}<button class="x" data-a="dh" data-id="${h.id}" aria-label="Удалить привычку">×</button></div>`};
+const grpHTML=L=>{const seen=new Set(),o=[];L.forEach(h=>{const g=h.grp&&S.hgroups.find(x=>x.id===h.grp);if(!g)o.push(habRow(h));else if(!seen.has(g.id)){seen.add(g.id);o.push(`<div class="hgrp"><div class="gh2"><b>${esc(g.name)}</b>${EDB('gr',g.id)}</div>${L.filter(x=>x.grp===g.id).map(habRow).join('')}<div class="sub">Разные привычки одной сферы</div></div>`)}});return o.join('')};
+const grpFields=g=>`<div class="q">Группа (сфера)</div><select name="gr" class="gsel"><option value="">Без группы</option>${S.hgroups.map(x=>`<option value="${x.id}" ${x.id===g?'selected':''}>${esc(x.name)}</option>`).join('')}</select><input name="gn" placeholder="Или новая группа, например «Спорт»" maxlength="30" autocomplete="off" style="width:100%;margin-bottom:8px">`;
+const grpFrom=f=>{let id=f.elements.gr?f.elements.gr.value:'';const n=f.elements.gn?f.elements.gn.value.trim():'';if(n){const ex=S.hgroups.find(x=>x.name.toLowerCase()===n.toLowerCase());if(ex)id=ex.id;else{id=uid();S.hgroups.push({id,name:n})}}return id||null};
 function viewToday(){
   const d=parse(cur),isT=cur===iso(new Date());
   const label=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
@@ -668,7 +729,7 @@ function viewToday(){
   <div class="t"><div class="sub">${isT?hi+'!':'Просмотр другого дня'}</div><h1>${label}</h1><div class="sub">${msg}</div></div></div>
   <div class="nav"><button data-a="day" data-id="-1" aria-label="Предыдущий день">‹ Назад</button><button data-a="day" data-id="1" aria-label="Следующий день">Вперёд ›</button>${isT?'':'<button data-a="today">Сегодня</button>'}</div>
   <div class="hh"><h2>Привычки</h2><button class="plus y" data-a="hatp" aria-label="Добавить привычку">+</button></div>
-  ${vis.map(h=>{const s=streak(h);return `<div class="row ${h.days[cur]?'on':''}" data-hid="${h.id}"><button class="chk" data-a="h" data-id="${h.id}" aria-label="Отметить: ${esc(h.name)}">✓</button><span class="n">${esc(h.name)}</span><button class="pw" data-a="pw" data-id="${h.id}" aria-label="Изменить число раз в неделю">${wcount(h,mon(parse(cur)))}/${pw(h)} в нед.</button>${s?`<span class="streak">🔥 ${s} ${pw(h)<7?'нед.':'дн.'}</span>`:''}${EDB('h',h.id)}<button class="x" data-a="dh" data-id="${h.id}" aria-label="Удалить привычку">×</button></div>`}).join('')||'<div class="empty">Пока пусто. Начните с одной простой привычки.</div>'}
+  ${grpHTML(vis)||'<div class="empty">Пока пусто. Начните с одной простой привычки.</div>'}
   ${later.length?`<div class="sub">Начнутся позже: ${later.map(h=>esc(h.name)+' (с '+fmt(h.start)+')').join(', ')}</div>`:''}
   <h2>Задачи дня</h2>
   ${tasks.map(t=>`<div class="row ${t.done?'done':''}" style="border-left:4px solid ${SC[t.sp]||'var(--line)'}"><button class="chk" data-a="t" data-id="${t.id}" aria-label="Отметить задачу">✓</button><span class="n">${tmr(t)}${esc(t.text)}</span>${EDB('t',t.id)}<button class="x" data-a="dt" data-id="${t.id}" aria-label="Удалить задачу">×</button></div>`).join('')||'<div class="empty">На этот день задач нет.</div>'}
@@ -689,27 +750,44 @@ function viewStats(){
   <div class="chart">${days.map((d,i)=>`<div class="col ${pcts[i]?'':'z'}"><i style="height:${Math.max(3,pcts[i]*0.78)}px"></i>${d.toLocaleDateString('ru-RU',{weekday:'short'})}</div>`).join('')}</div>
   ${monthHeat()}
   ${tip?`<div class="tip">${tip}</div>`:''}
-  ${winsHTML()}${longHTML()}${insightsHTML()}${planBottom()}
+  ${xWins()}${longHTML()}${insightsHTML()}${planBottom()}
   `;
 }
 const TI=Object.fromEntries(Object.entries({today:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',board:'<rect x="4" y="4" width="4.5" height="16" rx="1"/><rect x="10" y="4" width="4.5" height="10" rx="1"/><rect x="16" y="4" width="4" height="13" rx="1"/>',goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>',base:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.600-7 10-7 10z"/>',stats:'<path d="M5 20V11M12 20V5M19 20v-7"/>',notes:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>'}).map(([k,v])=>[k,`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>`]));
-function render(){
-  $('#app').innerHTML=TOP+(setOn?viewSettings():tab==='notes'&&arch?viewArchive():({today:viewToday,cal:viewCal,board:viewBoard,goals:viewMap,stats:viewStats,base:viewBase,notes:viewNotes})[tab]())+loadPop()+planPop()+sumPop()+edPop()+rPop()+bkPop()+hEndPop()+cdPop()+addPop()+calPop()+habPop();
+function render(){xPre();
+  $('#app').innerHTML=TOP+(setOn?viewSettings():tab==='notes'&&arch?viewArchive():({today:viewToday,cal:viewCal,board:viewBoard,goals:viewMap,stats:viewStats,base:viewBase,notes:viewNotes})[tab]())+loadPop()+planPop()+sumPop()+edPop()+rPop()+bkPop()+hEndPop()+cdPop()+addPop()+calPop()+habPop()+syncPop()+xPop();
     $('#tabs').innerHTML=[['today',TI.today,'Сегодня'],['cal',TI.cal,'Календарь'],['board',TI.board,'Канбан'],['base',TI.base,'Забота'],['stats',TI.stats,'Планёрка'],['notes',TI.notes,'Заметки']].map(([k,i,v])=>`<button data-a="tab" data-id="${k}" class="${tab===k||(k==='board'&&tab==='goals')?'a':''}"><i class="tabi">${i}</i>${v}</button>`).join('');
-}
+xDecor();}
 const toastEl=document.createElement('div');toastEl.id='toast';document.body.appendChild(toastEl);['fpbox','hintbox','brbox'].forEach(i=>{const e=document.createElement('div');e.id=i;document.body.appendChild(e)});let toastT;
 function toast(m,undo){toastEl.innerHTML='<span></span>'+(undo?'<button>Отменить</button>':'');toastEl.firstChild.textContent=m;toastEl.className='on';if(undo)toastEl.querySelector('button').onclick=()=>{undo();toastEl.className=''};clearTimeout(toastT);toastT=setTimeout(()=>toastEl.className='',6000)}
-async function expData(){S.bkAt=iso(new Date());save();const n='life-os-'+iso(new Date())+'.json',f=new File([JSON.stringify(S)],n,{type:'application/json'});
+async function expFile(name,text,mime){const f=new File([text],name,{type:mime});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e.name==='AbortError')return}const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Файл сохранён. Откройте его, чтобы добавить в календарь')}
+const icsEsc=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'),icsStamp=()=>new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),d8=k=>k.replace(/-/g,'');
+const icsAl=(tr,txt)=>`BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${icsEsc(txt)}\r\nTRIGGER:${tr}\r\nEND:VALARM\r\n`;
+const icsWrap=L=>'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LifeOS//RU\r\nCALSCALE:GREGORIAN\r\n'+L.join('')+'END:VCALENDAR\r\n';
+function icsBd(){const y=new Date().getFullYear();return S.bdays.length?icsWrap(S.bdays.map(b=>`BEGIN:VEVENT\r\nUID:bd-${b.id}@lifeos\r\nDTSTAMP:${icsStamp()}\r\nDTSTART;VALUE=DATE:${y}${b.md.replace('-','')}\r\nRRULE:FREQ=YEARLY\r\nSUMMARY:${icsEsc('День рождения: '+b.name)}\r\n${icsAl('-P6DT15H','Через 7 дней день рождения: '+b.name)}${icsAl('-PT15H','Завтра день рождения: '+b.name)}${icsAl('PT9H','Сегодня день рождения: '+b.name)}END:VEVENT\r\n`)):''}
+function icsTasks(){const T=iso(new Date()),L=S.tasks.filter(t=>t.date&&!t.done&&(t.date>=T||t.rep)).map(t=>{const ad=t.allday||!t.time,dt=ad?`DTSTART;VALUE=DATE:${d8(t.date)}`:`DTSTART:${d8(t.date)}T${t.time.replace(':','')}00`,
+    en=ad?'':(()=>{const[h,m]=t.time.split(':').map(Number),e=h*60+m+(t.dur||60);return `DTEND:${d8(t.date)}T${String(Math.min(23,Math.floor(e/60))).padStart(2,'0')}${String(e%60).padStart(2,'0')}00\r\n`})(),
+    DY=['MO','TU','WE','TH','FR','SA','SU'],rr=t.rep?`RRULE:FREQ=${t.rep.k==='week'?'WEEKLY'+(t.rep.days&&t.rep.days.length?';BYDAY='+t.rep.days.map(i=>DY[i]).join(','):''):t.rep.k==='month'?'MONTHLY':'YEARLY'}\r\n`:'';
+    return `BEGIN:VEVENT\r\nUID:t-${t.id}@lifeos\r\nDTSTAMP:${icsStamp()}\r\n${dt}\r\n${en}${rr}SUMMARY:${icsEsc(t.text)}\r\n${t.note?'DESCRIPTION:'+icsEsc(t.note)+'\r\n':''}${icsAl(ad?'PT9H':'-PT15M',t.text)}END:VEVENT\r\n`});return L.length?icsWrap(L):''}
+function icsHab(tm){const [h,m]=(tm||'20:00').split(':'),y=iso(new Date());return icsWrap([`BEGIN:VEVENT\r\nUID:habits@lifeos\r\nDTSTAMP:${icsStamp()}\r\nDTSTART:${d8(y)}T${h}${m}00\r\nDTEND:${d8(y)}T${h}${String(Math.min(59,+m+15)).padStart(2,'0')}00\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Отметить привычки в Life.OS\r\n${icsAl('-PT0M','Отметьте привычки за сегодня в Life.OS')}END:VEVENT\r\n`])}
+function icsAct(a){const t=a==='icsb'?icsBd():icsTasks();if(!t){toast(a==='icsb'?'Сначала добавьте дни рождения в календаре':'Нет предстоящих задач с датой');return}expFile(a==='icsb'?'lifeos-birthdays.ics':'lifeos-tasks.ics',t,'text/calendar')}
+async function expData(){S.bkAt=iso(new Date());save();const n='life-os-'+iso(new Date())+'.json',f=new File([JSON.stringify(await xExportObj())],n,{type:'application/json'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});return}}catch(e){if(e.name==='AbortError')return}
   const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=n;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Копия сохранена')}
 const impf=document.createElement('input');impf.type='file';impf.accept='.json,application/json';impf.hidden=true;document.body.appendChild(impf);
-impf.onchange=()=>{const f=impf.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||!Array.isArray(o.habits)||!Array.isArray(o.tasks))throw 0;if(!confirm('Заменить текущие данные копией из файла?'))return;try{localStorage.setItem('ritm-prev',JSON.stringify(S))}catch(e){}S=o;migrate();save();render();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}});impf.value=''};
+impf.onchange=()=>{const f=impf.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||!Array.isArray(o.habits)||!Array.isArray(o.tasks))throw 0;if(!confirm('Заменить текущие данные копией из файла?'))return;if(o._photos){xImpPh(o._photos);delete o._photos}S=o;migrate();save();render();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}});impf.value=''};
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;
   const a=el.dataset.a,id=el.dataset.id;
   if(a&&a.startsWith('fp')){fpAct(a,el);return}
   if(a&&a.startsWith('br')){brAct(a);return}
-  if(a&&a.startsWith('syn-')){synAct(a);return}
+  if(a&&a.startsWith('ics')){icsAct(a);return}
+  if(a&&a.startsWith('x_')){xAct(a,el);return}
+  if(a==='sysn'){syncNow();return}
+  if(a==='syoff'){SYNC={};syncSave();render();return}
+  if(a==='syk'){syncConflict=null;syncPush().then(()=>render()).catch(e=>{SYNC.err=String(e.message||e);syncSave();render()});render();return}
+  if(a==='syt'){const r=syncConflict;syncConflict=null;syncPull(r);return}
+  if(a==='syl'){syncConflict=null;render();return}
   if(a==='hx'){S.hints=S.hints||{};S.hints[id]=1;save();document.getElementById('hintbox').innerHTML='';return}
   const DEL=['dh','dt','dg','dn','db','ldl'].includes(a),bef=DEL?JSON.stringify(S):null;
   if(a==='tab'){qedit=null;addH=addC=addT=false;tab=id;try{localStorage.setItem('ritm-tab',id)}catch(e){}setOn=arch=notesOn=false;window.scrollTo(0,0)}
@@ -754,9 +832,10 @@ document.addEventListener('click',e=>{
   else if(a==='pin'){const k=el.dataset.k,L=k==='n'?S.nts:k==='l'?S.lists:S.folders,o=L.find(x=>x.id===id);if(o){if(!o.pin&&pinned()>=10)toast('Закрепить можно не больше 10 записей');else o.pin=!o.pin}}
   else if(a==='cd')delc={k:el.dataset.k,id}
   else if(a==='cdx')delc=null
-  else if(a==='cdy'&&delc){const k=delc.k,i=delc.id;if(k==='n')S.nts=S.nts.filter(x=>x.id!==i);else if(k==='l')S.lists=S.lists.filter(x=>x.id!==i);else if(k==='f'){S.nts=S.nts.filter(x=>x.f!==i);S.lists=S.lists.filter(x=>x.f!==i);S.folders=S.folders.filter(x=>x.id!==i);if(nf===i)nf=null}else if(k==='ar')S.archR=S.archR.filter(x=>x.id!==i);else if(k==='aj')S.archJ=S.archJ.filter(x=>x.id!==i);else if(k==='at')S.archT=S.archT.filter(x=>x.id!==i);else if(k==='ah')S.archH=S.archH.filter(x=>x.id!==i);delc=null}
+  else if(a==='cdy'&&delc){const k=delc.k,i=delc.id;if(k==='n')S.nts=S.nts.filter(x=>x.id!==i);else if(k==='l')S.lists=S.lists.filter(x=>x.id!==i);else if(k==='f'){S.nts=S.nts.filter(x=>x.f!==i);S.lists=S.lists.filter(x=>x.f!==i);S.folders=S.folders.filter(x=>x.id!==i);if(nf===i)nf=null}else if(k==='ar')S.archR=S.archR.filter(x=>x.id!==i);else if(k==='aj')S.archJ=S.archJ.filter(x=>x.id!==i);else if(k==='at')S.archT=S.archT.filter(x=>x.id!==i);else if(k==='ah')S.archH=S.archH.filter(x=>x.id!==i);else if(k==='jr'){const e=S.journal.find(x=>x.id===i);if(e)(e.ph||[]).forEach(phDel);S.journal=S.journal.filter(x=>x.id!==i)}else if(k==='fd'){const e=S.diary.find(x=>x.id===i);if(e)(e.ph||[]).forEach(phDel);S.diary=S.diary.filter(x=>x.id!==i)}delc=null}
   else if(a==='atp')addT=true
   else if(a==='atx')addT=false
+  else if(a==='gdel'){S.habits.forEach(h=>{if(h.grp===id)h.grp=null});S.hgroups=S.hgroups.filter(x=>x.id!==id);edt=null}
   else if(a==='hatp')addH=true
   else if(a==='hatx')addH=false
   else if(a==='pmv'){const c0=new Date().getMonth();pmI=Math.max(0,Math.min(c0,(pmI==null?c0:pmI)+ +id))}
@@ -779,7 +858,7 @@ document.addEventListener('click',e=>{
   else if(a==='cyc'){S.cycle=S.cycle||{on:false,len:28,per:5,start:''};S.cycle.on=!S.cycle.on}
   else if(a==='per')S.period=id;
   else if(a==='pw'){const h=S.habits.find(x=>x.id===id);h.perWeek=pw(h)%7+1}
-  else if(a==='mood'){if(cur<=iso(new Date())){const b=(S.base[cur]=S.base[cur]||{});b.mood=b.mood===+id?0:+id}}
+  else if(a==='mood'){if(cur<=iso(new Date())){const b=(S.base[cur]=S.base[cur]||{});const sl=XT.slot||xSlotDef();b[sl]=+id;XT.moodEd=null;b.mood=b.pm||b.am||0}}
   else if(a==='rsub'){const t=[...document.querySelectorAll('textarea[data-r]')].map(x=>x.value.trim()),n=t.filter(Boolean).length;if(!n)reflErr=true;else if(n<3){reflErr=false;rconf=n}else{S.archR.push({date:iso(new Date()),a:t,n:3});S.reflLast=iso(new Date());S.refl[mk]=null;reflErr=false}}
   else if(a==='addhab'){tab='today';setOn=arch=notesOn=false;addH=true}
   else if(a==='undo'){if(undoStack.length){const u=JSON.parse(undoStack.pop());S.tasks=u.t;S.archT=u.a}}
@@ -800,20 +879,22 @@ document.addEventListener('click',e=>{
   else if(a==='by')boardY+= +id;
   else if(a==='df'){const k=fkey(id),f=(S.focus[k]||[]).splice(+el.dataset.i,1)[0];if(f&&f.id)S.tasks=S.tasks.filter(t=>t.fid!==f.id)}
   else if(a==='demo'){S=seed();migrate();undoStack=[]}
-  else if(a==='wipe'){if(id==='ask')confirmWipe=true;else if(id==='no')confirmWipe=false;else{S=empty();migrate();undoStack=[];confirmWipe=false;boardY=Y}}
+  else if(a==='wipe'){if(id==='ask')confirmWipe=true;else if(id==='no')confirmWipe=false;else{xWipePh();S=empty();migrate();undoStack=[];confirmWipe=false;boardY=Y}}
   save();render();if(DEL)toast('Удалено',()=>{S=JSON.parse(bef);save();render()});if(toEnd){toEnd=false;const hf=document.querySelector('form[data-f=h]');if(hf)hf.scrollIntoView()}
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
   const f=e.target,v=n=>f.elements[n]?f.elements[n].value.trim():'';
-  if(f.dataset.f==='h'&&v('n'))S.habits.push({id:uid(),name:v('n'),days:{},perWeek:+v('w')||7,start:v('hs')||'',end:v('he')&&v('he')>=(v('hs')||'')?v('he'):''});
+  if(f.dataset.f==='h'&&v('n'))S.habits.push({id:uid(),name:v('n'),days:{},perWeek:+v('w')||7,start:v('hs')||'',end:v('he')&&v('he')>=(v('hs')||'')?v('he'):'',grp:grpFrom(f)});
   if(f.dataset.f==='t'&&v('n'))S.tasks.push({id:uid(),text:v('n'),date:cur,time:v('tm'),done:false,status:'planned'});
   if(f.dataset.f==='k'&&v('n'))S.tasks.push({id:uid(),text:v('n'),date:v('d'),year:boardY,done:false,status:v('d')?'planned':'todo'});
   if(f.dataset.f==='g'&&v('n')&&+v('m')>0){let hb=v('h')||null;if(hb==='__new'){const nm=v('hn');if(nm){const nh={id:uid(),name:nm,days:{}};S.habits.push(nh);hb=nh.id}else hb=null}S.goals.push({id:uid(),name:v('n'),target:+v('m'),cur:0,unit:v('u')||(hb?'дней':''),habit:hb,start:iso(new Date()),period:v('p')||'month',end:endOf(v('p')||'month'),parent:v('pr')||null})}
   if(f.dataset.f==='f'&&v('n')){const k=fkey(f.dataset.id);(S.focus[k]=S.focus[k]||[]).push(f.dataset.id[0]==='q'?{id:uid(),text:v('n')}:v('n'))}
   if(f.dataset.f==='ft'&&v('n'))S.tasks.push({id:uid(),text:v('n'),date:'',done:false,status:'todo',fid:f.dataset.id,year:Y});
+  if(f.dataset.f==='ich')expFile('lifeos-habits-reminder.ics',icsHab(v('tm')),'text/calendar');
+  if(f.dataset.f==='sy'){SYNC.url=v('u').trim();SYNC.key=v('k').trim();SYNC.err='';syncSave();syncNow()}
   if(f.dataset.f==='k2')addT=false;if(f.dataset.f==='h')addH=false;if(f.dataset.f==='c2')addC=false;
-  if(f.dataset.f==='ed'&&edt){const o=edObj();if(o&&v('n')){const k=edt.k,t=v('n'),E=n=>f.elements[n];if(k==='t'){o.text=t;if(E('nt'))o.note=E('nt').value.trim();if(E('dl'))o.dl=E('dl').value;if(E('g'))o.goal=E('g').value||null}else if(k==='h'){o.name=t;o.start=E('hs').value;o.end=E('he').value&&E('he').value>=o.start?E('he').value:''}else if(k==='g'||k==='f')o.name=t;else if(k==='l'){o.title=t;if(o.type==='table'&&E('nc')){const c=E('nc').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,5);if(c.length){o.rows=o.rows.map(r=>c.map((_,i)=>r[i]||''));o.cols=c}}}else o.text=t;if(E('fo'))o.f=E('fo').value||null}edt=null}
+  if(f.dataset.f==='ed'&&edt){const o=edObj();if(o&&v('n')){const k=edt.k,t=v('n'),E=n=>f.elements[n];if(k==='t'){o.text=t;if(E('nt'))o.note=E('nt').value.trim();if(E('dl'))o.dl=E('dl').value;if(E('g'))o.goal=E('g').value||null}else if(k==='h'){o.name=t;o.start=E('hs').value;o.end=E('he').value&&E('he').value>=o.start?E('he').value:'';o.grp=grpFrom(f)}else if(k==='g'||k==='f'||k==='gr')o.name=t;else if(k==='l'){o.title=t;if(o.type==='table'&&E('nc')){const c=E('nc').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,5);if(c.length){o.rows=o.rows.map(r=>c.map((_,i)=>r[i]||''));o.cols=c}}}else o.text=t;if(E('fo'))o.f=E('fo').value||null}edt=null}
   if(f.dataset.f==='pl'&&plan){const t=S.tasks.find(x=>x.id===plan.id);if(t){snap();if(!t.year)t.year=boardY;t.date=plan.d;t.time=plan.tm||'09:00';t.dur=+plan.du;t.allday=false;t.status='planned';t.done=false;if(!S.noWarn&&!S.warned[t.date]&&dayItems(t.date).length>5){S.warned[t.date]=1;loadMsg=t.date}}plan=null}
   if(f.dataset.f==='n2'&&v('n'))S.nts.push({id:uid(),cat:f.dataset.cat,text:v('n'),date:iso(new Date()),pin:false,f:nf||null});
   if(f.dataset.f==='nfd'&&v('n'))S.folders.push({id:uid(),name:v('n'),cat:nc,pin:false});
@@ -830,10 +911,10 @@ document.addEventListener('submit',e=>{
     cur=d;calM=d.slice(0,8)+'01'}
   save();render();
 });
-document.addEventListener('input',e=>{const s=e.target;if(s.type==='range'){const b=(S.base[cur]=S.base[cur]||{});if(s.max!=='5')b[s.dataset.k]=+s.value;const o=s.parentNode.querySelector('b');if(o)o.textContent=s.value+'/'+s.max;const w=s.parentNode.querySelector('[data-w]');if(w){w.textContent=SCALE[s.value-1];w.classList.remove('unset')}s.classList.remove('unset');return}
+document.addEventListener('input',e=>{const s=e.target;if(s.type==='range'&&!s.dataset.x){const b=(S.base[cur]=S.base[cur]||{});if(s.max!=='5')b[s.dataset.k]=+s.value;const o=s.parentNode.querySelector('b');if(o)o.textContent=s.value+'/'+s.max;const w=s.parentNode.querySelector('[data-w]');if(w){w.textContent=(SC5[s.dataset.k]||SCALE)[s.value-1];w.classList.remove('unset')}s.classList.remove('unset');return}
   if(s.matches&&s.matches('textarea.auto')){s.style.height='auto';s.style.height=Math.min(s.scrollHeight+2,132)+'px'}
   if(s.matches&&s.matches('textarea[data-notes]')){S.notes=s.value;S.notesAt=iso(new Date());save()}});
-document.addEventListener('pointerup',e=>{const s=e.target;if(s.type==='range'&&s.max!=='5'&&s.classList.contains('unset')){const b=(S.base[cur]=S.base[cur]||{});b[s.dataset.k]=+s.value;save();render()}});
+document.addEventListener('pointerup',e=>{const s=e.target;if(s.type==='range'&&!s.dataset.x&&s.max!=='5'&&s.classList.contains('unset')){const b=(S.base[cur]=S.base[cur]||{});b[s.dataset.k]=+s.value;save();render()}});
 document.addEventListener('change',e=>{const s=e.target,d=s.dataset||{};
   if(d.tc!==undefined){const l=S.lists.find(x=>x.id===d.tc);if(l){l.rows[+d.row][+d.col]=s.value;save()}}
   else if(s.form&&s.form.dataset.f==='pl'&&plan)plan[s.name]=s.value
@@ -843,7 +924,7 @@ document.addEventListener('change',e=>{const s=e.target,d=s.dataset||{};
   else if(s.name==='rp')s.form.classList.toggle('rpw',s.value==='week')
   else if(d.notes!==undefined){S.notes=s.value;S.notesAt=iso(new Date());save()}
   else if(d.qf!==undefined){S.focus[/-\d{4}$/.test(d.qf)?d.qf:fkey(d.qf)]=s.value.trim()?[{id:'qf',text:s.value.trim()}]:[];save()}
-  else if(s.type==='range'&&s.max!=='5'){save();render()}
+  else if(s.type==='range'&&!s.dataset.x&&s.max!=='5'){save();render()}
   else if(d.j!==undefined){const a=(S.joy[cur]=S.joy[cur]||['','','']);a[+d.j]=s.value;save()}
   else if(d.r!==undefined){const a=(S.refl[mk]=S.refl[mk]||['','','']);a[+d.r]=s.value;save()}
   else if(d.main!==undefined){S.main[gy||Y]=s.value;save()}
@@ -899,91 +980,393 @@ document.addEventListener('focusout',()=>document.body.classList.remove('kb'));
 setTimeout(()=>{const s=document.getElementById('splash');if(s)s.remove()},2100);
 {const t=new Date(),k=iso(t);S.sumSeen=S.sumSeen||{};if(S.seen){if(t.getDay()===0)sumQ.push('week');if(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1).getDate()===1)sumQ.push('month');sumQ=sumQ.filter(x=>!S.sumSeen[x+k])}}
 let lastToday=iso(new Date());
+const syncSave=()=>{try{localStorage.setItem('ritm-sync',JSON.stringify(SYNC))}catch(e){}};
+function syncPull(rem){S=rem.d;migrate();S.upd=rem.t;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SYNC.at=rem.t;SYNC.last=Date.now();SYNC.err='';syncSave();syncConflict=null;render()}
+async function syncPush(){if(!SYNC.dev){SYNC.dev=uid();syncSave()}const t=S.upd||Date.now();S.upd=t;const r=await fetch(SYNC.url,{method:'PUT',headers:{'Authorization':'Bearer '+SYNC.key,'Content-Type':'application/json'},body:JSON.stringify({t,d:S,dev:SYNC.dev})});if(!r.ok)throw new Error('ошибка '+r.status);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SYNC.at=t;SYNC.last=Date.now();SYNC.err='';syncSave()}
+async function syncNow(){if(!SYNC.url||syncBusy)return;syncBusy=true;try{if(!SYNC.dev){SYNC.dev=uid();syncSave()}const r=await fetch(SYNC.url,{headers:{'Authorization':'Bearer '+SYNC.key},cache:'no-store'});if(r.status===401)throw new Error('неверный ключ доступа');let rem=null;if(r.status===200)rem=await r.json();else if(r.status!==204&&r.status!==404)throw new Error('ошибка '+r.status);
+    const at=SYNC.at||0,lc=(S.upd||0)>at;
+    if(!rem)await syncPush();else if(rem.t>at&&lc&&rem.dev!==SYNC.dev){syncConflict=rem;render();return}else if(rem.t>at)syncPull(rem);else if(lc)await syncPush();else{SYNC.last=Date.now();SYNC.err='';syncSave()}
+  }catch(e){SYNC.err=String(e.message||e);syncSave()}finally{syncBusy=false;if(setOn)render()}}
+const syncPop=()=>syncConflict?`<div class="ov"></div><div class="pop sm"><b>Какие данные оставить?</b><p>На сервере и на этом устройстве записаны разные данные (так бывает при первом подключении или если вы меняли данные на двух устройствах сразу). Выберите, какие оставить: вторые будут заменены.</p><button class="btn" data-a="syk" style="width:100%">Оставить данные этого устройства</button><button data-a="syt" style="width:100%;margin-top:6px">Взять данные с сервера</button><button data-a="syl" style="width:100%;margin-top:6px">Решу позже</button></div>`:'';
 function bkCheck(){const T=iso(new Date());S.bkAt=S.bkAt||T;bkOn=!!S.seen&&Math.round((parse(T)-parse(S.bkAt))/864e5)>=30&&S.bkSn!==T}
 function dayRoll(){const t=iso(new Date());if(t===lastToday)return;if(t.slice(0,4)!==String(Y)){location.reload();return}if(cur===lastToday){cur=t;calM=t.slice(0,8)+'01'}lastToday=t;bkCheck();render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayRoll()});window.addEventListener('focus',dayRoll);window.addEventListener('pageshow',dayRoll);setInterval(dayRoll,30000);
-{const _r=render;render=function(){_r();setTimeout(showHint,400)};setTimeout(showHint,2600)}
+/* ===== Life.OS расширение v28: иконки, фото, оценки, рекомендации ===== */
+const XT={dk:null,slot:null,moodEd:null,sd:null,sleepEd:false,actEd:false,actCfg:false,rr:0,rs:null,restEd:false,restCfg:false,ritEd:null,ritNew:false,fd:null,jd:null,jo:{},lb:null,hist:'m',ps:0};
+function xDefRest(){return ['Ничего не сделала','Ничегонеделание','Сон днём','Ранний отбой','Медитация','Дыхательная практика','Тёплая ванна','Горячий душ','Прогулка','Время на природе','Общение с близкими','Разговор с подругой','Объятия','Время с питомцем','Чтение','Просмотр фильма','Музыка','Творчество','Рисование','Дневник','Йога','Растяжка','Массаж','Уход за собой','Вкусная еда','Чай в тишине','Время без телефона','Хобби','Игры','Танцы','Лёгкая тренировка','Смена обстановки','Кафе','Салон красоты','Ароматерапия','Уютный вечер','Баня или сауна','Помощь другим','Выписать мысли на бумагу','Выговориться']}
+function xDefRit(){return [{id:'rit1',name:'Ритуал перед сном',items:['Тёплый душ','Вечер без соцсетей','Проветрить комнату','Приглушить свет за час до сна','Без кофе после 15:00','Лёгкий ужин за 2–3 часа до сна','Растяжка или чтение'].map(t=>({id:uid(),text:t}))}]}
 
-/* ===== синхронизация (приватный GitHub Gist), копии, десктоп ===== */
-var SK='ritm-sync',cfg=(function(){try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}})(),syT=null,syBusy=false,syApplying=false,syMsg='',syLast=0,errT=0;
-function cfgSave(){try{localStorage.setItem(SK,JSON.stringify(cfg))}catch(e){}}
-function saveErr(){if(Date.now()-errT<30000)return;errT=Date.now();try{toast('Не удалось сохранить: память браузера переполнена или закрыта. Сделайте копию в Настройках.')}catch(e){}}
-function gh(p,o){o=o||{};return fetch('https://api.github.com'+p,Object.assign({},o,{headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}})).then(function(r){if(!r.ok)throw new Error(String(r.status));return r.json()})}
-async function gistRead(){const g=await gh('/gists/'+cfg.gid),f=g.files&&g.files['life-os.json'];if(!f)return null;const t=f.truncated?await (await fetch(f.raw_url)).text():f.content;return t?JSON.parse(t):null}
-async function gistPush(){const body=JSON.stringify({files:{'life-os.json':{content:JSON.stringify(S)}}});await gh('/gists/'+cfg.gid,{method:'PATCH',body});cfg.base=S.mt||0;cfgSave();setBase()}
-function applyRemote(R){if(!R||!Array.isArray(R.habits)||!Array.isArray(R.tasks))return;syApplying=true;try{try{localStorage.setItem('ritm-prev',JSON.stringify(S))}catch(e){}S=R;migrate();localStorage.setItem(KEY,JSON.stringify(S));cfg.base=S.mt||0;cfgSave();setBase()}finally{syApplying=false}render();toast('Данные обновлены с другого устройства')}
-function syncSoon(){if(!cfg.gid||syApplying)return;clearTimeout(syT);syT=setTimeout(function(){sync()},4000)}
-async function sync(manual){if(!cfg.gid||syBusy)return;if(!navigator.onLine){if(manual)toast('Нет интернета');return}
-  const ae=document.activeElement,typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);syBusy=true;
-  try{const R=await gistRead(),rm=R&&R.mt||0,base=cfg.base||0,lm=S.mt||0;
-    if(R&&rm>base&&lm>base&&getBase()){try{localStorage.setItem('ritm-conflict',JSON.stringify(R))}catch(e){}mergeIn(R);await gistPush()}
-    else if(R&&rm>base&&lm>base){const keep=confirm('Данные менялись на двух устройствах.\nOK — оставить версию с этого устройства.\nОтмена — взять версию из облака.\n(Вторая версия сохранится как резервная.)');
-      try{localStorage.setItem('ritm-conflict',JSON.stringify(keep?R:S))}catch(e){}
-      if(keep)await gistPush();else applyRemote(R)}
-    else if(R&&rm>base){if(!typing)applyRemote(R)}
-    else if(lm>base||!R)await gistPush();
-    syLast=Date.now();syMsg='';if(manual)toast('Синхронизировано')}
-  catch(e){syMsg=e.message==='401'?'Токен не подошёл. Подключите заново.':'Нет связи, повторю позже';if(manual)toast(syMsg)}
-  finally{syBusy=false;if(setOn)render()}}
-function syncUI(){const hm=syLast?new Date(syLast).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'ещё не было';
-  if(cfg.gid)return `<div class="set"><button data-a="syn-now">Синхронизировать сейчас<small>${syMsg?esc(syMsg):'Включена · последняя: '+hm}</small></button><button data-a="syn-code">Показать код для другого устройства<small>Не передавайте его другим: в нём ключ доступа</small></button><button data-a="syn-off">Отключить синхронизацию<small>Данные на этом устройстве останутся</small></button></div>`;
-  return `<div class="set"><button data-a="syn-on">Включить синхронизацию<small>Нужен бесплатный аккаунт GitHub и токен с правом gist (инструкция в README)</small></button><button data-a="syn-join">У меня уже есть код с другого устройства<small>Подключить этот телефон или компьютер</small></button></div>`}
-async function synAct(a){try{
-  if(a==='syn-on'){const t=(prompt('Вставьте токен GitHub (право только gist):')||'').trim();if(!t)return;cfg={token:t};const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:'Life.OS sync',public:false,files:{'life-os.json':{content:JSON.stringify(S)}}})});cfg.gid=g.id;cfg.base=S.mt||0;cfgSave();setBase();prompt('Скопируйте этот код и вставьте на втором устройстве:',btoa(cfg.token+'|'+cfg.gid));toast('Синхронизация включена');render()}
-  else if(a==='syn-code'){prompt('Код для второго устройства:',btoa(cfg.token+'|'+cfg.gid))}
-  else if(a==='syn-join'){const c=(prompt('Вставьте код с другого устройства:')||'').trim();if(!c)return;const p=atob(c).split('|');if(p.length!==2)throw new Error('bad');cfg={token:p[0],gid:p[1]};const R=await gistRead();if(R&&confirm('Заменить данные на этом устройстве данными из облака?\n(Текущие сохранятся как резервная копия.)')){applyRemote(R)}else{cfg.base=R?R.mt||0:0}cfgSave();render()}
-  else if(a==='syn-ntf'){if(nt.on)nt.on=false;else if('Notification' in window)nt.on=(await Notification.requestPermission())==='granted';else toast('Этот браузер не поддерживает уведомления');if(!nt.on&&'Notification' in window&&Notification.permission==='denied')toast('Уведомления запрещены в настройках браузера');ntSave();render()}
-  else if(a==='syn-lead'){const L=[0,10,30];nt.lead=L[(L.indexOf(nt.lead==null?10:nt.lead)+1)%3];ntSave();render()}
-  else if(a==='syn-eve'){const L=['','19:00','20:00','21:00'];nt.eve=L[(L.indexOf(nt.eve||'')+1)%4];ntSave();render()}
-  else if(a==='syn-now')sync(true);
-  else if(a==='syn-off'){if(confirm('Отключить синхронизацию на этом устройстве?')){cfg={};cfgSave();render()}}
-}catch(e){cfg=cfg.gid?cfg:{};toast(e.message==='401'||e.message==='404'?'Токен или код не подошёл':'Не получилось. Проверьте код и интернет.')}}
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-syLast>20000)sync()});
-window.addEventListener('online',function(){sync()});setInterval(function(){if(!document.hidden)sync()},90000);setTimeout(function(){sync()},1500);
-/* несколько вкладок / окон: подхватываем изменения друг друга */
-window.addEventListener('storage',function(e){if(e.key!==KEY||!e.newValue)return;const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;try{const o=JSON.parse(e.newValue);if(o&&o.habits){S=o;migrate();render()}}catch(_){}});
-/* не даём браузеру стереть данные; на повторном запуске пропускаем заставку */
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-try{if(sessionStorage.getItem('ls')){const sp=document.getElementById('splash');if(sp)sp.remove()}else sessionStorage.setItem('ls','1')}catch(e){}
-/* горячие клавиши на компьютере: 1–6 вкладки, N добавить, Ctrl+Z отменить */
-document.addEventListener('keydown',function(e){const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){const u=document.querySelector('[data-a="undo"]');if(u){e.preventDefault();u.click()}return}
-  if(e.ctrlKey||e.metaKey||e.altKey)return;const T=['today','cal','board','goals','base','stats'],i=+e.key;
-  if(i>=1&&i<=6){const b=document.querySelector('[data-a="tab"][data-id="'+T[i-1]+'"]');if(b)b.click()}
-  else if(e.key==='n'||e.key==='т'){const b=document.querySelector('.fab,.ktop .plus,.hh .plus');if(b){e.preventDefault();b.click()}}});
+/* --- иконки --- */
+const IP={bolt:'<path d="M13 3L5 13h6l-1 8 8-11h-6z"/>',trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',award:'<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>',history:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v5l3 2"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',food:'<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"/><path d="M17 3c-2 2-3 5-3 8h3v10"/>',activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19l8-8"/>',wind:'<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',scale:'<path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-2 6a3 3 0 0 0 4 0zM19 8l-2 6a3 3 0 0 0 4 0z"/>',up:'<path d="M12 19V6M6 11l6-6 6 6"/>',down:'<path d="M12 5v13M6 13l6 6 6-6"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/>'};
+const ic=(n,s)=>`<svg class="ic" width="${s||18}" height="${s||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||''}</svg>`;
+const XH2=[[/Победы|Итог месяца/,'award'],[/Дисциплина/,'bolt'],[/История/,'history'],[/Нейробаланс|Состояние/,'scale'],[/Самочувствие/,'heart'],[/^Сон|Аналитика сна|сон,/,'moon'],[/Питани|Пищев/,'food'],[/Активност/,'activity'],[/Восстановл|Лучше всего/,'leaf'],[/Стресс|дыхани/i,'wind'],[/эффект/,'star'],[/Недельн/,'cal'],[/Здоровье и привычки|Инсайты|Анализ/,'bulb'],[/Задачи дня|^Сегодня/,'check'],[/Привычки/,'check'],[/Радости/,'sun'],[/Серии|Прогресс/,'trend'],[/Последние 7/,'activity'],[/Рефлекс|Архив/,'book'],[/Динамика/,'trend'],[/Доска/,'list'],[/Напоминания/,'cal'],[/Синхрон|Данные/,'gear']];
+function xDecor(){try{document.querySelectorAll('#app h2').forEach(h=>{if(h.querySelector('.hi'))return;const t=h.textContent.trim(),m=XH2.find(r=>r[0].test(t));if(m)h.insertAdjacentHTML('afterbegin','<span class="hi">'+ic(m[1],17)+'</span>')});const p=document.querySelector('.pop.xp');if(p&&XT.ps)p.scrollTop=XT.ps;xHydrate();xJFilter()}catch(e){}}
+function xPre(){const p=document.querySelector('.pop.xp');XT.ps=p?p.scrollTop:0}
 
-/* ===== автослияние правок с двух устройств (трёхстороннее) ===== */
-function getBase(){try{return JSON.parse(localStorage.getItem('ritm-base'))}catch(e){return null}}
-function setBase(){try{localStorage.setItem('ritm-base',JSON.stringify(S))}catch(e){}}
-function jeq(a,b){return JSON.stringify(a)===JSON.stringify(b)}
-function isObj(x){return x&&typeof x==='object'&&!Array.isArray(x)}
-function idArr(a){return Array.isArray(a)&&a.length>0&&a.every(function(x){return isObj(x)&&x.id!=null})}
-function merge3(b,l,r){
-  if(jeq(l,r))return l;if(jeq(b,l))return r;if(jeq(b,r))return l;
-  if(l===undefined)return r;if(r===undefined)return l;
-  if(isObj(l)&&isObj(r)){const o={},bb=isObj(b)?b:{};new Set(Object.keys(l).concat(Object.keys(r))).forEach(function(k){const v=merge3(bb[k],l[k],r[k]);if(v!==undefined)o[k]=v});return o}
-  if(Array.isArray(l)&&Array.isArray(r)&&(idArr(l)||idArr(r)||(!l.length&&idArr(r)))){
-    const bm={},lm={},rm={};(Array.isArray(b)?b:[]).forEach(function(x){if(x&&x.id!=null)bm[x.id]=x});l.forEach(function(x){lm[x.id]=x});r.forEach(function(x){rm[x.id]=x});
-    const ids=l.map(function(x){return x.id}).concat(r.filter(function(x){return !(x.id in lm)}).map(function(x){return x.id})),out=[];
-    ids.forEach(function(id){const v=merge3(bm[id],lm[id],rm[id]);if(v!==undefined)out.push(v)});return out}
-  return l}
-function mergeIn(R){syApplying=true;try{try{localStorage.setItem('ritm-prev',JSON.stringify(S))}catch(e){}S=merge3(getBase(),S,R);migrate();S.mt=Date.now();localStorage.setItem(KEY,JSON.stringify(S));cfg.base=S.mt;cfgSave()}finally{syApplying=false}render();toast('Изменения с двух устройств объединены')}
-/* ===== напоминания (работают, пока приложение открыто, в том числе в фоне) ===== */
-var NK='ritm-ntf',nt=(function(){try{return JSON.parse(localStorage.getItem(NK))||{}}catch(e){return{}}})();
-function ntSave(){try{localStorage.setItem(NK,JSON.stringify(nt))}catch(e){}}
-function ntShow(t,b,tag){const o={body:b,icon:'icon-192.png',tag:tag};if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){return r.showNotification(t,o)}).catch(function(){try{new Notification(t,o)}catch(e){}});else{try{new Notification(t,o)}catch(e){}}}
-function ntTick(){if(!nt.on||!('Notification' in window)||Notification.permission!=='granted')return;
-  const now=new Date(),T=iso(now),hm=now.getHours()*60+now.getMinutes(),lead=nt.lead==null?10:nt.lead;nt.f=nt.f||{};Object.keys(nt.f).forEach(function(k){if(k.slice(0,10)!==T)delete nt.f[k]});
-  S.tasks.forEach(function(t){if(t.date!==T||!t.time||t.done||t.rep)return;const p=t.time.split(':').map(Number),at=p[0]*60+p[1],k=T+'t'+t.id;
-    if(!nt.f[k]&&hm>=at-lead&&hm<=at+30){nt.f[k]=1;ntShow(t.ev?'Событие':'Задача',t.text+(hm<at?' · через '+(at-hm)+' мин':' · сейчас'),k)}});
-  if(nt.eve){const p=nt.eve.split(':').map(Number),k=T+'eve';
-    if(!nt.f[k]&&hm>=p[0]*60+p[1]&&hm<p[0]*60+p[1]+120){nt.f[k]=1;const left=S.habits.filter(function(x){return !x.days[T]&&!(x.end&&x.end<T)});
-      if(left.length)ntShow('Привычки на сегодня','Не отмечено: '+left.slice(0,4).map(function(x){return x.name}).join(', ')+(left.length>4?' и ещё '+(left.length-4):''),k)}}
-  ntSave()}
-function ntUI(){const ok='Notification' in window,on=ok&&nt.on&&Notification.permission==='granted',L=nt.lead==null?10:nt.lead;
-  if(!ok)return '<div class="set"><button disabled>Уведомления недоступны<small>На iPhone нужен iOS 16.4+ и установка приложения на экран «Домой»</small></button></div>';
-  return `<div class="set"><button data-a="syn-ntf">Напоминания: ${on?'включены':'выключены'}<small>О задачах и событиях со временем, а также вечером о неотмеченных привычках</small></button>${on?`<button data-a="syn-lead">За сколько напоминать о задаче: ${L?L+' мин':'в момент начала'}<small>Нажмите, чтобы сменить</small></button><button data-a="syn-eve">Вечернее напоминание о привычках: ${nt.eve||'выключено'}<small>Нажмите, чтобы сменить время</small></button><div class="kbd">Напоминания приходят, пока приложение открыто или работает в фоне. Закрытое приложение без сервера уведомить не может.</div>`:''}</div>`}
-setInterval(ntTick,30000);setTimeout(ntTick,3000);document.addEventListener('visibilitychange',function(){if(!document.hidden)ntTick()});
+/* --- фото: IndexedDB --- */
+const PDB={p:null,cache:{}};
+function pdbOpen(){return PDB.p||(PDB.p=new Promise((res,rej)=>{try{const r=indexedDB.open('lifeos-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
+async function phPut(id,data){PDB.cache[id]=data;const db=await pdbOpen();return new Promise((res,rej)=>{const t=db.transaction('p','readwrite');t.objectStore('p').put(data,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function phGet(id){if(PDB.cache[id])return PDB.cache[id];try{const db=await pdbOpen();return await new Promise(res=>{const r=db.transaction('p').objectStore('p').get(id);r.onsuccess=()=>{if(r.result)PDB.cache[id]=r.result;res(r.result||null)};r.onerror=()=>res(null)})}catch(e){return null}}
+async function phDel(id){delete PDB.cache[id];try{const db=await pdbOpen();db.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}}
+function phCompress(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.78))};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u})}
+async function phAdd(files,arr,newArr){let bad=0;for(const f of files){try{const d=await phCompress(f),id='p'+uid()+uid();await phPut(id,d);arr.push(id);if(newArr)newArr.push(id)}catch(e){bad++}}if(bad)toast('Не удалось добавить фото: '+bad);render()}
+function xHydrate(){document.querySelectorAll('img[data-ph]:not([src])').forEach(im=>{const id=im.dataset.ph;phGet(id).then(d=>{if(!im.isConnected)return;if(d)im.src=d;else{const s=document.createElement('span');s.className='phmiss';s.textContent='фото на другом устройстве';im.replaceWith(s)}})})}
+const phImg=id=>`<img data-ph="${id}" alt="Фото" loading="lazy">`;
+function phThumbs(ids,ed,ctx){if(!ids||!ids.length)return '';return `<div class="phs">${ids.map((id,i)=>`<div class="pht"><button data-a="x_lb" data-ids="${ids.join(',')}" data-id="${i}" aria-label="Открыть фото">${phImg(id)}</button>${ed?`<button class="phx" data-a="x_phdel" data-ctx="${ctx}" data-id="${id}" aria-label="Убрать фото">×</button>`:''}</div>`).join('')}</div>`}
+const phAddBtn=(ctx)=>`<label class="phadd">${ic('camera',18)}<span>Добавить фото</span><input type="file" accept="image/*" multiple data-x="phin" data-ctx="${ctx}"></label>`;
+async function xExportObj(){const o={...S},ids=new Set();(S.diary||[]).forEach(e=>(e.ph||[]).forEach(i=>ids.add(i)));(S.journal||[]).forEach(e=>(e.ph||[]).forEach(i=>ids.add(i)));const P={};for(const id of ids){const d=await phGet(id);if(d)P[id]=d}if(Object.keys(P).length)o._photos=P;return o}
+async function xImpPh(P){for(const id of Object.keys(P||{})){try{await phPut(id,P[id])}catch(e){}}render()}
+
+/* --- шкалы и оценки --- */
+const MON_INS=['январём','февралём','мартом','апрелем','маем','июнем','июлем','августом','сентябрём','октябрём','ноябрём','декабрём'];
+const SC5={stress:['Спокойно','Лёгкое напряжение','Умеренный стресс','Сильный стресс','Очень сильный стресс'],rest:['Совсем не восстановилась','Почти не восстановилась','Частично восстановилась','Хорошо восстановилась','Полностью восстановилась']};
+const ACT_L=['Практически не двигалась','Немного двигалась','Была достаточно активна','Очень активный день'],ACT_V=[1,2,4,5],ACT_P=[20,40,75,100];
+const SL_F=['Разбита','Нормально себя чувствую','Полна сил'],SL_Q=[['fast','Заснула быстро'],['slow','Засыпала больше 30 минут'],['wake','Просыпалась ночью'],['early','Проснулась раньше будильника']];
+const WALK_RE=/прогул|шаг|ходьб|гуля/i,SPORT_RE=/тренир|спорт|зарядк|бег|пробеж|йог|плаван|силов|кардио|фитнес|пилатес|велос|танц|зал\b/i,ACT_RE=/тренир|спорт|зарядк|бег|пробеж|прогул|шаг|ходьб|гуля|йог|плаван|силов|растяж|велос|танц|кардио|фитнес|пилатес/i;
+const isActH=h=>S.actH&&S.actH[h.id]!==undefined?!!S.actH[h.id]:ACT_RE.test(h.name);
+const fmt1=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const hrs=h=>{const m=Math.round(h*60);return Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'')};
+function sleepCalc(b){if(!b||!b.sleepF||!b.sleepH)return null;const q=b.sleepQ||{},f=[10,26,40][b.sleepF-1],h=b.sleepH,hp=h>=7&&h<=9?35:h<7?Math.max(0,35*(h-3)/4):Math.max(15,35-(h-9)*6);let qq=25;if(q.slow)qq-=8;if(q.wake)qq-=8;if(q.early)qq-=5;return Math.round(f+hp+Math.max(0,qq))}
+const sleepBand=s=>s<30?1:s<50?2:s<70?3:s<90?4:5;
+const sleepWord=s=>s>=90?'Отлично':s>=75?'Хорошо':s>=55?'Средне':s>=35?'Плохо':'Очень плохо';
+const moodPct=m=>m?[20,45,100,100,70,45,20][m-1]:null;
+const sleepOf=b=>b?(b.sleepScore!=null?b.sleepScore:b.sleep?b.sleep*20:null):null;
+function dayComp(k){const b=S.base[k]||{},o=[],sp=sleepOf(b);if(sp!=null)o.push({k:'sleep',n:'Сон',p:sp,i:'moon'});if(b.food)o.push({k:'food',n:'Питание',p:b.food*20,i:'food'});if(b.act)o.push({k:'act',n:'Активность',p:b.actL?ACT_P[b.actL-1]:b.act*20,i:'activity'});if(b.rest)o.push({k:'rest',n:'Восстановление',p:b.rest*20,i:'leaf'});if(b.stress)o.push({k:'calm',n:'Спокойствие',p:(6-b.stress)*20,i:'wind'});if(b.well)o.push({k:'well',n:'Самочувствие',p:b.well*20,i:'heart'});if(b.mood)o.push({k:'mood',n:'Баланс',p:moodPct(b.mood),i:'scale'});return o}
+const dayScore=k=>{const c=dayComp(k);return c.length?Math.round(c.reduce((s,x)=>s+x.p,0)/c.length):null};
+const avgA=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const lastDays=n=>[...Array(n)].map((_,i)=>iso(addDays(new Date(),-i)));
+const rel=(a,b)=>b>0?Math.round((a/b-1)*100):null;
+const pct100=c=>{const t=c.reduce((s,x)=>s+x,0);if(!t)return c.map(()=>0);const r=c.map(x=>x/t*100),f=r.map(Math.floor);let left=100-f.reduce((s,x)=>s+x,0);r.map((x,i)=>[x-f[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([_,i])=>{if(left>0){f[i]++;left--}});return f};
+
+/* --- карточки выводов после ответа --- */
+const rcard=(i,t,L,lead)=>`<div class="rc"><b>${ic(i,18)}<span>${t}</span></b>${L&&L.length?`<div class="sub">${lead||'Рекомендуем:'}</div><ul class="wl">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`;
+const SLEEP_C={1:['Ночь была тяжёлой.',['оставить на день только самое важное','коротко отдохнуть днём, лучше до 15:00','не планировать интенсивную тренировку','лечь сегодня раньше обычного']],2:['Сегодня выспаться не получилось.',['отказаться от интенсивной тренировки','лечь раньше','ограничить кофе после 15:00']],3:['Сон был средним.',['выбрать лёгкую или среднюю нагрузку','утром выйти на дневной свет','ограничить кофе после 15:00','вечером за час до сна убрать экраны']],4:['Вы неплохо выспались.',['можно планировать обычный день и тренировку','сохранить сегодня привычное время отбоя']],5:['Отличный сон!',['хороший день для сложных задач и обучения','заметьте, что помогло выспаться, и повторите']]};
+const FOOD_C={1:['Питание сегодня просело.',['добавить к следующему приёму белок и овощи','не забывать про воду','вернуться к режиму со следующего приёма, без наказаний и жёстких ограничений']],2:['Питание было неровным.',['постараться не пропускать приёмы пищи','добавить белок к ужину','выпить воды']],3:['Питание нормальное, есть что улучшить.',['добавить овощи или фрукты','не оставлять приёмы пищи на потом']],4:['Хорошее питание.',['сохранить режим','обратить внимание на воду в течение дня']],5:['Питание отличное.',['запомнить, что сегодня сработало, и повторить завтра']]};
+const ACT_C={1:['Сегодня почти не было движения.',['выйти на прогулку хотя бы на 10–15 минут','сделать короткую разминку или растяжку','вставать и менять позу каждый час']],2:['Движения было немного.',['добавить прогулку 15–20 минут','подняться по лестнице вместо лифта']],3:['Сегодня вы достаточно активны.',['сохранить темп','не забыть про воду и белок после нагрузки']],4:['Очень активный день.',['добавить восстановление: растяжку, тепло, отдых','поесть белок и выпить воды','лечь вовремя']]};
+const REST_C={1:['Восстановиться сегодня не получилось.',['выделить 15 минут без дел и экранов','тёплый душ или ванна','лечь пораньше']],2:['Ресурса пока мало.',['сделать паузу в ближайший час','выбрать лёгкое занятие, которое вас греет','снизить вечерние обязательства']],3:['Восстановление частичное.',['добавить ещё одно спокойное занятие вечером','лечь вовремя']],4:['Вы хорошо восстановились.',['сохранить то, что сегодня сработало']],5:['Вы полностью восстановились.',['хороший день, чтобы взять на себя важное дело']]};
+const STRESS_C={1:['Вы спокойны.',['хороший момент для сложной или творческой задачи']],2:['Лёгкое напряжение.',['сделать пару глубоких вдохов','небольшая пауза между делами']],3:['Умеренный стресс.',['сделать дыхательную практику (кнопка ниже)','10 минут прогулки','выписать, что тревожит, и выбрать один маленький шаг']],4:['Стресс высокий.',['сделать дыхательную практику прямо сейчас','снизить нагрузку и перенести неважное','поговорить с близким человеком','ограничить кофе']],5:['Очень сильный стресс.',['остановиться и сделать квадратное дыхание 4–4–4–4','оставить на день только необходимое','не оставаться одной: позвонить или написать близкому','если такое состояние держится несколько дней, обратиться к врачу или психотерапевту']]};
+const WELL_C={5:['Сегодня организм в отличной форме.',['подходящий день для сложных задач, тренировки, обучения и важных разговоров','не перегружайте себя: оставьте ресурс на вечер']],4:['Сегодня организм в хорошем состоянии.',['можно планировать сложные задачи, тренировку и обучение','сохраняйте паузы и воду в течение дня']],3:['Самочувствие среднее.',['выбрать умеренную нагрузку','сложные дела поставить на лучшие часы','добавить прогулку и паузы']],2:['Сегодня лучше снизить нагрузку.',['не пытайтесь работать «через силу», организм просит восстановление','оставить только самое важное','лёгкая еда, вода и ранний отбой']],1:['Сегодня главный приоритет — восстановление.',['отложить всё, что можно отложить','тепло, вода, простая еда и отдых','если плохое самочувствие держится несколько дней, обратиться к врачу']]};
+const MOOD_C={1:['Низкая энергия.',['маленькие шаги: умыться, выйти на воздух','оставить минимум задач','написать или позвонить близкому']],2:['Подавленность.',['тепло, еда и сон по расписанию','мягкая прогулка','если такое состояние держится больше недели, обратиться к врачу']],3:['Вы в балансе: спокойствие.',['хорошее время для рутины и восстановления']],4:['Вы в балансе: фокус.',['хорошее время для сложных задач']],5:['Подъём и энтузиазм.',['направить энергию в важное дело','не забывать про еду и сон']],6:['Перевозбуждение и раздражительность.',['замедлиться: дыхательная практика','меньше кофе и новостей','отложить важные решения на потом']],7:['Тревога.',['квадратное дыхание 4–4–4–4','назвать 5 предметов вокруг, чтобы вернуться в «здесь и сейчас»','если приступы повторяются, обратиться к врачу']]};
+const CARDS={sleep:SLEEP_C,food:FOOD_C,act:ACT_C,rest:REST_C,stress:STRESS_C,well:WELL_C,mood:MOOD_C},CARDI={sleep:'moon',food:'food',act:'activity',rest:'leaf',stress:'wind',well:'heart',mood:'scale'};
+function xCard(k,v){const c=(CARDS[k]||{})[v];return c?rcard(CARDI[k],c[0],c[1]):''}
+
+/* ===== Забота о себе ===== */
+function xSync(){if(XT.dk!==cur){XT.dk=cur;XT.sd=null;XT.sleepEd=false;XT.actEd=false;XT.actCfg=false;XT.rr=0;XT.rs=null;XT.restEd=false;XT.restCfg=false;XT.moodEd=null;XT.ritEd=null;XT.ritNew=false}}
+const xSlotDef=()=>cur===iso(new Date())&&new Date().getHours()>=15?'pm':'am';
+const scRing=s=>{const C=2*Math.PI*40;return `<div class="sr" style="margin:6px auto 0"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--cell)" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="var(--gr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s/100)}" transform="rotate(-90 48 48)"/></svg><b>${s}</b><span>Сон ${s}/100 · ${sleepWord(s)}</span></div>`};
+
+function dayBox(){const c=dayComp(cur),s=dayScore(cur);
+  if(s==null)return `<div class="dbox"><div class="dbn">—</div><div class="dbr"><b>Состояние дня</b><div class="sub">Ответьте на вопросы ниже, и здесь появится общая оценка дня.</div></div></div>`;
+  return `<div class="dbox ${s>=75?'g':s>=50?'m':'b'}"><div class="dbn">${s}%</div><div class="dbr"><b>Состояние дня</b><div class="dch">${c.map(x=>`<span>${ic(x.i,13)}${x.n} ${x.p}%</span>`).join('')}</div></div></div>`}
+
+function moodShift(b){if(!b.am||!b.pm)return '';const dist=v=>v===3||v===4?0:v===2||v===5?1:v===1||v===6?2:3,d=b.pm-b.am;
+  if(!(Math.abs(d)>=3||Math.abs(dist(b.pm)-dist(b.am))>=2))return '';
+  const up=b.pm>b.am,L=[],sp=sleepOf(b);
+  if(sp!=null&&sp<60)L.push('сон: ночь была короткой или беспокойной');
+  if(b.stress>=4)L.push('стресс: сегодня он высокий, помогут дыхание и пауза');
+  if(b.food&&b.food<=2)L.push('питание: проверьте, не пропускали ли вы приёмы пищи');
+  if(b.act&&b.act<=2)L.push('движение: добавьте лёгкую прогулку');
+  if(b.rest&&b.rest<=2)L.push('восстановление: нужна пауза без дел');
+  if(!L.length)L.push('что произошло днём: событие, разговор или накопленная усталость');
+  L.push(up?'вечером снизить стимулы: меньше кофе, новостей и экранов':'вечером позаботиться о себе: тепло, еда, разговор с близким');
+  return rcard('alert','Состояние сильно изменилось за день: утром «'+MOODS[b.am-1].toLowerCase()+'», вечером «'+MOODS[b.pm-1].toLowerCase()+'».',L,'Обратите внимание на:')}
+function moodPoll(){const b=S.base[cur]||{};
+  if(cur>iso(new Date()))return '<div class="sub">Отметить состояние можно будет, когда наступит этот день.</div>';
+  const slot=XT.slot||xSlotDef(),v=b[slot];
+  const chips=`<div class="chips">${[['am','Утро','sun'],['pm','Вечер','moon']].map(([s,n,i])=>`<button class="chip ${slot===s?'a':''}" data-a="x_slot" data-id="${s}">${ic(i,14)} ${n}${b[s]?' '+ic('check',13):''}</button>`).join('')}</div>`;
+  let body;
+  if(v&&XT.moodEd!==slot)body=`<div class="mo7 on sum"><i style="background:${MC[v-1]}">${v}</i><span>${MOODS[v-1]}</span><button class="ed" data-a="x_mo_ed" aria-label="Изменить">${PEN}</button></div>${xCard('mood',v)}`;
+  else body=`<div style="margin-top:8px">${MOODS.map((m,i)=>`<button class="mo7 ${v===i+1?'on':''}" data-a="mood" data-id="${i+1}"><i style="background:${MC[i]}">${i+1}</i><span>${m}</span></button>`).join('')}</div>${v?'<div class="nav"><button data-a="x_mo_clr">Очистить</button><button data-a="x_mo_cx">Отмена</button></div>':''}`;
+  return chips+body+moodShift(b)}
+
+function sleepInit(b){return{f:b.sleepF||0,h:b.sleepH||0,q:{...(b.sleepQ||{})},bed:b.bed||''}}
+function sleepBlock(){const b=S.base[cur]||{},done=b.sleepScore!=null;
+  const head=`<div class="slh"><span>Оценка сна</span>${done&&!XT.sleepEd?`<button class="ed" data-a="x_sl_ed" aria-label="Изменить">${PEN}</button>`:''}</div>`;
+  if(cur>iso(new Date()))return `<div class="sl">${head}<div class="sub">Ответить можно будет ${fmt(cur)}, когда наступит этот день.</div></div>`;
+  if(done&&!XT.sleepEd){const s=b.sleepScore;return `<div class="sl">${head}${scRing(s)}<div class="sub" style="text-align:center">${SL_F[b.sleepF-1]} · ${hrs(b.sleepH)}${b.bed?' · легла в '+b.bed:''}</div>${xCard('sleep',sleepBand(s))}</div>`}
+  if(!XT.sd)XT.sd=sleepInit(b);const d=XT.sd,ok=d.f&&d.h;
+  return `<div class="sl">${head}${!done&&b.sleep?`<div class="sub">Раньше сон был оценён как ${b.sleep}/5. Ответьте в новом формате, чтобы получить оценку из 100.</div>`:''}
+  <div class="q">После сна ты скорее…</div>
+  <div class="opts">${SL_F.map((t,i)=>`<button class="opt ${d.f===i+1?'on':''}" data-a="x_sf" data-id="${i+1}">${t}</button>`).join('')}</div>
+  <div class="q">Сколько часов спала? <b id="shv">${d.h?hrs(d.h):'сдвиньте ползунок'}</b></div>
+  <input type="range" class="rng ${d.h?'':'unset'}" min="3" max="12" step="0.5" value="${d.h||7.5}" data-x="sh" aria-label="Сколько часов спала">
+  <div class="q">Как прошла ночь</div>
+  ${SL_Q.map(([k,t])=>`<label class="ck"><input type="checkbox" data-x="sq" data-id="${k}" ${d.q[k]?'checked':''}><span>${t}</span></label>`).join('')}
+  <div class="q">Во сколько легла? <span class="sub">необязательно</span></div>
+  <input type="time" class="tm2" data-x="bed" value="${d.bed}" aria-label="Время отбоя">
+  <button class="btn" data-a="x_sdone" style="width:100%;margin-top:10px" ${ok?'':'disabled'}>${done?'Сохранить':'Ответить'}</button>${XT.sleepEd?'<button data-a="x_sl_cx" style="width:100%;margin-top:6px">Отмена</button>':''}</div>`}
+
+function ritCard(r,b){const ed=XT.ritEd===r.id,ch=(b.rit&&b.rit[r.id])||{},n=r.items.filter(i=>ch[i.id]).length;
+  return `<div class="lst"><h3><span>${esc(r.name)} <small class="sub">${n} из ${r.items.length}</small></span><button class="ed" data-a="x_rit_ed" data-id="${r.id}" aria-label="${ed?'Готово':'Изменить'}">${ed?ic('check',18):PEN}</button></h3>
+  ${r.items.map(i=>`<div class="row ${ch[i.id]?'on':''}"><button class="chk" data-a="x_rit_t" data-r="${r.id}" data-id="${i.id}" aria-label="Отметить">✓</button><span class="n">${esc(i.text)}</span>${ed?`<button class="x" data-a="x_rit_di" data-r="${r.id}" data-id="${i.id}" aria-label="Удалить пункт">×</button>`:''}</div>`).join('')||'<div class="sub">Пока пусто. Нажмите карандаш, чтобы добавить пункты.</div>'}
+  ${ed?`<div class="row"><input id="ritin" placeholder="Новый пункт" maxlength="60" autocomplete="off"><button class="btn" data-a="x_rit_ai" data-id="${r.id}">Добавить</button></div><div class="nav"><button data-a="x_rit_dr" data-id="${r.id}">Удалить ритуал</button></div>`:''}</div>`}
+function ritualBlock(){const b=S.base[cur]||{},R=S.rituals||[];
+  return `<div class="hh"><h3 class="h3">${ic('list',17)}Ритуалы</h3><button class="ed" data-a="x_rit_newb" aria-label="Добавить ритуал">${ic('plus',20)}</button></div>${XT.ritNew?`<div class="row"><input id="ritnn" placeholder="Название, например «Утро»" maxlength="40" autocomplete="off"><button class="btn" data-a="x_rit_add">Создать</button></div>`:''}${R.map(r=>ritCard(r,b)).join('')||'<div class="sub">Создайте ритуал: список полезных действий, которые вы отмечаете каждый день.</div>'}`}
+
+const MEALS=[['b','Завтрак'],['l','Обед'],['d','Ужин'],['s','Перекус']],HUNG=['Не была голодна','Чуть голодна','Умеренно голодна','Сильно голодна','Зверский голод'],WHY=[['emo','Заела эмоции'],['rew','Наградила себя'],['hab','По привычке или за компанию'],['pau','Чтобы сделать паузу']];
+const fdCard=(e,ar)=>`<div class="pr fd"><div class="nh"><b>${e.time} · ${(MEALS.find(m=>m[0]===e.meal)||[0,'Приём пищи'])[1]}</b><span class="tl"><button class="ed" data-a="x_fd_ed" data-id="${e.id}" aria-label="Изменить">${PEN}</button><button class="x" data-a="cd" data-k="fd" data-id="${e.id}" aria-label="Удалить">×</button></span></div>${ar?`<div class="sub">${fmt(e.date)} ${e.date.slice(0,4)}</div>`:''}${e.text?`<div class="fbk">${esc(e.text)}</div>`:''}<div class="sub">Голод до еды: ${e.hunger}/5, ${HUNG[e.hunger-1].toLowerCase()}${e.why?' · '+(WHY.find(w=>w[0]===e.why)||[0,''])[1].toLowerCase():''}</div>${phThumbs(e.ph)}</div>`;
+function foodStats(){const from=iso(addDays(new Date(),-29)),E=S.diary.filter(e=>e.date>=from&&e.hunger);
+  if(E.length<5)return `<div class="sub" style="margin-top:8px">Аналитика питания появится, когда накопится хотя бы 5 записей${E.length?' (сейчас '+E.length+')':''}. Через месяц она станет по-настоящему полезной.</div>`;
+  const real=E.filter(e=>e.hunger>=3).length,w={emo:0,rew:0,hab:0,pau:0};E.filter(e=>e.hunger<=2).forEach(e=>{if(w[e.why]!==undefined)w[e.why]++});
+  const p=pct100([real,w.emo,w.rew,w.pau,w.hab]),L=[[p[0],'приёмов пищи были из-за настоящего голода'],[p[1],'— чтобы справиться с эмоциями'],[p[2],'— как награда'],[p[3],'— чтобы сделать паузу'],[p[4],'— по привычке или за компанию']].filter(x=>x[0]>0);
+  return `<h3 class="h3">${ic('trend',17)}Аналитика питания</h3><div class="pr"><div class="sub">За 30 дней, записей: ${E.length}</div>${L.map(x=>`<div><b>${x[0]}%</b> ${x[1]}</div>`).join('')}</div>`}
+function foodBlock(){const T=iso(new Date()),E=S.diary.filter(e=>e.date===cur).sort((a,b)=>a.time.localeCompare(b.time));
+  return `${qRow('food')}<div class="hh"><h3 class="h3">${ic('food',17)}Пищевой дневник</h3><button class="plus y" data-a="x_fd_new" aria-label="Добавить приём пищи">+</button></div>${cur===T?(E.map(e=>fdCard(e)).join('')||'<div class="empty">Сегодня записей нет. Нажмите «+», чтобы добавить приём пищи.</div>'):`<div class="empty">${E.length?'Записи за этот день лежат в архиве: '+E.length+'.':'За этот день записей нет.'} <button class="link2" data-a="x_fd_arch">Открыть архив</button></div>`}${foodStats()}`}
+
+function actBlock(){const b=S.base[cur]||{},v=b.actL||0,hh=S.habits.filter(h=>hAct(h,cur)&&isActH(h));let top;
+  if(cur>iso(new Date()))top=`<div class="slh"><span>Сегодня</span></div><div class="sub">Ответить можно будет ${fmt(cur)}, когда наступит этот день.</div>`;
+  else if(v&&!XT.actEd)top=`<div class="slh"><span>Сегодня</span><button class="ed" data-a="x_act_ed" aria-label="Изменить">${PEN}</button></div><div class="rw">${ACT_L[v-1]}</div>${xCard('act',v)}`;
+  else top=`<div class="slh"><span>Сегодня</span></div><div class="opts col">${ACT_L.map((t,i)=>`<button class="opt ${v===i+1?'on':''}" data-a="x_act" data-id="${i+1}">${t}</button>`).join('')}</div>${v?'<button data-a="x_act_cx" style="width:100%;margin-top:6px">Отмена</button>':''}`;
+  const hl=hh.length?hh.map(h=>`<div class="row ${h.days[cur]?'on':''}"><button class="chk" data-a="h" data-id="${h.id}" aria-label="Отметить">✓</button><span class="n">${esc(h.name)}</span></div>`).join(''):'<div class="sub">Привычки про тренировки, шаги и прогулки появятся здесь сами. Можно выбрать их вручную.</div>';
+  const cfg=XT.actCfg?S.habits.map(h=>`<label class="ck"><input type="checkbox" data-x="acth" data-id="${h.id}" ${isActH(h)?'checked':''}><span>${esc(h.name)}</span></label>`).join('')||'<div class="sub">Сначала добавьте привычки на вкладке «Сегодня».</div>':'';
+  return `<div class="sl">${top}<div class="q">Привычки про активность</div>${hl}${cfg}<button class="link2" data-a="x_act_cfg">${XT.actCfg?'Готово':'Выбрать привычки вручную'}</button></div>`}
+
+function restStats(){const T=iso(new Date()),D=Object.entries(S.base).filter(([k,b])=>b.rest&&(b.restDid||[]).length&&k<=T);
+  if(D.length<7)return '<div class="sub" style="margin-top:8px">Через пару недель ответов здесь появится аналитика: что восстанавливает вас лучше всего.</div>';
+  const m={};D.forEach(([k,b])=>b.restDid.forEach(t=>{(m[t]=m[t]||[]).push(b.rest)}));
+  const all=avgA(D.map(([k,b])=>b.rest)),R=Object.entries(m).filter(([t,a])=>a.length>=3&&t!=='Ничего не сделала').map(([t,a])=>[t,avgA(a),a.length]).filter(x=>x[1]>=all).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).slice(0,3);
+  if(!R.length)return '<div class="sub" style="margin-top:8px">Явных лидеров пока нет. Отмечайте, что вы делаете для восстановления, ещё несколько дней.</div>';
+  return `<h3 class="h3">${ic('leaf',17)}Что восстанавливает лучше всего</h3><div class="pr"><div class="sub">Лучше всего тебя восстанавливают:</div>${R.map((x,i)=>`<div>${['🥇','🥈','🥉'][i]} ${esc(x[0])}</div>`).join('')}</div>`}
+function restTop(){const T=iso(new Date()),D=Object.entries(S.base).filter(([k,b])=>b.rest&&(b.restDid||[]).length&&k<=T);if(D.length<7)return null;const m={};D.forEach(([k,b])=>b.restDid.forEach(t=>{(m[t]=m[t]||[]).push(b.rest)}));const all=avgA(D.map(([k,b])=>b.rest)),R=Object.entries(m).filter(([t,a])=>a.length>=3&&t!=='Ничего не сделала'&&avgA(a)>=all).sort((a,b)=>avgA(b[1])-avgA(a[1]));return R.length?R[0][0]:null}
+function restBlock(){const b=S.base[cur]||{},done=!!b.rest;
+  if(cur>iso(new Date()))return `<div class="sl"><div class="slh"><span>Восстановление</span></div><div class="sub">Ответить можно будет ${fmt(cur)}, когда наступит этот день.</div></div>`;
+  if(done&&!XT.restEd)return `<div class="sl"><div class="slh"><span>Восстановление</span><button class="ed" data-a="x_rest_ed" aria-label="Изменить">${PEN}</button></div>${qRing(b.rest,'rest')}${(b.restDid||[]).length?`<div class="chs ro">${b.restDid.map(t=>`<span class="cx">${esc(t)}</span>`).join('')}</div>`:''}${xCard('rest',b.rest)}</div>${restStats()}`;
+  if(!XT.rs)XT.rs=[...(b.restDid||[])];if(!XT.rr)XT.rr=b.rest||0;
+  return `<div class="sl"><div class="slh"><span>Восстановление</span></div>
+  <div class="rw ${XT.rr?'':'unset'}" data-w>${XT.rr?SC5.rest[XT.rr-1]:'Сдвиньте ползунок от 1 до 5'}</div>
+  <input type="range" class="rng ${XT.rr?'':'unset'}" min="1" max="5" step="1" value="${XT.rr||3}" data-x="rr" aria-label="Восстановление">
+  <div class="q">Что ты сегодня сделала для восстановления?</div>
+  <div class="chs">${S.restOpts.map((t,i)=>`<button class="cx ${XT.rs.includes(t)?'on':''}" data-a="x_rest_t" data-id="${i}">${esc(t)}${XT.restCfg?`<span class="cxx" data-a="x_rest_del" data-id="${i}" role="button" aria-label="Удалить вариант">×</span>`:''}</button>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><input id="rcin" placeholder="Свой вариант" maxlength="40" autocomplete="off"><button class="btn" data-a="x_rest_add">Добавить</button></div>
+  <div class="nav"><button data-a="x_rest_cfg">${XT.restCfg?'Готово':'Убрать лишнее'}</button>${XT.restCfg?'<button data-a="x_rest_def">Вернуть стандартные</button>':''}</div>
+  <button class="btn" data-a="x_rest_ok" style="width:100%" ${XT.rr?'':'disabled'}>${done?'Сохранить':'Ответить'}</button>${XT.restEd?'<button data-a="x_rest_cx" style="width:100%;margin-top:6px">Отмена</button>':''}</div>${restStats()}`}
+
+function healthLinks(){const T=iso(new Date()),days=lastDays(60).filter(k=>k<=T),sc={};days.forEach(k=>{const s=dayScore(k);if(s!=null)sc[k]=s});const L=[];
+  S.habits.forEach(h=>{const sport=SPORT_RE.test(h.name),val=sport?k=>moodPct((S.base[k]||{}).mood):k=>sc[k]===undefined?null:sc[k];
+    const on=days.filter(k=>h.days[k]&&val(k)!=null),off=days.filter(k=>!h.days[k]&&val(k)!=null);if(on.length<5||off.length<5)return;
+    const r=rel(avgA(on.map(val)),avgA(off.map(val)));if(r!=null&&r>=5)L.push({r,t:sport?`После «${esc(h.name)}» настроение выше на ${r}%.`:`В дни, когда вы отмечаете «${esc(h.name)}», самочувствие выше на ${r}%.`})});
+  L.sort((a,b)=>b.r-a.r);
+  return `<h2>Здоровье и привычки</h2><div class="pr">${L.length?L.slice(0,4).map(x=>`<div>${x.t}</div>`).join(''):'<div class="empty">Связи появятся, когда накопится 2–3 недели отметок привычек и ответов в опросах.</div>'}</div>`}
+
+const bedM=t=>{const[h,m]=t.split(':').map(Number);return (h<12?h+24:h)*60+m};
+function bedBest(){const T=iso(new Date()),bd=lastDays(30).filter(k=>k<=T&&(S.base[k]||{}).bed&&dayPct(k)!=null);if(bd.length<6)return null;let best=null;
+  for(let t=22*60;t<=24*60+30;t+=15){const e=bd.filter(k=>bedM(S.base[k].bed)<=t),l=bd.filter(k=>bedM(S.base[k].bed)>t);if(e.length>=3&&l.length>=3){const r=avgA(e.map(dayPct))-avgA(l.map(dayPct));if(r>=8&&(!best||r>best.r))best={t,r}}}
+  return best&&{t:best.t,s:String(Math.floor(best.t/60)%24).padStart(2,'0')+':'+String(best.t%60).padStart(2,'0')}}
+function sleepStats(){const T=iso(new Date()),days=lastDays(30).filter(k=>k<=T),B=k=>S.base[k]||{},L=[],hv=days.filter(k=>B(k).sleepH);
+  {const hi=hv.filter(k=>B(k).sleepH>=7.5&&dayPct(k)!=null),lo=hv.filter(k=>B(k).sleepH<7.5&&dayPct(k)!=null);if(hi.length>=3&&lo.length>=3){const r=rel(avgA(hi.map(dayPct)),avgA(lo.map(dayPct)));if(r!=null&&r>=5)L.push(`Когда вы спите 7 ч 30 мин и больше, привычки выполняются на ${r}% лучше.`)}}
+  {const lo=hv.filter(k=>B(k).sleepH<6&&B(k).well),hi=hv.filter(k=>B(k).sleepH>=6&&B(k).well);if(lo.length>=2&&hi.length>=3){const d=avgA(hi.map(k=>B(k).well))-avgA(lo.map(k=>B(k).well));if(d>=.3)L.push(`После сна менее 6 часов самочувствие в среднем падает на ${fmt1(d)} ${Math.round(d*10)===10?'балл':'балла'}.`)}}
+  {const bb=bedBest();if(bb)L.push(`Самые продуктивные дни начинаются, когда вы ложитесь до ${bb.s}.`)}
+  {const R=(S.rituals||[])[0],nx=k=>iso(addDays(parse(k),1));if(R&&R.items.length){const full=k=>{const c=(B(k).rit||{})[R.id]||{};return R.items.every(i=>c[i.id])},ds=days.filter(k=>nx(k)<=T&&sleepOf(B(nx(k)))!=null),y=ds.filter(full),n=ds.filter(k=>!full(k));if(y.length>=3&&n.length>=3){const d=Math.round(avgA(y.map(k=>sleepOf(B(nx(k)))))-avgA(n.map(k=>sleepOf(B(nx(k))))));if(d>=3)L.push(`После вечеров с ритуалом «${esc(R.name)}» сон лучше на ${d} ${d%10===1&&d%100!==11?'балл':d%10>=2&&d%10<=4&&(d%100<10||d%100>=20)?'балла':'баллов'} из 100.`)}}}
+  return `<h2>Аналитика сна</h2><div class="pr"><div class="sub">Последние 30 дней показывают:</div>${L.length?L.map(x=>`<div>• ${x}</div>`).join(''):'<div class="empty">Ответы про сон за 2–3 недели покажут, что именно влияет на ваши дни.</div>'}</div>`}
+
+const WK_N={sleep:'сон',food:'питание',act:'активность',rest:'восстановление',calm:'спокойствие',well:'самочувствие',mood:'настроение'},WK_V={sleep:'ухудшился',food:'ухудшилось',act:'снизилась',rest:'снизилось',calm:'снизилось',well:'ухудшилось',mood:'ухудшилось'},WK_T={sleep:'ложиться в одно время и повторять вечерний ритуал',food:'регулярные приёмы пищи и белок в каждом из них',act:'ежедневная прогулка хотя бы на 20 минут',rest:'15 минут в день только для себя, без дел и экранов',calm:'дыхательная практика и паузы между делами',well:'больше сна, воды и мягкой нагрузки',mood:'режим сна и спокойный вечер'};
+function weekAvg(a,b){const M={};for(let d=new Date(a);d<=b;d=addDays(d,1)){dayComp(iso(d)).forEach(c=>{(M[c.k]=M[c.k]||[]).push(c.p)})}return M}
+function weekReport(){const td=parse(iso(new Date())),sun=td.getDay()===0,m0=mon(td),a=sun?m0:addDays(m0,-7),b=addDays(a,6),A=weekAvg(a,b),P=weekAvg(addDays(a,-7),addDays(a,-1)),L=[];
+  Object.keys(WK_N).forEach(k=>{if(A[k]&&P[k]&&A[k].length>=2&&P[k].length>=2){const x=avgA(A[k]),y=avgA(P[k]);L.push({k,d:rel(x,y),x})}});
+  const hd=`${sun?'Недельный отчёт':'Недельный отчёт за прошлую неделю'}`,sb=`${fmt(iso(a))} – ${fmt(iso(b))}`;
+  if(L.length<2)return `<div class="rc"><b>${ic('cal',18)}<span>${hd}</span></b><div class="sub">${sb}</div><div class="sub">Отчёт появится, когда две недели подряд накопится хотя бы по 2 ответа в опросах. Он будет приходить каждое воскресенье.</div></div>`;
+  const mean=avgA(L.map(x=>x.d)),ttl=mean>3?'За неделю ваше здоровье стало лучше.':mean<-3?'За неделю состояние немного просело.':'За неделю состояние держится на одном уровне.';
+  const up=L.filter(x=>x.d>=3).sort((p,q)=>q.d-p.d),dn=L.filter(x=>x.d<=-3).sort((p,q)=>p.d-q.d),low=[...L].sort((p,q)=>p.x-q.x)[0];
+  const focus=dn.length?dn[0].k:low&&low.x<70?low.k:null;
+  return `<div class="rc"><b>${ic('cal',18)}<span>${hd}</span></b><div class="sub">${sb}</div><div style="margin:6px 0 4px">${ttl}</div><ul class="wl nb">${up.map(x=>`<li>${ic('up',14)} ${WK_N[x.k]} +${x.d}%</li>`).join('')}${dn.map(x=>`<li>${ic('alert',14)} ${WK_N[x.k]} ${WK_V[x.k]} (${x.d}%)</li>`).join('')}</ul>${focus?`<div>Рекомендуем сделать упор именно на ${dn.length?'это':'показатель'}: <b>${WK_N[focus]}</b>. Что поможет: ${WK_T[focus]}.</div>`:'<div>Так держать: сохраняйте режим.</div>'}</div>`}
+
+function effectList(){const T=iso(new Date()),B=k=>S.base[k]||{},b=B(T),days=lastDays(60).filter(k=>k<=T),nx=k=>iso(addDays(parse(k),1)),sc=k=>dayScore(k),items=[];
+  const lift=(yes,no,val)=>{const y=days.filter(k=>yes(k)&&val(k)!=null),n=days.filter(k=>no(k)&&val(k)!=null);if(y.length<4||n.length<4)return null;const d=Math.round(avgA(y.map(val))-avgA(n.map(val)));return d>=3?d:null};
+  const nextSc=k=>nx(k)<=T?sc(nx(k)):null,sp=sleepOf(b);
+  {const bb=bedBest(),tgt=bb?bb.s:'23:00',g=bb?lift(k=>B(k).bed&&bedM(B(k).bed)<=bb.t,k=>B(k).bed&&bedM(B(k).bed)>bb.t,nextSc):null;
+    items.push({p:50+(sp!=null&&sp<70?(70-sp)/2:0)+(b.stress>=4?10:0),i:'moon',t:`лечь до ${tgt}`,g:g?`+${g} к состоянию завтра`:'поможет выспаться и завтра чувствовать себя бодрее'})}
+  {const w=S.habits.find(h=>WALK_RE.test(h.name)&&hAct(h,T));
+    if(w){if(!w.days[T]){const g=lift(k=>w.days[k],k=>!w.days[k],sc);items.push({p:48+(b.actL&&b.actL<=2?20:0)+(b.stress>=3?8:0),i:'activity',t:`выполнить «${esc(w.name)}»`,g:g?`+${g} к состоянию сегодня`:'движение улучшает настроение и самочувствие'})}}
+    else if(!b.actL||b.actL<=2)items.push({p:55,i:'activity',t:'прогулка 20 минут',g:'движение улучшает настроение и самочувствие'})}
+  items.push({p:25+(b.food&&b.food<=2?45:b.food&&b.food===3?15:0),i:'food',t:'добавить белок к ужину (около 30 г)',g:'поможет восстановлению и ровной энергии'});
+  {const t=restTop();if(t&&!(b.restDid||[]).includes(t)){const g=lift(k=>(B(k).restDid||[]).includes(t),k=>B(k).rest&&!(B(k).restDid||[]).includes(t),k=>B(k).rest?B(k).rest*20:null);items.push({p:40+(b.rest&&b.rest<=2?25:0)+(b.stress>=3?8:0),i:'leaf',t:esc(t.toLowerCase()),g:g?`+${g} к восстановлению`:'это лучше всего восстанавливает именно вас'})}}
+  if(b.stress>=3)items.push({p:40+b.stress*10,i:'wind',t:'дыхательная практика на 3 минуты',g:'снизит напряжение за пару минут'});
+  {const R=(S.rituals||[])[0];if(R&&R.items.length){const full=k=>{const c=(B(k).rit||{})[R.id]||{};return R.items.every(i=>c[i.id])};if(!full(T)){const g=lift(full,k=>!full(k),k=>nx(k)<=T?sleepOf(B(nx(k))):null);items.push({p:35,i:'list',t:`вечерний ритуал «${esc(R.name)}»`,g:g?`+${g} к оценке сна`:'помогает быстрее заснуть'})}}}
+  {const P=S.habits.filter(h=>hAct(h,T)&&due(h,T)&&!h.days[T]).sort((x,y)=>streak(y)-streak(x))[0];if(P)items.push({p:30+(streak(P)>=7?25:0),i:'check',t:`отметить «${esc(P.name)}»`,g:streak(P)>=7?`сохранится серия ${streak(P)} дн.`:'ещё один шаг к плану дня'})}
+  return items.sort((x,y)=>y.p-x.p).slice(0,3)}
+function effectBlock(){const L=effectList();return `<h2>Что даст максимальный эффект</h2><div class="sub">Сегодня самый большой эффект даст:</div><div class="pr eff">${L.map((x,i)=>`<div class="ef"><span class="mdl">${['🥇','🥈','🥉'][i]}</span><div><b>${x.t}</b><div class="sub">${x.g}</div></div></div>`).join('')}</div><div class="sub">Приложение само расставляет приоритеты по вашим ответам. Числа считаются по вашим данным; пока их мало, показывается общий совет.</div>`}
+
+function viewBase(){xSync();const d=parse(cur),T=iso(new Date()),sun=parse(T).getDay()===0,wr=weekReport(),last=[...Array(14)].map((_,i)=>S.base[iso(addDays(d,i-13))]),lm=last.slice(-3).map(x=>x&&x.mood),off=lm.every(m=>[1,2,6,7].includes(m));
+  return `<div class="head"><div class="t"><h1>Забота о себе</h1><div class="sub">${d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</div></div></div>
+  <div class="nav"><button data-a="day" data-id="-1" class="${cur<T?'a':''}">‹ Назад</button><button data-a="day" data-id="1" class="${cur>T?'a':''}">Вперёд ›</button><button data-a="today" class="${cur===T?'a':''}">Сегодня</button></div>
+  ${dayBox()}
+  ${sun?wr:''}
+  <h2>Нейробаланс: как вы сегодня</h2>
+  ${moodPoll()}
+  <div class="sub" style="margin-top:8px">Зона баланса: 3 и 4. Высокие и низкие значения — повод присмотреться к сну, нагрузке и отдыху.</div>
+  ${moodBlock()}
+  ${off?'<div class="tip">Три дня подряд вне зоны баланса. Сделайте сегодня акцент на сне и отдыхе, а если тяжело — поговорите с близким или специалистом.</div>':''}
+  <h2>Самочувствие</h2>${wellRow()}
+  <h2>Сон</h2>${sleepBlock()}${ritualBlock()}
+  <h2>Питание</h2>${foodBlock()}
+  <h2>Активность</h2>${actBlock()}
+  <h2>Восстановление</h2>${restBlock()}
+  <h2>Стресс</h2>${qRow('stress')}
+  ${brHTML()}
+  ${careAdvice()}
+  ${careChart()}
+  ${healthLinks()}
+  ${sleepStats()}
+  <h2>Анализ и совет</h2>${careAnalysis()}
+  ${sun?'':'<h2>Недельный отчёт</h2>'+wr}
+  ${effectBlock()}`}
+
+/* ===== Планёрка ===== */
+const mNom=d=>{const s=d.toLocaleDateString('ru-RU',{month:'long'});return s[0].toUpperCase()+s.slice(1)};
+const cntMarks=(H,a,b)=>H.reduce((s,h)=>s+inR(h,a,b),0);
+function maxRun(h,a,b){let m=0,c=0;for(let d=new Date(a);d<=b;d=addDays(d,1)){if(h.days[iso(d)]){c++;if(c>m)m=c}else c=0}return m}
+function xDisc(){const td=parse(iso(new Date())),a=new Date(td.getFullYear(),td.getMonth(),1),pa=new Date(td.getFullYear(),td.getMonth()-1,1),pb=new Date(td.getFullYear(),td.getMonth(),0),cp=habPct(a,td),pp=habPct(pa,pb);
+  if(cp==null)return '<div class="pr"><div class="empty">Добавьте привычки, и здесь появится процент выполнения.</div></div>';
+  let cmp='';if(pp!=null){const d=cp-pp,mn=MON_INS[pa.getMonth()];cmp=d>0?`<div class="up">${ic('up',15)} +${d}% по сравнению с ${mn}</div>`:d<0?`<div class="dn">${ic('down',15)} ${d}% по сравнению с ${mn}</div>`:`<div class="sub">На уровне прошлого месяца</div>`}
+  return `<div class="pr disc"><div class="sub">Процент выполнения привычек</div><div class="big">${cp}%</div><div class="bar sm"><i style="width:${cp}%"></i></div>${cmp}</div>`}
+function xHidden(){const H=S.habits,td=parse(iso(new Date())),Yr=td.getFullYear(),m=td.getMonth(),a=new Date(Yr,m,1),pa=new Date(Yr,m-1,1),pe=new Date(Yr,m-1,Math.min(td.getDate(),new Date(Yr,m,0).getDate())),L=[];
+  const W=H.filter(h=>WALK_RE.test(h.name)),Sp=H.filter(h=>SPORT_RE.test(h.name)&&!WALK_RE.test(h.name));
+  if(W.length){const c=cntMarks(W,a,td),p=cntMarks(W,pa,pe);if(p>0&&c>p){const r=Math.round((c/p-1)*100);if(r>=10)L.push(['trend',`В этом месяце ты сделала на ${r}% больше прогулок, чем в прошлом (за то же число дней).`])}else if(p===0&&c>=3)L.push(['trend',`Прогулки вернулись в твою жизнь: ${c} раз в этом месяце.`])}
+  if(Sp.length&&m>0){const c=cntMarks(Sp,a,td),prev=[...Array(m)].map((_,i)=>cntMarks(Sp,new Date(Yr,i,1),new Date(Yr,i+1,0)));if(c>=3&&prev.some(x=>x>0)&&c>Math.max(...prev))L.push(['bolt','Это лучший месяц по спорту за весь год.'])}
+  let g=0;H.forEach(h=>{if(g>=2)return;const x=habAdh(h,a,td),y=habAdh(h,pa,new Date(Yr,m,0));if(x.e>=3&&y.e>=3){const px=Math.round(x.g/x.e*100),py=Math.round(y.g/y.e*100);if(px-py>=20){g++;L.push(['up',`«${esc(h.name)}»: выполнение выросло с ${py}% до ${px}%.`])}}});
+  let pd=0;for(let d=new Date(a);d<=td;d=addDays(d,1)){if(dayPct(iso(d))===100)pd++}if(pd>=3&&H.length)L.push(['check',`Дней, когда выполнены все привычки: ${pd}.`]);
+  return L.length?`<ul class="wl nb pr">${L.slice(0,5).map(([i,t])=>`<li>${ic(i,15)} <span>${t}</span></li>`).join('')}</ul>`:'<div class="pr"><div class="empty">Неочевидные победы появятся, когда накопится месяц отметок.</div></div>'}
+function xSummary(){const H=S.habits,td=parse(iso(new Date())),a=new Date(td.getFullYear(),td.getMonth(),1),R=H.map(h=>({h,r:habAdh(h,a,td)})).filter(x=>x.r.e>=2).map(x=>({h:x.h,p:x.r.g/x.r.e}));
+  if(!R.length)return '';
+  const st=R.filter(x=>x.p>=.7).sort((x,y)=>y.p-x.p).slice(0,3),wk=R.filter(x=>x.p<.4).sort((x,y)=>x.p-y.p).slice(0,3),nm=x=>'«'+esc(x.h.name)+'»',jn=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' и '+a[a.length-1];
+  const th=st.some(x=>/лечен|кож|витамин|вод|сон|таблет|уход|здоров|массаж|процедур/i.test(x.h.name))?'заботы о здоровье':st.some(x=>SPORT_RE.test(x.h.name))?'движения':st.some(x=>/чт|книг|учеб|курс|язык|изуч/i.test(x.h.name))?'развития':'ритма';
+  let t=`${mNom(td)} — месяц ${th}.`;
+  if(st.length&&wk.length)t+=` Ты стабильно выполняла ${jn(st.map(nm))}, а вот ${jn(wk.map(nm))} пока ${wk.length>1?'требуют':'требует'} внимания.`;
+  else if(st.length)t+=` Ты стабильно выполняла ${jn(st.map(nm))}. Просадок почти нет, так держать!`;
+  else if(wk.length)t+=` Пока ничего не держится стабильно, и это нормально. Начни с одной привычки: ${nm(wk[0])}.`;
+  else t+=' Привычки выполняются ровно, без громких побед и провалов.';
+  return `<h2>Итог месяца</h2><div class="rc"><div class="q" style="margin:0 0 4px">${t}</div><div class="sub">Обновляется каждый день, итоговый вариант будет в последний день месяца.</div></div>`}
+function xHist(){const td=parse(iso(new Date())),Yr=td.getFullYear(),m=td.getMonth(),yr=XT.hist==='y',H=S.habits,cur0=yr?new Date(Yr,0,1):new Date(Yr,m,1),pa=yr?new Date(Yr-1,0,1):new Date(Yr,m-1,1),pb=yr?new Date(Yr-1,11,31):new Date(Yr,m,0);
+  const calc=(a,b)=>{const hb=b>td?td:b,sp=H.filter(h=>SPORT_RE.test(h.name));let w=0;for(let s=mon(a);s<=hb;s=addDays(s,7)){const e=addDays(s,6);if(s<a||e>hb)continue;let ok=true;for(let i=0;i<7;i++){const p=dayPct(iso(addDays(s,i)));if(p==null||p<100){ok=false;break}}if(ok)w++}return{n:cntMarks(H,a,hb),sp:cntMarks(sp,a,hb),w,s:H.filter(h=>maxRun(h,a,hb)>21).length}};
+  const P=calc(pa,pb),N=calc(cur0,td),rows=[['Привычек отмечено','n'],['Тренировок','sp'],['Недель без пропусков','w'],['Привычек с серией более 21 дня','s']];
+  return `<h2>История изменений</h2><div class="chips"><button class="chip ${yr?'':'a'}" data-a="x_hist" data-id="m">Прошлый месяц</button><button class="chip ${yr?'a':''}" data-a="x_hist" data-id="y">Прошлый год</button></div>
+  <div class="pr hist"><span></span><b>${yr?'Прошлый год':'Прошлый месяц'}</b><b>Сейчас</b>${rows.map(([l,k])=>{const d=N[k]-P[k];return `<span>${l}</span><span>${P[k]}</span><b>${N[k]}${d>0?` <i class="up">${ic('up',12)}</i>`:d<0?` <i class="dn">${ic('down',12)}</i>`:''}</b>`}).join('')}</div>`}
+function xWins(){return winsHTML().replace(' 🏆','')+`<h3 class="h3">${ic('bolt',17)}Дисциплина</h3>${xDisc()}<h3 class="h3">${ic('sparkle',17)}Неочевидные победы</h3>${xHidden()}`+xSummary()+xHist()}
+
+/* ===== Канбан: сегодня ===== */
+function xKToday(){const T=iso(new Date()),it=dayItems(T),n=it.filter(t=>t.done).length;
+  return `<h2>Сегодня · ${fmt(T)}</h2>${it.length?`<div class="sub" style="margin-bottom:6px">Из календаря: выполнено ${n} из ${it.length}</div>`:''}${it.map(t=>`<div class="row ${t.done?'done':''}" style="border-left:4px solid ${SC[t.sp]||'var(--line)'}"><button class="chk" data-a="t" data-id="${t.id}" ${t.rep?`data-k="${T}"`:''} aria-label="Отметить задачу">✓</button><span class="n">${tmr(t)}${esc(t.text)}</span><button class="x" data-a="gocal" data-id="${T}" aria-label="Открыть в календаре">›</button></div>`).join('')||'<div class="empty">На сегодня в календаре задач нет.</div>'}`}
+
+/* ===== Дневник ===== */
+const NOTE_CATS=[['note','Заметки'],['insight','Инсайты'],['list','Списки'],['table','Таблицы'],['diary','Дневник']];
+const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const wcnt=t=>{const n=(t.trim().match(/\S+/g)||[]).length;return n+' '+(n%10===1&&n%100!==11?'слово':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'слова':'слов')};
+function jdForm(){const d=XT.jd;return `<div class="jf"><h3 class="h3" style="margin-top:0">${ic('pen',17)}${d.id?'Редактировать запись':'Новая запись'}</h3>
+  <div class="jrow"><input type="date" data-x="jdate" value="${d.date}" max="${iso(new Date())}" aria-label="Дата"><input type="time" data-x="jtime" value="${d.time}" aria-label="Время"></div>
+  <input data-x="jtitle" placeholder="Заголовок (необязательно)" maxlength="80" value="${esc(d.title)}" autocomplete="off">
+  <textarea class="jta" data-x="jtext" rows="8" maxlength="20000" placeholder="Как прошёл день? Что вы чувствуете, о чём думаете?">${esc(d.text)}</textarea>
+  <div class="sub" id="jcnt">${wcnt(d.text)}</div>${phThumbs(d.ph,true,'jd')}${phAddBtn('jd')}
+  <div class="nav"><button class="btn" data-a="x_j_save">Сохранить</button><button data-a="x_j_cx">Отмена</button></div></div>`}
+function jCard(e){const open=XT.jo[e.id],long=e.text.length>260,t=open||!long?e.text:e.text.slice(0,260).trim()+'…';
+  return `<div class="ncard jrc" data-jid="${e.id}"><div class="nh"><b>${parse(e.date).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'})} <span class="sub">${e.time||''}</span></b><span class="tl"><button class="ed" data-a="x_j_ed" data-id="${e.id}" aria-label="Изменить">${PEN}</button><button class="x" data-a="cd" data-k="jr" data-id="${e.id}" aria-label="Удалить">×</button></span></div>${e.title?`<div class="jt">${esc(e.title)}</div>`:''}<div class="fbk nb2">${esc(t)}</div>${long?`<button class="link2" data-a="x_j_open" data-id="${e.id}">${open?'Свернуть':'Читать полностью'}</button>`:''}${phThumbs(e.ph)}</div>`}
+function xJFilter(){const q=(XT.jq||'').trim().toLowerCase();document.querySelectorAll('.jrc').forEach(c=>{const e=S.journal.find(x=>x.id===c.dataset.jid);c.hidden=!!q&&!(e&&((e.title||'')+' '+e.text).toLowerCase().includes(q))})}
+function xDiaryView(){const T=iso(new Date()),J=[...S.journal].sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))),ds=new Set(J.map(e=>e.date));let st=0,d=ds.has(T)?new Date():addDays(new Date(),-1);while(ds.has(iso(d))){st++;d=addDays(d,-1)}
+  let lastM='',body='';J.forEach(e=>{const mk2=e.date.slice(0,7);if(mk2!==lastM){lastM=mk2;const s=parse(e.date).toLocaleDateString('ru-RU',{month:'long',year:'numeric'});body+=`<h2>${s[0].toUpperCase()+s.slice(1)}</h2>`}body+=jCard(e)});
+  return `<div class="head"><div class="t"><h1>Заметки</h1><div class="sub">Записи, списки, таблицы и дневник</div></div><button class="go2" data-a="arch">Архив</button></div>
+  <div class="chips nct">${NOTE_CATS.map(([k,n])=>`<button class="chip ${nc===k?'a':''}" data-a="nc" data-id="${k}">${n}</button>`).join('')}</div>
+  <div class="sub">Записей: ${J.length}${st?' · дней подряд: '+st:''}</div>
+  ${XT.jd?jdForm():`<button class="btn" data-a="x_j_new" style="width:100%;margin:10px 0">${ic('plus',16)} Новая запись</button>`}
+  ${J.length?`<div class="srch">${ic('search',16)}<input data-x="jsearch" placeholder="Поиск по дневнику" value="${esc(XT.jq||'')}" autocomplete="off"></div>`:''}
+  ${body||'<div class="empty">Здесь будет ваш дневник: текст и фото, дата и время. Нажмите «Новая запись».</div>'}`}
+function xJDraftSave(){try{const d=XT.jd;if(d&&!d.id&&(d.text||d.title||d.ph.length))localStorage.setItem('ritm-jd',JSON.stringify(d));else localStorage.removeItem('ritm-jd')}catch(e){}}
+
+/* ===== Архив: питание и восстановление ===== */
+function xArchive(){const T=iso(new Date()),F=S.diary.filter(e=>e.date<T).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)),by={};F.forEach(e=>{(by[e.date]=by[e.date]||[]).push(e)});
+  const food=Object.keys(by).sort().reverse().map(k=>`<div class="sub dh">${fmt(k)} ${k.slice(0,4)}</div>${by[k].map(e=>fdCard(e)).join('')}`).join('')||'<div class="empty">Записи пищевого дневника уходят сюда, когда наступает новая дата. Их можно редактировать.</div>';
+  const R=Object.entries(S.base).filter(([k,b])=>b.rest).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,60).map(([k,b])=>`<div class="pr"><div class="nh"><b>${fmt(k)} ${k.slice(0,4)}</b><button class="ed" data-a="x_rest_go" data-id="${k}" aria-label="Изменить">${PEN}</button></div><div class="sub">Восстановление ${b.rest}/5${(b.restDid||[]).length?' · '+esc(b.restDid.join(', ')):''}</div></div>`).join('')||'<div class="empty">Ответы про восстановление сохраняются здесь, их можно изменить.</div>';
+  return `<h2>Пищевой дневник</h2>${food}<h2>Восстановление</h2>${R}`}
+
+/* ===== Окна ===== */
+function fdPop(){const f=XT.fd;if(!f)return '';const need=!f.meal||!f.hunger||(f.hunger<=2&&!f.why);
+  return `<div class="ov" data-a="x_fd_cx"></div><div class="pop sm xp"><h3 class="h3" style="margin-top:0">${ic('food',17)}${f.id?'Изменить запись':'Новый приём пищи'}</h3>
+  <div class="jrow"><input type="date" data-x="fdate" value="${f.date}" max="${iso(new Date())}" aria-label="Дата"><input type="time" data-x="ftime" value="${f.time}" aria-label="Время"></div>
+  <div class="q">Приём пищи</div><div class="opts">${MEALS.map(([k,n])=>`<button class="opt ${f.meal===k?'on':''}" data-a="x_fd_m" data-id="${k}">${n}</button>`).join('')}</div>
+  <div class="q">Что ела <span class="sub">необязательно</span></div><textarea class="auto" data-x="ftext" rows="2" maxlength="500" placeholder="Например: овсянка с ягодами, кофе">${esc(f.text)}</textarea>
+  <div class="q">Насколько ты была голодна до еды?</div>
+  <div class="hg">${[1,2,3,4,5].map(i=>`<button class="hb ${f.hunger===i?'on':''}" data-a="x_fd_h" data-id="${i}">${i}</button>`).join('')}</div>
+  <div class="hgl"><span>1 — не голодна</span><span>5 — зверский голод</span></div>
+  ${f.hunger&&f.hunger<=2?`<div class="why"><div class="q">Какую задачу выполнила еда?</div><div class="opts col">${WHY.map(([k,n])=>`<button class="opt ${f.why===k?'on':''}" data-a="x_fd_w" data-id="${k}">${n}</button>`).join('')}</div></div>`:''}
+  ${phThumbs(f.ph,true,'fd')}${phAddBtn('fd')}
+  <button class="btn" data-a="x_fd_ok" style="width:100%;margin-top:12px" ${need?'disabled':''}>Сохранить</button><button data-a="x_fd_cx" style="width:100%;margin-top:6px">Отмена</button></div>`}
+function lbPop(){const l=XT.lb;if(!l)return '';return `<div class="ov lbo" data-a="x_lbx"></div><div class="lb"><button class="lbc" data-a="x_lbx" aria-label="Закрыть">×</button>${l.ids.length>1?`<button class="lbn l" data-a="x_lbg" data-id="-1" aria-label="Назад">‹</button><button class="lbn r" data-a="x_lbg" data-id="1" aria-label="Вперёд">›</button>`:''}${phImg(l.ids[l.i])}<div class="lbi">${l.i+1} / ${l.ids.length}</div></div>`}
+function xPop(){return fdPop()+lbPop()}
+function xWipePh(){const ids=new Set();(S.diary||[]).forEach(e=>(e.ph||[]).forEach(i=>ids.add(i)));(S.journal||[]).forEach(e=>(e.ph||[]).forEach(i=>ids.add(i)));ids.forEach(phDel)}
+
+/* ===== Действия ===== */
+function xAct(a,el){const T=iso(new Date()),id=el.dataset.id,base=()=>cur<=T?(S.base[cur]=S.base[cur]||{}):null,sdr=()=>{if(!XT.sd)XT.sd=sleepInit(S.base[cur]||{});return XT.sd};
+  switch(a){
+  case 'x_slot':XT.slot=id;XT.moodEd=null;break;
+  case 'x_mo_ed':XT.moodEd=XT.slot||xSlotDef();break;
+  case 'x_mo_cx':XT.moodEd=null;break;
+  case 'x_mo_clr':{const b=base();if(b){b[XT.slot||xSlotDef()]=0;b.mood=b.pm||b.am||0}XT.moodEd=null;break}
+  case 'x_sl_ed':XT.sleepEd=true;XT.sd=null;break;
+  case 'x_sl_cx':XT.sleepEd=false;XT.sd=null;break;
+  case 'x_sf':sdr().f=+id;break;
+  case 'x_sdone':{const d=XT.sd,b=base();if(!d||!b||!d.f||!d.h)return;b.sleepF=d.f;b.sleepH=d.h;b.sleepQ={...d.q};if(d.bed)b.bed=d.bed;else delete b.bed;const s=sleepCalc(b);b.sleepScore=s;b.sleep=Math.max(1,Math.min(5,Math.round(s/20)));XT.sd=null;XT.sleepEd=false;break}
+  case 'x_act':{const b=base();if(b){b.actL=+id;b.act=ACT_V[+id-1]}XT.actEd=false;break}
+  case 'x_act_ed':XT.actEd=true;break;
+  case 'x_act_cx':XT.actEd=false;break;
+  case 'x_act_cfg':XT.actCfg=!XT.actCfg;break;
+  case 'x_rest_t':{if(!XT.rs)XT.rs=[];const t=S.restOpts[+id],i=XT.rs.indexOf(t);if(i>=0)XT.rs.splice(i,1);else{if(t==='Ничего не сделала')XT.rs=[];else XT.rs=XT.rs.filter(x=>x!=='Ничего не сделала');XT.rs.push(t)}break}
+  case 'x_rest_add':{const v=((document.getElementById('rcin')||{}).value||'').trim().slice(0,40);if(!v)return;if(!S.restOpts.includes(v))S.restOpts.push(v);if(!XT.rs)XT.rs=[];if(!XT.rs.includes(v)){XT.rs=XT.rs.filter(x=>x!=='Ничего не сделала');XT.rs.push(v)}break}
+  case 'x_rest_del':{const t=S.restOpts[+id];S.restOpts.splice(+id,1);if(XT.rs)XT.rs=XT.rs.filter(x=>x!==t);break}
+  case 'x_rest_cfg':XT.restCfg=!XT.restCfg;break;
+  case 'x_rest_def':{S.restOpts=xDefRest();break}
+  case 'x_rest_ok':{const b=base();if(!b||!XT.rr)return;b.rest=XT.rr;b.restDid=[...(XT.rs||[])];XT.rr=0;XT.rs=null;XT.restEd=false;XT.restCfg=false;break}
+  case 'x_rest_ed':XT.restEd=true;XT.rs=null;XT.rr=0;break;
+  case 'x_rest_cx':XT.restEd=false;XT.rs=null;XT.rr=0;XT.restCfg=false;break;
+  case 'x_rest_go':cur=id;tab='base';arch=false;setOn=false;XT.dk=cur;XT.restEd=true;XT.rs=null;XT.rr=0;window.scrollTo(0,0);try{localStorage.setItem('ritm-tab','base')}catch(e){}break;
+  case 'x_rit_t':{const b=base();if(!b)return;b.rit=b.rit||{};const r=el.dataset.r,c=b.rit[r]=b.rit[r]||{};if(c[id])delete c[id];else c[id]=1;break}
+  case 'x_rit_ed':XT.ritEd=XT.ritEd===id?null:id;break;
+  case 'x_rit_di':{const r=S.rituals.find(x=>x.id===el.dataset.r);if(r)r.items=r.items.filter(x=>x.id!==id);break}
+  case 'x_rit_ai':{const v=((document.getElementById('ritin')||{}).value||'').trim().slice(0,60),r=S.rituals.find(x=>x.id===id);if(!v||!r)return;r.items.push({id:uid(),text:v});break}
+  case 'x_rit_dr':{if(!confirm('Удалить этот ритуал вместе со списком?'))return;S.rituals=S.rituals.filter(x=>x.id!==id);XT.ritEd=null;break}
+  case 'x_rit_newb':XT.ritNew=!XT.ritNew;break;
+  case 'x_rit_add':{const v=((document.getElementById('ritnn')||{}).value||'').trim().slice(0,40);if(!v)return;const r={id:uid(),name:v,items:[]};S.rituals.push(r);XT.ritNew=false;XT.ritEd=r.id;break}
+  case 'x_fd_new':{const h=new Date().getHours(),d=cur<=T?cur:T;XT.fd={id:null,date:d,time:hhmm(),meal:d===T?(h<11?'b':h<16?'l':h<22?'d':'s'):'',text:'',hunger:0,why:'',ph:[],newPh:[],orig:[]};break}
+  case 'x_fd_ed':{const e=S.diary.find(x=>x.id===id);if(!e)return;XT.fd={...e,ph:[...(e.ph||[])],newPh:[],orig:[...(e.ph||[])]};break}
+  case 'x_fd_cx':{if(XT.fd)(XT.fd.newPh||[]).forEach(phDel);XT.fd=null;break}
+  case 'x_fd_m':XT.fd.meal=id;break;
+  case 'x_fd_h':XT.fd.hunger=+id;if(+id>2)XT.fd.why='';break;
+  case 'x_fd_w':XT.fd.why=id;break;
+  case 'x_fd_ok':{const f=XT.fd;if(!f||!f.meal||!f.hunger||(f.hunger<=2&&!f.why))return;const e={id:f.id||uid(),date:f.date||T,time:f.time||hhmm(),meal:f.meal,text:(f.text||'').trim(),hunger:f.hunger,why:f.hunger<=2?f.why:'',ph:[...f.ph]},i=S.diary.findIndex(x=>x.id===e.id);if(i>=0)S.diary[i]=e;else S.diary.push(e);(f.orig||[]).filter(p=>!e.ph.includes(p)).forEach(phDel);XT.fd=null;toast('Запись сохранена');break}
+  case 'x_fd_arch':tab='notes';arch=true;setOn=false;window.scrollTo(0,0);break;
+  case 'x_hist':XT.hist=id;break;
+  case 'x_lb':XT.lb={ids:el.dataset.ids.split(','),i:+id};break;
+  case 'x_lbx':XT.lb=null;break;
+  case 'x_lbg':{const l=XT.lb;if(l)l.i=(l.i+(+id)+l.ids.length)%l.ids.length;break}
+  case 'x_phdel':{const d=XT[el.dataset.ctx];if(!d)return;d.ph=d.ph.filter(p=>p!==id);if((d.newPh||[]).includes(id)){d.newPh=d.newPh.filter(p=>p!==id);phDel(id)}if(el.dataset.ctx==='jd')xJDraftSave();break}
+  case 'x_j_new':XT.jd={id:null,date:T,time:hhmm(),title:'',text:'',ph:[],newPh:[],orig:[]};break;
+  case 'x_j_ed':{const e=S.journal.find(x=>x.id===id);if(!e)return;XT.jd={...e,title:e.title||'',ph:[...(e.ph||[])],newPh:[],orig:[...(e.ph||[])]};window.scrollTo(0,0);break}
+  case 'x_j_cx':{if(XT.jd)(XT.jd.newPh||[]).forEach(phDel);XT.jd=null;xJDraftSave();break}
+  case 'x_j_save':{const d=XT.jd;if(!d||(!d.text.trim()&&!d.title.trim()&&!d.ph.length)){toast('Напишите что-нибудь или добавьте фото');return}const e={id:d.id||uid(),date:d.date||T,time:d.time||hhmm(),title:d.title.trim(),text:d.text.trim(),ph:[...d.ph]},i=S.journal.findIndex(x=>x.id===e.id);if(i>=0)S.journal[i]=e;else S.journal.push(e);(d.orig||[]).filter(p=>!e.ph.includes(p)).forEach(phDel);XT.jd=null;xJDraftSave();toast('Запись сохранена');break}
+  case 'x_j_open':XT.jo[id]=!XT.jo[id];break;
+  default:return}
+  save();render()}
+
+/* ===== Ввод ===== */
+function xEnable(a,on){const b=document.querySelector('[data-a="'+a+'"]');if(b)b.disabled=!on}
+function xIn(x,s){const id=s.dataset.id;
+  switch(x){
+  case 'sh':{if(!XT.sd)XT.sd=sleepInit(S.base[cur]||{});XT.sd.h=+s.value;s.classList.remove('unset');const l=document.getElementById('shv');if(l)l.textContent=hrs(+s.value);xEnable('x_sdone',XT.sd.f&&XT.sd.h);break}
+  case 'sq':{if(!XT.sd)XT.sd=sleepInit(S.base[cur]||{});XT.sd.q[id]=s.checked;break}
+  case 'bed':{if(!XT.sd)XT.sd=sleepInit(S.base[cur]||{});XT.sd.bed=s.value;break}
+  case 'rr':{XT.rr=+s.value;s.classList.remove('unset');const w=s.parentNode.querySelector('[data-w]');if(w){w.textContent=SC5.rest[XT.rr-1];w.classList.remove('unset')}xEnable('x_rest_ok',true);break}
+  case 'acth':{S.actH=S.actH||{};S.actH[id]=s.checked;save();render();break}
+  case 'fdate':if(XT.fd)XT.fd.date=s.value;break;
+  case 'ftime':if(XT.fd)XT.fd.time=s.value;break;
+  case 'ftext':if(XT.fd)XT.fd.text=s.value;break;
+  case 'jdate':case 'jtime':case 'jtitle':case 'jtext':{const d=XT.jd;if(!d)break;d[{jdate:'date',jtime:'time',jtitle:'title',jtext:'text'}[x]]=s.value;if(x==='jtext'){const c=document.getElementById('jcnt');if(c)c.textContent=wcnt(s.value);s.style.height='auto';s.style.height=Math.min(s.scrollHeight+2,window.innerHeight*.6)+'px'}xJDraftSave();break}
+  case 'jsearch':XT.jq=s.value;xJFilter();break;
+  case 'phin':{const d=XT[s.dataset.ctx];if(!d||!s.files||!s.files.length)break;const fl=[...s.files];s.value='';phAdd(fl,d.ph,d.newPh).then(()=>{if(s.dataset.ctx==='jd')xJDraftSave()});break}
+  }}
+document.addEventListener('input',e=>{const s=e.target;if(s&&s.dataset&&s.dataset.x&&s.dataset.x!=='phin')xIn(s.dataset.x,s)});
+document.addEventListener('change',e=>{const s=e.target;if(s&&s.dataset&&s.dataset.x)xIn(s.dataset.x,s)});
+document.addEventListener('pointerup',e=>{const s=e.target;if(s&&s.dataset&&(s.dataset.x==='sh'||s.dataset.x==='rr'))xIn(s.dataset.x,s)});
+try{const dd=JSON.parse(localStorage.getItem('ritm-jd')||'null');if(dd&&dd.date&&Array.isArray(dd.ph))XT.jd=dd}catch(e){}
+
+{const _r=render;render=function(){_r();setTimeout(showHint,400)};setTimeout(showHint,2600);setTimeout(syncNow,1500);setInterval(syncNow,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()})}
 bkCheck();
 {const go=new URLSearchParams(location.search).get('go');if(go==='notes')tab='notes';else if(['today','cal','board','goals','base','stats'].includes(go))tab=go}
 render();
