@@ -473,6 +473,8 @@ body[data-off~="t_ring"] .head .ring{display:none}
 .cct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cct b{font-weight:600}.cct small{color:var(--mute);font-size:13px}
 .ccg{font-size:22px;color:var(--mute)}
 body[data-fs="1"]{zoom:1.08}body[data-fs="2"]{zoom:1.16}
+.need{outline:2px solid #c9553d;outline-offset:4px;border-radius:12px;animation:needp .5s ease-in-out 3}
+@keyframes needp{50%{outline-offset:7px}}
 </style>
 </head>
 <body>
@@ -928,6 +930,7 @@ document.addEventListener('click',e=>{
   if(a&&a.startsWith('fp')){fpAct(a,el);return}
   if(a&&a.startsWith('br')){brAct(a);return}
   if(a&&a.startsWith('ics')){icsAct(a);return}
+  if(a==='qans'&&!xQans(el))return;
   if(navigator.vibrate&&(a==='h'||a==='t'))try{navigator.vibrate(8)}catch(e){}
   if(a&&a.startsWith('x_')){xAct(a,el);return}
   if(a==='sysn'){syncNow();return}
@@ -1242,7 +1245,7 @@ function sleepBlock(){const b=S.base[cur]||{},done=b.sleepScore!=null;
   ${SL_Q.map(([k,t])=>`<label class="ck"><input type="checkbox" data-x="sq" data-id="${k}" ${d.q[k]?'checked':''}><span>${t}</span></label>`).join('')}
   <div class="q">Во сколько легла? <span class="sub">необязательно</span></div>
   <input type="time" class="tm2" data-x="bed" value="${d.bed}" aria-label="Время отбоя">
-  <button class="btn" data-a="x_sdone" style="width:100%;margin-top:10px" ${ok?'':'disabled'}>${done?'Сохранить':'Ответить'}</button>${XT.sleepEd?'<button data-a="x_sl_cx" style="width:100%;margin-top:6px">Отмена</button>':''}</div>`}
+  <button class="btn" data-a="x_sdone" style="width:100%;margin-top:10px">${done?'Сохранить':'Ответить'}</button>${XT.sleepEd?'<button data-a="x_sl_cx" style="width:100%;margin-top:6px">Отмена</button>':''}</div>`}
 
 function ritCard(r,b){const ed=XT.ritEd===r.id,ch=(b.rit&&b.rit[r.id])||{},n=r.items.filter(i=>ch[i.id]).length;
   return `<div class="lst"><h3><span>${esc(r.name)} <small class="sub">${n} из ${r.items.length}</small></span><button class="ed" data-a="x_rit_ed" data-id="${r.id}" aria-label="${ed?'Готово':'Изменить'}">${ed?ic('check',18):PEN}</button></h3>
@@ -1287,7 +1290,7 @@ function restBlock(){const b=S.base[cur]||{},done=!!b.rest;
   <div class="chs">${S.restOpts.map((t,i)=>`<button class="cx ${XT.rs.includes(t)?'on':''}" data-a="x_rest_t" data-id="${i}">${esc(t)}${XT.restCfg?`<span class="cxx" data-a="x_rest_del" data-id="${i}" role="button" aria-label="Удалить вариант">×</span>`:''}</button>`).join('')}</div>
   <div class="row" style="margin-top:8px"><input id="rcin" placeholder="Свой вариант" maxlength="40" autocomplete="off"><button class="btn" data-a="x_rest_add">Добавить</button></div>
   <div class="nav"><button data-a="x_rest_cfg">${XT.restCfg?'Готово':'Убрать лишнее'}</button>${XT.restCfg?'<button data-a="x_rest_def">Вернуть стандартные</button>':''}</div>
-  <button class="btn" data-a="x_rest_ok" style="width:100%" ${XT.rr?'':'disabled'}>${done?'Сохранить':'Ответить'}</button>${XT.restEd?'<button data-a="x_rest_cx" style="width:100%;margin-top:6px">Отмена</button>':''}</div>${restStats()}`}
+  <button class="btn" data-a="x_rest_ok" style="width:100%">${done?'Сохранить':'Ответить'}</button>${XT.restEd?'<button data-a="x_rest_cx" style="width:100%;margin-top:6px">Отмена</button>':''}</div>${restStats()}`}
 
 function healthLinks(){const T=iso(new Date()),days=lastDays(60).filter(k=>k<=T),sc={};days.forEach(k=>{const s=dayScore(k);if(s!=null)sc[k]=s});const L=[];
   S.habits.forEach(h=>{const sport=SPORT_RE.test(h.name),val=sport?k=>moodPct((S.base[k]||{}).mood):k=>sc[k]===undefined?null:sc[k];
@@ -1434,7 +1437,7 @@ function fdPop(){const f=XT.fd;if(!f)return '';const need=!f.meal||!f.hunger||(f
   <div class="hgl"><span>1 — не голодна</span><span>5 — зверский голод</span></div>
   ${f.hunger&&f.hunger<=2?`<div class="why"><div class="q">Какую задачу выполнила еда?</div><div class="opts col">${WHY.map(([k,n])=>`<button class="opt ${f.why===k?'on':''}" data-a="x_fd_w" data-id="${k}">${n}</button>`).join('')}</div></div>`:''}
   ${phThumbs(f.ph,true,'fd')}${phAddBtn('fd')}
-  <button class="btn" data-a="x_fd_ok" style="width:100%;margin-top:12px" ${need?'disabled':''}>Сохранить</button><button data-a="x_fd_cx" style="width:100%;margin-top:6px">Отмена</button></div>`}
+  <button class="btn" data-a="x_fd_ok" style="width:100%;margin-top:12px">Сохранить</button><button data-a="x_fd_cx" style="width:100%;margin-top:6px">Отмена</button></div>`}
 function lbPop(){const l=XT.lb;if(!l)return '';return `<div class="ov lbo" data-a="x_lbx"></div><div class="lb"><button class="lbc" data-a="x_lbx" aria-label="Закрыть">×</button>${l.ids.length>1?`<button class="lbn l" data-a="x_lbg" data-id="-1" aria-label="Назад">‹</button><button class="lbn r" data-a="x_lbg" data-id="1" aria-label="Вперёд">›</button>`:''}${phImg(l.ids[l.i])}<div class="lbi">${l.i+1} / ${l.ids.length}</div></div>`}
 function xPop(){return fdPop()+lbPop()}
 function xWipePh(){const ids=new Set();(S.diary||[]).forEach(e=>(e.ph||[]).forEach(i=>ids.add(i)));(S.journal||[]).forEach(e=>(e.ph||[]).forEach(i=>ids.add(i)));ids.forEach(phDel)}
@@ -1449,7 +1452,7 @@ function xAct(a,el){const T=iso(new Date()),id=el.dataset.id,base=()=>cur<=T?(S.
   case 'x_sl_ed':XT.sleepEd=true;XT.sd=null;break;
   case 'x_sl_cx':XT.sleepEd=false;XT.sd=null;break;
   case 'x_sf':sdr().f=+id;break;
-  case 'x_sdone':{const d=XT.sd,b=base();if(!d||!b||!d.f||!d.h)return;b.sleepF=d.f;b.sleepH=d.h;b.sleepQ={...d.q};if(d.bed)b.bed=d.bed;else delete b.bed;const s=sleepCalc(b);b.sleepScore=s;b.sleep=Math.max(1,Math.min(5,Math.round(s/20)));XT.sd=null;XT.sleepEd=false;break}
+  case 'x_sdone':{const d=XT.sd,b=base();if(!b)return;if(!d||!d.f){const f=document.querySelector('[data-a="x_sf"]');xNeed(f&&f.parentNode,'Выберите, как вы себя чувствуете после сна');return}if(!d.h){xNeed(document.querySelector('input[data-x="sh"]'),'Сдвиньте ползунок: сколько часов вы спали');return}b.sleepF=d.f;b.sleepH=d.h;b.sleepQ={...d.q};if(d.bed)b.bed=d.bed;else delete b.bed;const s=sleepCalc(b);b.sleepScore=s;b.sleep=Math.max(1,Math.min(5,Math.round(s/20)));XT.sd=null;XT.sleepEd=false;break}
   case 'x_act':{const b=base();if(b){b.actL=+id;b.act=ACT_V[+id-1]}XT.actEd=false;break}
   case 'x_act_ed':XT.actEd=true;break;
   case 'x_act_cx':XT.actEd=false;break;
@@ -1459,7 +1462,7 @@ function xAct(a,el){const T=iso(new Date()),id=el.dataset.id,base=()=>cur<=T?(S.
   case 'x_rest_del':{const t=S.restOpts[+id];S.restOpts.splice(+id,1);if(XT.rs)XT.rs=XT.rs.filter(x=>x!==t);break}
   case 'x_rest_cfg':XT.restCfg=!XT.restCfg;break;
   case 'x_rest_def':{S.restOpts=xDefRest();break}
-  case 'x_rest_ok':{const b=base();if(!b||!XT.rr)return;b.rest=XT.rr;b.restDid=[...(XT.rs||[])];XT.rr=0;XT.rs=null;XT.restEd=false;XT.restCfg=false;break}
+  case 'x_rest_ok':{const b=base();if(!b)return;if(!XT.rr){xNeed(document.querySelector('input[data-x="rr"]'),'Сначала оцените восстановление: сдвиньте ползунок');return}b.rest=XT.rr;b.restDid=[...(XT.rs||[])];XT.rr=0;XT.rs=null;XT.restEd=false;XT.restCfg=false;break}
   case 'x_rest_ed':XT.restEd=true;XT.rs=null;XT.rr=0;break;
   case 'x_rest_cx':XT.restEd=false;XT.rs=null;XT.rr=0;XT.restCfg=false;break;
   case 'x_rest_go':cur=id;tab='base';arch=false;setOn=false;XT.dk=cur;XT.restEd=true;XT.rs=null;XT.rr=0;window.scrollTo(0,0);try{localStorage.setItem('ritm-tab','base')}catch(e){}break;
@@ -1476,7 +1479,7 @@ function xAct(a,el){const T=iso(new Date()),id=el.dataset.id,base=()=>cur<=T?(S.
   case 'x_fd_m':XT.fd.meal=id;break;
   case 'x_fd_h':XT.fd.hunger=+id;if(+id>2)XT.fd.why='';break;
   case 'x_fd_w':XT.fd.why=id;break;
-  case 'x_fd_ok':{const f=XT.fd;if(!f||!f.meal||!f.hunger||(f.hunger<=2&&!f.why))return;const e={id:f.id||uid(),date:f.date||T,time:f.time||hhmm(),meal:f.meal,text:(f.text||'').trim(),hunger:f.hunger,why:f.hunger<=2?f.why:'',ph:[...f.ph]},i=S.diary.findIndex(x=>x.id===e.id);if(i>=0)S.diary[i]=e;else S.diary.push(e);(f.orig||[]).filter(p=>!e.ph.includes(p)).forEach(phDel);XT.fd=null;toast('Запись сохранена');break}
+  case 'x_fd_ok':{const f=XT.fd;if(!f)return;if(!f.meal){const m=document.querySelector('.pop [data-a="x_fd_m"]');xNeed(m&&m.parentNode,'Выберите приём пищи');return}if(!f.hunger){xNeed(document.querySelector('.pop .hg'),'Отметьте, насколько вы были голодны');return}if(f.hunger<=2&&!f.why){xNeed(document.querySelector('.pop .why'),'Выберите, какую задачу выполнила еда');return}const e={id:f.id||uid(),date:f.date||T,time:f.time||hhmm(),meal:f.meal,text:(f.text||'').trim(),hunger:f.hunger,why:f.hunger<=2?f.why:'',ph:[...f.ph]},i=S.diary.findIndex(x=>x.id===e.id);if(i>=0)S.diary[i]=e;else S.diary.push(e);(f.orig||[]).filter(p=>!e.ph.includes(p)).forEach(phDel);XT.fd=null;toast('Запись сохранена');break}
   case 'x_fd_arch':tab='notes';arch=true;setOn=false;window.scrollTo(0,0);break;
   case 'x_hist':XT.hist=id;break;
   case 'x_lb':XT.lb={ids:el.dataset.ids.split(','),i:+id};break;
@@ -1503,7 +1506,9 @@ function xAct(a,el){const T=iso(new Date()),id=el.dataset.id,base=()=>cur<=T?(S.
   save();render()}
 
 /* ===== Ввод ===== */
-function xEnable(a,on){const b=document.querySelector('[data-a="'+a+'"]');if(b)b.disabled=!on}
+function xEnable(a,on){}
+function xNeed(el,msg){toast(msg);if(!el)return;try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}el.classList.add('need');setTimeout(()=>el.classList.remove('need'),1900)}
+function xQans(el){const inp=document.querySelector('input.rng[data-k="'+el.dataset.k+'"]');if(inp&&inp.classList.contains('unset')){xNeed(inp.parentNode.querySelector('[data-w]')||inp,'Сначала выберите оценку: сдвиньте ползунок или нажмите на него');return false}return true}
 function xIn(x,s,ch){const id=s.dataset.id;
   switch(x){
   case 'ftog':{if(!ch)break;S.ui=S.ui||{};S.ui.off=S.ui.off||{};if(s.checked)delete S.ui.off[id];else S.ui.off[id]=1;save();render();break}
@@ -1522,7 +1527,7 @@ function xIn(x,s,ch){const id=s.dataset.id;
   }}
 document.addEventListener('input',e=>{const s=e.target;if(s&&s.dataset&&s.dataset.x&&s.dataset.x!=='phin')xIn(s.dataset.x,s)});
 document.addEventListener('change',e=>{const s=e.target;if(s&&s.dataset&&s.dataset.x)xIn(s.dataset.x,s,true)});
-document.addEventListener('pointerup',e=>{const s=e.target;if(s&&s.dataset&&(s.dataset.x==='sh'||s.dataset.x==='rr'))xIn(s.dataset.x,s)});
+document.addEventListener('pointerup',e=>{const s=e.target;if(s&&s.dataset&&(s.dataset.x==='sh'||s.dataset.x==='rr'))xIn(s.dataset.x,s);else if(s&&s.type==='range'&&s.max==='5'&&s.dataset.k&&s.classList.contains('unset')){s.classList.remove('unset');const w=s.parentNode.querySelector('[data-w]');if(w){w.textContent=(SC5[s.dataset.k]||SCALE)[s.value-1];w.classList.remove('unset')}const bb=s.parentNode.querySelector('.slh b');if(bb)bb.textContent=s.value+'/5'}});
 try{const dd=JSON.parse(localStorage.getItem('ritm-jd')||'null');if(dd&&dd.date&&Array.isArray(dd.ph))XT.jd=dd}catch(e){}
 
 function jumpBar(){const b=S.base[cur]||{},J=[['scale','Баланс',b.mood,'c_mood'],['heart','Самочувствие',b.well,'c_well'],['moon','Сон',b.sleepScore!=null,'c_sleep'],['food','Питание',b.food,'c_food'],['activity','Активность',b.actL,'c_act'],['leaf','Восстановление',b.rest,'c_rest'],['wind','Стресс',b.stress,'c_stress']].filter(x=>fon(x[3])),n=J.filter(x=>x[2]).length;
