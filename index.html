@@ -582,15 +582,17 @@ const gHab=g=>S.habits.filter(h=>h.goal===g.id||g.habit===h.id);
 /* привычки цели: выполнено за текущий месяц от плана на месяц */
 function gTrack(g){const H=gHab(g),now=new Date(),M=iso(now).slice(0,7),mo=now.toLocaleDateString('ru-RU',{month:'long'});
   if(!H.length)return '<div class="sub gtr">Привычек пока нет. Привязать можно в редактировании привычки, поле «Цель».</div>';
-  return `<div class="gtr"><div class="sub">Привычки цели за ${mo}</div>${H.map(h=>{let days=0;for(let d=new Date(now.getFullYear(),now.getMonth(),1);d.getMonth()===now.getMonth();d=addDays(d,1)){const k=iso(d);if((!h.start||k>=h.start)&&(!h.end||k<=h.end))days++}
-    const plan=days?Math.max(1,Math.round(pw(h)/7*days)):0,got=Object.keys(h.days).filter(k=>k.startsWith(M)).length,pc=plan?Math.min(100,Math.round(got/plan*100)):0;
-    return `<div class="gth"><div><span>${esc(h.name)}</span><b>${plan?pc+'%':'—'}</b></div><div class="bar sm" role="progressbar" aria-label="${esc(h.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div><small>${plan?`${got} из ${plan} по плану на месяц`:'в этом месяце не запланирована'}</small></div>`}).join('')}</div>`}
+  return `<div class="gtr"><div class="sub">${gHabMode(g)?'Привычки цели':'Привычки цели за '+mo}</div>${H.map(h=>{let days=0;for(let d=new Date(now.getFullYear(),now.getMonth(),1);d.getMonth()===now.getMonth();d=addDays(d,1)){const k=iso(d);if((!h.start||k>=h.start)&&(!h.end||k<=h.end))days++}
+    const plan=days?Math.max(1,Math.round(pw(h)/7*days)):0,got=Object.keys(h.days).filter(k=>k.startsWith(M)).length,term=gHabMode(g)?gPart(g,h):null,pc=term?Math.round(term.f*100):plan?Math.min(100,Math.round(got/plan*100)):0;
+    return `<div class="gth"><div><span>${esc(h.name)}</span><b>${term||plan?pc+'%':'—'}</b></div><div class="bar sm" role="progressbar" aria-label="${esc(h.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div><small>${term?`За срок цели: ${term.got} из ${term.plan}. `:''}${plan?`${term?'За месяц: ':''}${got} из ${plan}${term?'':' по плану на месяц'}`:'в этом месяце не запланирована'}</small></div>`}).join('')}</div>`}
 /* общий прогресс по задачам и/или привычкам: среднее долей выбранных источников */
 const gHabMode=g=>g.md==='habits'||g.md==='both';
-function gStat(g){const t=gTasks(g),a0=g.start||'2026-12-01',T=iso(new Date());let got=0,plan=0;
-  gHab(g).forEach(h=>{const a=h.start&&h.start>a0?h.start:a0,b=h.end&&g.end&&h.end<g.end?h.end:(g.end||T);if(b<a)return;const p=Math.max(1,Math.round(pw(h)/7*(Math.round((parse(b)-parse(a))/864e5)+1)));plan+=p;got+=Math.min(p,Object.keys(h.days).filter(k=>k>=a&&k<=b&&k<=T).length)});
-  const parts=[];if(g.md==='both'&&t.t)parts.push(t.d/t.t);if(plan)parts.push(got/plan);
-  return{t,got,plan,pct:parts.length?Math.round(parts.reduce((x,y)=>x+y,0)/parts.length*100):0}}
+function gPart(g,h){const a0=g.start||'2026-12-01',T=iso(new Date()),a=h.start&&h.start>a0?h.start:a0,b=h.end&&g.end&&h.end<g.end?h.end:(g.end||T);if(b<a)return null;
+  const plan=Math.max(1,Math.round(pw(h)/7*(Math.round((parse(b)-parse(a))/864e5)+1))),got=Math.min(plan,Object.keys(h.days).filter(k=>k>=a&&k<=b&&k<=T).length);return{got,plan,f:got/plan}}
+/* каждая задача и каждая привычка — один пункт; привычка даёт долю пункта по своему проценту выполнения */
+function gStat(g){const t=gTasks(g),H=gHab(g).map(h=>gPart(g,h)).filter(Boolean),useT=g.md==='both';
+  const n=(useT?t.t:0)+H.length,done=(useT?t.d:0)+H.reduce((a,x)=>a+x.f,0);
+  return{t,n,done,h:H.length,pct:n?Math.round(done/n*100):0}}
 const gcur=g=>{if(gHabMode(g))return gStat(g).pct;if(g.md==='tasks')return gTasks(g).d;const h=linked(g);return h?Object.keys(h.days).filter(k=>k>=g.start).length:(g.byTasks&&gTasks(g).t?gTasks(g).d:g.cur)};
 const gtar=g=>gHabMode(g)?100:g.md==='tasks'?(gTasks(g).t||1):(!g.tset&&!linked(g)&&g.byTasks&&gTasks(g).t)?gTasks(g).t:(g.target||1);
 const fmt=k=>parse(k).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
@@ -1346,7 +1348,7 @@ function goalPath(){const T=iso(new Date()),M=T.slice(0,7),all=S.tasks.concat(S.
   const cards=S.goals.filter(g=>(g.end||'').slice(0,4)===String(Y)).map(g=>{const ts=all.filter(t=>t.goal===g.id),hs=S.habits.filter(h=>h.goal===g.id||g.habit===h.id),start=g.start||APP_START,parts=[],info=[];
     if(ts.length){const done=ts.filter(t=>t.done||t.status==='done');parts.push([done.length/ts.length,done.filter(t=>(t.date||'').startsWith(M)).length/ts.length]);info.push(`задачи: ${done.length} из ${ts.length}`)}
     if(hs.length){let got=0,plan=0,mon_=0;hs.forEach(h=>{const a=h.start&&h.start>start?h.start:start,b=h.end&&h.end<g.end?h.end:g.end,p=Math.max(1,Math.round(pw(h)/7*Math.max(1,n(a,b)))),K=Object.keys(h.days).filter(k=>k>=a&&k<=T&&k<=b);plan+=p;got+=Math.min(p,K.length);mon_+=Math.min(p,K.filter(k=>k.startsWith(M)).length)});parts.push([got/plan,mon_/plan]);info.push(`привычки: ${got} из ${plan} отметок по плану`)}
-    const pct=Math.round(!g.md&&!g.tset&&parts.length?avgA(parts.map(x=>x[0]))*100:gpc(g)),gain=parts.length&&g.md!=='manual'?Math.round(avgA(parts.map(x=>x[1]))*100):0;
+    const pct=Math.round(!g.md&&!g.tset&&parts.length?gStat({...g,md:'both'}).pct:gpc(g)),gain=parts.length&&g.md!=='manual'?Math.round(avgA(parts.map(x=>x[1]))*100):0;
     return `<div class="gp"><div class="nh"><span>${esc(g.name)}</span><b>${pct}%</b></div><div class="bar sm"><i style="width:${pct}%"></i></div><div class="sub">${info.join(', ')||'задачи и привычки пока не привязаны'}${gain?`. За этот месяц +${gain}%`:''}</div></div>`});
   return `<h3 class="h3">${ic('target',17)}Движение к целям</h3><div class="pr">${cards.join('')||'<div class="empty">Добавьте цель, и здесь будет видно, насколько вы к ней приблизились.</div>'}</div>`}
 
@@ -1648,7 +1650,7 @@ function xKCols(){if(!fon('kb_cols'))return '';if(S.hints&&S.hints.kcol&&!XT.kc)
   document.addEventListener('wheel',e=>{if(!e.ctrlKey||tab!=='board')return;e.preventDefault();if(wl)return;wl=1;setTimeout(()=>wl=0,350);setZ(bz+(e.deltaY>0?1:-1));render()},{passive:false})})();
 const gStep=g=>g.target>=200?10:g.target>=40?5:1;
 function gCtl(g){const gt=gTasks(g),c=gcur(g),T=gtar(g),u=g.unit?' '+esc(g.unit):'',h=linked(g),st=gStep(g);
-  if(gHabMode(g)){const x=gStat(g),L=[];if(g.md==='both')L.push(x.t.t?`задачи: ${x.t.d} из ${x.t.t}`:'задач пока нет');L.push(x.plan?`привычки: ${x.got} из ${x.plan} отметок за срок цели`:'привычки пока не привязаны');return `<div class="sub gcap">${ic('check',13)} Считается автоматически: ${L.join(', ')}.</div>`}
+  if(gHabMode(g)){const x=gStat(g);return `<div class="sub gcap">${ic('check',13)} ${x.n?`Выполнено ${fmt1(x.done)} из ${x.n} пунктов. ${g.md==='both'?`Задачи: ${x.t.d} из ${x.t.t}, привычки: ${x.h}. `:''}Каждая ${g.md==='both'?'задача и ':''}привычка — 1 пункт, привычка засчитывается на свой процент выполнения.`:'Привяжите к цели привычки'+(g.md==='both'?' или задачи':'')+', и прогресс начнёт считаться.'}</div>`}
   if(g.md==='tasks')return `<div class="sub gcap">${ic('check',13)} ${gt.t?`Считается по задачам: выполнено ${gt.d} из ${gt.t}.`:'Задач у цели пока нет. Добавьте их на канбане и выберите эту цель.'}</div>`;
   if(h)return `<div class="sub gcap">${ic('bolt',13)} Считается автоматически по привычке «${esc(h.name)}»: ${c} из ${T}. Отмечайте её на вкладке «Сегодня».</div>`;
   if(g.byTasks&&gt.t)return `<div class="sub gcap">${ic('check',13)} Считается по связанным задачам: выполнено ${gt.d} из ${gt.t}. Отмечайте задачи на канбане.</div><button class="link2" data-a="x_gmode" data-id="${g.id}">Вести вручную</button>`;
