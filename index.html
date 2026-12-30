@@ -509,6 +509,8 @@ form[data-f="qg"] .gm,form[data-f="qg"] select{flex:1 1 100%;margin-bottom:0}.gm
 .gm7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.gm7 em{font-style:normal;font-size:11px;color:var(--mute);text-align:center}.gm7 i,.gy i{font-style:normal;background:var(--cell);border-radius:4px;box-sizing:border-box}.gm7 i{aspect-ratio:1.3;display:flex;align-items:center;justify-content:center;font-size:12px}
 .gy{display:grid;grid-template-columns:28px repeat(31,1fr);gap:1.5px;margin-bottom:3px;align-items:center}.gy em{font-style:normal;font-size:10px;color:var(--mute)}.gy i{height:13px;border-radius:2px}
 .gm7 i.on,.gy i.on{background:var(--ye);color:#222}.gm7 i.td,.gy i.td{outline:1.5px solid var(--mute)}.gm7 i.fu,.gy i.fu{opacity:.45}
+.tg-e{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.tg-e.tg-drag{z-index:5;opacity:.92;box-shadow:0 6px 18px rgba(0,0,0,.3);overflow:visible}.tg-e.tg-drag::before{content:attr(data-tm);position:absolute;left:0;bottom:100%;background:var(--ink);color:var(--surface);font-size:11px;padding:1px 5px;border-radius:4px;white-space:nowrap}.tg-col{overflow:visible}
+.tmf{display:flex;flex-wrap:wrap;gap:8px}.tmf label{flex:1 1 40%;min-width:0}.tmf input,.tmf select{width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -702,7 +704,7 @@ const edObj=()=>{if(!edt)return null;const k=edt.k;return k==='h'?S.habits.find(
 const edPop=()=>{const o=edObj();if(!o)return '';const k=edt.k,tx=k==='l'?o.title:(k==='h'||k==='g'||k==='f'||k==='gr')?o.name:o.text,cat=k==='n'?o.cat:k==='l'?(o.type==='table'?'table':'list'):'',inp='style="width:100%;margin-bottom:8px"';
   const gl=k==='t'?S.goals.filter(g=>(g.end||'').slice(0,4)===String(ty(o))):[];
   return `<div class="ov" data-a="edx"></div><form class="pop addf" data-f="ed" style="top:8%"><button type="button" class="x" data-a="edx" aria-label="Закрыть">×</button><h3>Исправить</h3><textarea class="auto" name="n" rows="${k==='n'?5:2}" maxlength="${k==='n'?3000:200}">${esc(tx)}</textarea>`
-  +(k==='t'?`<textarea class="auto" name="nt" rows="2" placeholder="Комментарий" maxlength="500">${esc(o.note||'')}</textarea><div class="q">Дедлайн</div><input type="date" name="dl" value="${o.dl||''}" ${inp}><div class="q">Относится к какой-то из целей?</div><select name="g" class="gsel"><option value="">Нет</option>${gl.map(g=>`<option value="${g.id}" ${g.id===o.goal?'selected':''}>${g.period==='year'?'Год':g.period[1]+' кв.'} · ${esc(g.name)}</option>`).join('')}</select>`:'')
+  +(k==='t'?`<textarea class="auto" name="nt" rows="2" placeholder="Комментарий" maxlength="500">${esc(o.note||'')}</textarea>${timeUI(o,inp)}<div class="q">Дедлайн</div><input type="date" name="dl" value="${o.dl||''}" ${inp}><div class="q">Относится к какой-то из целей?</div><select name="g" class="gsel"><option value="">Нет</option>${gl.map(g=>`<option value="${g.id}" ${g.id===o.goal?'selected':''}>${g.period==='year'?'Год':g.period[1]+' кв.'} · ${esc(g.name)}</option>`).join('')}</select>`:'')
   +(k==='g'?modeUI(o.md||(linked(o)?'habit':o.byTasks&&gTasks(o).t?'tasks':'manual'),gtar(o),o.unit||'',linked(o),o.id):'')
   +(k==='h'?`<div class="q">Сколько раз в неделю</div><select name="w" class="gsel">${[7,6,5,4,3,2,1].map(n=>`<option value="${n}" ${n===pw(o)?'selected':''}>${n===7?'каждый день':n+' в неделю'}</option>`).join('')}</select><div class="q">Начало</div><input type="date" name="hs" value="${o.start||''}" ${inp}><div class="q">Конец (по желанию)</div><input type="date" name="he" value="${o.end||''}" ${inp}>${goalSel(o.goal||(S.goals.find(g=>g.habit===o.id)||{}).id)}${grpFields(o.grp)}`:'')
   +(k==='l'&&o.type==='table'?`<div class="q">Названия колонок через запятую (до 5)</div><input name="nc" value="${esc(o.cols.join(', '))}" maxlength="80" ${inp}>`:'')
@@ -1149,7 +1151,7 @@ document.addEventListener('submit',e=>{
   if(f.dataset.f==='ich')expFile('lifeos-habits-reminder.ics',icsHab(v('tm')),'text/calendar');
   if(f.dataset.f==='sy'){SYNC.url=v('u').trim();SYNC.key=v('k').trim();SYNC.err='';syncSave();syncNow()}
   if(f.dataset.f==='k2')addT=false;if(f.dataset.f==='h')addH=false;if(f.dataset.f==='c2')addC=false;
-  if(f.dataset.f==='ed'&&edt){const o=edObj();if(o&&v('n')){const k=edt.k,t=v('n'),E=n=>f.elements[n];if(k==='t'){o.text=t;if(E('nt'))o.note=E('nt').value.trim();if(E('dl'))o.dl=E('dl').value;if(E('g'))o.goal=E('g').value||null;if(E('bm')&&E('bm').value!=='')askMove(o,+E('bm').value)}else if(k==='h'){o.name=t;o.perWeek=+E('w').value||7;o.start=E('hs').value;o.end=E('he').value&&E('he').value>=o.start?E('he').value:'';o.grp=grpFrom(f);setGoal(o,E('g').value)}else if(k==='g'||k==='f'||k==='gr'){o.name=t;if(k==='g'){applyMode(o,E('md').value,+E('m').value,E('u').value.trim());pickHabits(o,f)}}else if(k==='l'){o.title=t;if(o.type==='table'&&E('nc')){const c=E('nc').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,5);if(c.length){o.rows=o.rows.map(r=>c.map((_,i)=>r[i]||''));o.cols=c}}}else o.text=t;if(E('fo'))o.f=E('fo').value||null}edt=null}
+  if(f.dataset.f==='ed'&&edt){const o=edObj();if(o&&v('n')){const k=edt.k,t=v('n'),E=n=>f.elements[n];if(k==='t'){o.text=t;if(E('nt'))o.note=E('nt').value.trim();if(E('dl'))o.dl=E('dl').value;setTime(o,E);if(E('g'))o.goal=E('g').value||null;if(E('bm')&&E('bm').value!=='')askMove(o,+E('bm').value)}else if(k==='h'){o.name=t;o.perWeek=+E('w').value||7;o.start=E('hs').value;o.end=E('he').value&&E('he').value>=o.start?E('he').value:'';o.grp=grpFrom(f);setGoal(o,E('g').value)}else if(k==='g'||k==='f'||k==='gr'){o.name=t;if(k==='g'){applyMode(o,E('md').value,+E('m').value,E('u').value.trim());pickHabits(o,f)}}else if(k==='l'){o.title=t;if(o.type==='table'&&E('nc')){const c=E('nc').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,5);if(c.length){o.rows=o.rows.map(r=>c.map((_,i)=>r[i]||''));o.cols=c}}}else o.text=t;if(E('fo'))o.f=E('fo').value||null}edt=null}
   if(f.dataset.f==='pl'&&plan){const t=S.tasks.find(x=>x.id===plan.id);if(t){snap();if(!t.year)t.year=boardY;t.date=plan.d;t.time=plan.tm||'09:00';t.dur=+plan.du;t.allday=false;t.status='planned';t.done=false;if(!S.noWarn&&!S.warned[t.date]&&dayItems(t.date).length>5){S.warned[t.date]=1;loadMsg=t.date}}plan=null}
   if(f.dataset.f==='n2'&&v('n'))S.nts.push({id:uid(),cat:f.dataset.cat,text:v('n'),date:iso(new Date()),pin:false,f:nf||null});
   if(f.dataset.f==='nfd'&&v('n'))S.folders.push({id:uid(),name:v('n'),cat:nc,pin:false});
@@ -1754,6 +1756,34 @@ const APP_START='2026-12-01';
 const XWH=44,XOFF=6,hm2=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const tmin=t=>{const[h,m]=t.time.split(':').map(Number);return h*60+m};
 function xFreeSlots(k){const L=dayItems(k).filter(t=>t.time&&!t.allday).map(t=>[tmin(t),tmin(t)+(t.dur||30)]).sort((x,y)=>x[0]-y[0]),end=22*60,F=[];let c=8*60;L.forEach(([a,b])=>{if(a-c>=45)F.push([c,Math.min(a,end)]);c=Math.max(c,b)});if(end-c>=45)F.push([c,end]);return F.filter(f=>f[1]>f[0])}
+function timeUI(o,inp){const du=o.dur||60,L=[...new Set([15,30,45,60,90,120,180,240,du])].sort((a,b)=>a-b);
+  return `<div class="tmf">${o.rep?'':`<label><span class="q">Дата</span><input type="date" name="td" value="${o.date||''}" ${inp}></label>`}<label><span class="q">Время</span><input type="time" name="tt" value="${o.allday?'':o.time||''}" ${inp}></label><label><span class="q">Длительность</span><select name="tu" class="gsel">${L.map(x=>`<option value="${x}" ${x===du?'selected':''}>${du_(x)}</option>`).join('')}</select></label></div>${o.rep?'<div class="sub">Новое время применится ко всем повторам.</div>':''}`}
+const du_=m=>m<60?m+' мин':(m%60?Math.floor(m/60)+' ч '+m%60+' мин':m/60+' ч');
+function setTime(o,E){if(!E('tt'))return;const tm=E('tt').value,d=E('td')?E('td').value:o.date,oldT=o.allday?'':o.time||'',du=+E('tu').value;
+  if(E('td')&&d!==(o.date||'')){o.date=d;if(d){if(o.mo!=null)o.mo=+d.slice(5,7)-1;o.year=+d.slice(0,4)}}
+  if(tm!==oldT){if(tm){o.time=tm;o.allday=false;if(!o.date)o.date=iso(new Date())}else if(o.date){o.time='';o.allday=true}}
+  if(du!==(o.dur||60))o.dur=du;if(o.date&&o.status==='todo'&&!o.done)o.status='planned'}
+/* перетаскивание событий в дне и неделе: по вертикали меняется время (шаг 15 минут), по горизонтали день */
+let tg=null,tgT=0,tgSkip=0;
+function tgStart(){if(!tg||tg.on)return;tg.on=true;tg.el.classList.add('tg-drag');document.body.classList.add('dnd');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
+function tgDown(x,y,el,touch){const t=S.tasks.find(z=>z.id===el.dataset.id);if(!t||!t.time)return;const col=el.closest('.tg-col');tg={el,t,x,y,col,to:col,a:tmin(t),m:tmin(t),touch,on:false};if(touch){clearTimeout(tgT);tgT=setTimeout(tgStart,300)}}
+function tgMove(x,y){const max=1440-Math.max(tg.t.dur||30,15);tg.m=Math.max(0,Math.min(max,Math.round((tg.a+(y-tg.y)/XWH*60)/15)*15));
+  const cols=[...document.querySelectorAll('.tg-col')],c=tg.t.rep?tg.col:cols.find(c=>{const r=c.getBoundingClientRect();return x>=r.left&&x<r.right})||tg.to;tg.to=c;
+  const dx=c.getBoundingClientRect().left-tg.col.getBoundingClientRect().left,lab=String(Math.floor(tg.m/60)).padStart(2,'0')+':'+String(tg.m%60).padStart(2,'0');
+  tg.el.style.transform=`translate(${dx}px,${(tg.m-tg.a)/60*XWH}px)`;tg.lab=lab;tg.el.dataset.tm=lab;if(y<90)scrollBy(0,-8);else if(y>innerHeight-110)scrollBy(0,8)}
+function tgEnd(cancel){clearTimeout(tgT);const g=tg;tg=null;if(!g||!g.on)return;document.body.classList.remove('dnd');tgSkip=Date.now();
+  const s0=g.to.querySelector('.tg-s'),d=s0?s0.dataset.d:g.t.date,d0=g.col.querySelector('.tg-s').dataset.d;
+  if(!cancel&&g.lab&&(g.m!==g.a||d!==d0)){snap();g.t.time=g.lab;g.t.allday=false;if(!g.t.rep&&d!==d0){g.t.date=d;if(g.t.mo!=null)g.t.mo=+d.slice(5,7)-1;g.t.year=+d.slice(0,4)}save();toast(g.t.rep?'Время изменено для всех повторов':'Перенесено на '+fmt(d)+', '+g.lab)}
+  render()}
+const tgHit=e=>e.target.closest&&e.target.closest('.tg-e[data-id]');
+document.addEventListener('touchstart',e=>{const el=tgHit(e);if(el&&e.touches.length===1)tgDown(e.touches[0].clientX,e.touches[0].clientY,el,true)},{passive:true});
+document.addEventListener('touchmove',e=>{if(!tg||!tg.touch)return;const p=e.touches[0];if(!tg.on){if(Math.hypot(p.clientX-tg.x,p.clientY-tg.y)>10){clearTimeout(tgT);tg=null}return}e.preventDefault();tgMove(p.clientX,p.clientY)},{passive:false});
+document.addEventListener('touchend',()=>{if(tg&&tg.touch)tgEnd()});document.addEventListener('touchcancel',()=>{if(tg&&tg.touch)tgEnd(true)});
+document.addEventListener('mousedown',e=>{const el=tgHit(e);if(el&&!e.button)tgDown(e.clientX,e.clientY,el,false)});
+document.addEventListener('mousemove',e=>{if(!tg||tg.touch)return;if(!tg.on){if(Math.hypot(e.clientX-tg.x,e.clientY-tg.y)<6)return;tgStart()}tgMove(e.clientX,e.clientY)});
+document.addEventListener('mouseup',()=>{if(tg&&!tg.touch)tgEnd()});
+document.addEventListener('click',e=>{if(Date.now()-tgSkip<350){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',e=>{if(tgHit(e))e.preventDefault()});
 function xWeek(mon){return xGrid([0,1,2,3,4,5,6].map(i=>iso(addDays(mon,i))))}
 function xGrid(K){const T=iso(new Date()),items=K.map(k=>dayItems(k));
   let lo=8*60,hi=20*60;items.forEach(L=>L.forEach(t=>{if(t.time&&!t.allday){const a=tmin(t),b=Math.min(1440,a+Math.max(t.dur||30,30));lo=Math.min(lo,a);hi=Math.max(hi,b)}}));
