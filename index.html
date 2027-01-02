@@ -511,6 +511,19 @@ form[data-f="qg"] .gm,form[data-f="qg"] select{flex:1 1 100%;margin-bottom:0}.gm
 .gm7 i.on,.gy i.on{background:var(--ye);color:#222}.gm7 i.td,.gy i.td{outline:1.5px solid var(--mute)}.gm7 i.fu,.gy i.fu{opacity:.45}
 .tg-e{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.tg-e.tg-drag{z-index:5;opacity:.92;box-shadow:0 6px 18px rgba(0,0,0,.3);overflow:visible}.tg-e.tg-drag::before{content:attr(data-tm);position:absolute;left:0;bottom:100%;background:var(--ink);color:var(--surface);font-size:11px;padding:1px 5px;border-radius:4px;white-space:nowrap}.tg-col{overflow:visible}
 .tmf{display:flex;flex-wrap:wrap;gap:8px}.tmf label{flex:1 1 40%;min-width:0}.tmf input,.tmf select{width:100%;box-sizing:border-box}
+#mm{position:fixed;left:0;right:0;top:0;height:100%;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);box-sizing:border-box}
+.mm-top{display:flex;gap:8px;align-items:center;padding:8px 10px}.mm-top span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;text-align:center}.mm-top button{min-height:40px;min-width:44px;padding:4px 10px}
+.mm-stage{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.mm-world{position:absolute;left:0;top:0;transform-origin:0 0}.mm-world svg{position:absolute;overflow:visible;width:1px;height:1px}.mm-world path{fill:none;stroke-width:2}
+.mm-n{position:absolute;left:0;top:0;width:max-content;max-width:180px;box-sizing:border-box;padding:9px 12px;min-height:40px;border-radius:12px;background:var(--surface);border:2px solid var(--c);color:var(--ink);font-size:14px;line-height:1.3;overflow-wrap:anywhere;cursor:pointer}
+.mm-n.d0{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-size:17px;font-weight:700;border-radius:18px;padding:12px 18px}.mm-n.d1{font-weight:600}.mm-n.sel{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent)}.mm-n.over{box-shadow:0 0 0 5px var(--ink)}.mm-n.drag{z-index:3;opacity:.8;pointer-events:none}
+.mm-n i{font-style:normal;font-size:11px;margin-left:6px;padding:1px 6px;border-radius:9px;background:var(--cell);color:var(--ink)}
+.mm-hint{position:absolute;left:12px;right:12px;bottom:6px;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
+.mm-bot{padding:6px 8px}.mm-bot form{display:flex;gap:6px;margin:0 0 6px}.mm-bot form[hidden]{display:none}.mm-bot input{flex:1;min-width:0;font-size:16px}.mm-act{display:flex;gap:6px;min-height:58px}.mm-act button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;padding:4px 2px;min-height:58px}.mm-act b{font-size:20px;line-height:1.2}.mm-act .main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row .n[data-a="x_mopen"]{cursor:pointer;display:flex;flex-direction:column}
+#mm.typing .mm-top{order:-3}#mm.typing .mm-bot{order:-2;border-bottom:1px solid var(--line)}#mm.typing .mm-act{min-height:44px}#mm.typing .mm-act button{min-height:44px;flex-direction:row;gap:6px;font-size:13px}#mm.typing .mm-hint{display:none}
+.mm-bot textarea{flex:1;min-width:0;font-size:16px}.mm-act{flex-wrap:wrap}.mm-act>button{flex:1 1 0}.mm-sub{display:flex;gap:4px;width:100%}.mm-act button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 25%,var(--surface))}
+.mm-top button{flex:none}.mm-stage[hidden],.mm-list[hidden],.mm-back[hidden]{display:none}.mm-back{position:absolute;left:10px;top:6px;min-height:36px;font-size:13px}.mm-n u{text-decoration:none;opacity:.6}
+.mm-list{flex:1;overflow:auto;padding:4px 10px}.mm-li{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;min-height:44px;overflow-wrap:anywhere}.mm-li.sel{background:color-mix(in srgb,var(--accent) 25%,transparent)}.mm-li small{display:block;color:var(--mute);white-space:pre-wrap}.mm-copy{width:100%;margin:12px 0}
 </style>
 </head>
 <body>
@@ -745,7 +758,7 @@ function listCard(l,ed){const h=`<h3><span>${esc(l.title)}</span>${ed?tools('l',
   if(l.type==='todo')return `<div class="lst ${l.pin?'pn':''}">${h}${l.items.map(i=>ed?`<div class="row ${i.done?'done':''}"><button class="chk" data-a="lt" data-l="${l.id}" data-id="${i.id}" aria-label="Отметить">✓</button><span class="n">${esc(i.text)}</span>${EDB('li',i.id,l.id)}<button class="x" data-a="ld" data-l="${l.id}" data-id="${i.id}" aria-label="Удалить пункт">×</button></div>`:`<div class="sub">${i.done?'✓':'○'} ${esc(i.text)}</div>`).join('')||'<div class="sub">Пока пусто</div>'}${ed?`<form data-f="li" data-l="${l.id}"><input name="n" placeholder="Добавить пункт" maxlength="120" autocomplete="off"><button class="btn">Добавить</button></form>`:''}</div>`;
   return `<div class="lst ${l.pin?'pn':''}">${h}<div class="tb" style="grid-template-columns:repeat(${l.cols.length},minmax(0,1fr))${ed?' 30px':''}">${l.cols.map(c=>`<span class="th">${esc(c)}</span>`).join('')}${ed?'<span></span>':''}${l.rows.map((r,ri)=>r.map((c,ci)=>ed?`<input value="${esc(c)}" data-tc="${l.id}" data-row="${ri}" data-col="${ci}" aria-label="${esc(l.cols[ci])}" autocomplete="off">`:`<span>${esc(c)||'·'}</span>`).join('')+(ed?`<button class="x" data-a="lrd" data-l="${l.id}" data-id="${ri}" aria-label="Удалить строку">×</button>`:'')).join('')}</div>${ed?`<button class="btn" data-a="lr" data-l="${l.id}" style="width:100%;margin-top:8px">Добавить строку</button>`:''}</div>`}
 const noteCard=n=>`<div class="ncard ${n.pin?'pn':''}"><div class="nh"><b>${fmt(n.date)} ${n.date.slice(0,4)}</b>${tools('n',n.id,n.pin)}</div><div class="fbk nb2">${esc(n.text)}</div></div>`;
-function viewNotes(){const fo=null;if(nc==='diary')return xDiaryView();
+function viewNotes(){const fo=null;if(nc==='diary')return xDiaryView();if(nc==='map')return mapList(`<div class="head"><div class="t"><h1>Заметки</h1><div class="sub">Майнд-карты</div></div><button class="go2" data-a="arch">Архив</button></div><div class="chips nct">${NOTE_CATS.filter(c=>fon('n_'+c[0])).map(([k,n])=>`<button class="chip ${nc===k?'a':''}" data-a="nc" data-id="${k}">${n}</button>`).join('')}</div>`);
   const cats=NOTE_CATS.filter(c=>fon('n_'+c[0])),isT=nc==='note'||nc==='insight',srt=a=>[...a].sort((x,y)=>(y.pin?1:0)-(x.pin?1:0));
   const mine=isT?S.nts.filter(n=>n.cat===nc):S.lists.filter(l=>(nc==='list')===(l.type==='todo')),items=srt(mine),fl=[];
   const fcard=f=>`<div class="fcard ${f.pin?'pn':''}"><button class="fo" data-a="nfo" data-id="${f.id}">${FOLD}<span>${esc(f.name)}</span><small>${mine.filter(x=>x.f===f.id).length}</small></button>${tools('f',f.id,f.pin)}</div>`;
@@ -1467,6 +1480,110 @@ function goalPath(){const T=iso(new Date()),M=T.slice(0,7),all=S.tasks.concat(S.
     return `<div class="gp"><div class="nh"><span>${esc(g.name)}</span><b>${pct}%</b></div><div class="bar sm"><i style="width:${pct}%"></i></div><div class="sub">${info.join(', ')||'задачи и привычки пока не привязаны'}${gain?`. За этот месяц +${gain}%`:''}</div></div>`});
   return `<h3 class="h3">${ic('target',17)}Движение к целям</h3><div class="pr">${cards.join('')||'<div class="empty">Добавьте цель, и здесь будет видно, насколько вы к ней приблизились.</div>'}</div>`}
 
+/* ===== Майнд-карты ===== */
+const MMC=['#d99a00','#5b86c4','#5a9a6a','#c06a8c','#8a74c9','#c9704a'];
+const mCount=n=>n.c.reduce((a,x)=>a+1+mCount(x),0);
+function mapList(head){const L=[...(S.maps||[])].sort((a,b)=>b.upd-a.upd);
+  return `${head}<button class="btn" data-a="x_mnew" style="width:100%;margin:8px 0">+ Новая карта</button>${L.map(m=>`<div class="row"><span class="n" data-a="x_mopen" data-id="${m.id}"><b>${esc(m.root.t||'Без названия')}</b><span class="sub">идей: ${mCount(m.root)}, изменена ${fmt(iso(m.upd))}</span></span><button class="x" data-a="x_mdel" data-id="${m.id}" aria-label="Удалить карту">×</button></div>`).join('')||'<div class="empty">Карта помогает разложить мысли: в центре главная идея, вокруг неё ветки. Нажмите «Новая карта».</div>'}`}
+let MM=null;
+const mMap=()=>(S.maps||[]).find(m=>m.id===MM.id);
+function mFind(id,n=mMap().root,p=null,top=null){if(n.id===id)return{n,p,top};for(const c of n.c){const r=mFind(id,c,n,top||c);if(r)return r}return null}
+function mOpen(id,isNew){if(MM)mClose();const el=document.createElement('div');el.id='mm';el.setAttribute('role','dialog');el.setAttribute('aria-label','Майнд-карта');
+  el.innerHTML=`<div class="mm-top"><button data-m="close" aria-label="Назад к списку карт">‹</button><span></span><button data-m="undo" aria-label="Отменить действие">↶</button><button data-m="list" aria-label="Карта или список">☰</button><button data-m="dir" aria-label="Ветки в две стороны или вправо">⇆</button><button data-m="fit" aria-label="Показать всю карту">Всё</button></div>
+  <div class="mm-stage"><div class="mm-world"><svg></svg><div></div></div><div class="mm-hint"></div><button class="mm-back" data-m="unfocus" hidden>← Вся карта</button></div><div class="mm-list" hidden></div>
+  <div class="mm-bot"><form hidden><input maxlength="120" enterkeyhint="done" aria-label="Текст идеи" placeholder="Напишите идею"><textarea rows="3" maxlength="1000" aria-label="Заметка к идее" placeholder="Подробности, ссылки, мысли" hidden></textarea><button>Готово</button></form><div class="mm-act"></div></div>`;
+  document.body.appendChild(el);document.body.style.overflow='hidden';
+  MM={id,el,sel:isNew?mMap0(id).root.id:null,x:0,y:0,z:1,hist:[],ed:null,pt:new Map()};
+  el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();mDone()});
+  const inp=el.querySelector('input'),ta=el.querySelector('textarea');inp.addEventListener('input',e=>{e.stopPropagation();const f=MM.ed&&mFind(MM.ed);if(f){f.n.t=inp.value;mDraw();mShow(MM.ed)}});ta.addEventListener('input',e=>{e.stopPropagation();const f=MM.ed&&mFind(MM.ed);if(f)f.n.note=ta.value});
+  el.addEventListener('mousedown',e=>{if(MM.ed&&e.target.closest('.mm-bot button'))e.preventDefault()});mVV();
+  el.addEventListener('click',mClick);const st=el.querySelector('.mm-stage');
+  st.addEventListener('pointerdown',mDown);st.addEventListener('pointermove',mMove);st.addEventListener('pointerup',mUp);st.addEventListener('pointercancel',mUp);
+  st.addEventListener('wheel',e=>{e.preventDefault();mZoom(e.deltaY<0?1.1:.9,e.clientX,e.clientY)},{passive:false});
+  for(const t of ['touchstart','touchmove','touchend'])el.addEventListener(t,e=>e.stopPropagation(),{passive:true});
+  mDraw();mFit();if(isNew)mEdit(MM.sel)}
+const mMap0=id=>S.maps.find(m=>m.id===id);
+function mSnap(){MM.hist.push(JSON.stringify(mMap().root));if(MM.hist.length>60)MM.hist.shift()}
+function mSave(){mMap().upd=Date.now();save()}
+/* окно карты всегда равно видимой части экрана */
+function mVV(){const v=window.visualViewport;if(!MM||!v)return;MM.el.style.height=v.height+'px';MM.el.style.top=v.offsetTop+'px'}
+function mClose(){if(!MM)return;mDone();MM.el.remove();MM=null;document.body.style.overflow='';render()}
+function mDone(){if(!MM||!MM.ed)return;const f=mFind(MM.ed),note=MM.note;MM.ed=null;MM.note=false;MM.el.classList.remove('typing');
+  if(f){if(note){f.n.note=(f.n.note||'').trim()}else{f.n.t=f.n.t.trim();if(!f.n.t){if(f.p&&!f.n.c.length){f.p.c=f.p.c.filter(x=>x!==f.n);MM.sel=f.p.id}else f.n.t=f.p?'Идея':'Главная идея'}}}
+  const form=MM.el.querySelector('form');form.hidden=true;form.querySelector('input').blur();form.querySelector('textarea').blur();mSave();mDraw();mAuto()}
+/* пока идёт ввод, панель стоит сверху: клавиатура её не закрывает */
+function mEdit(id,note){const f=mFind(id);if(!f)return;MM.ed=MM.sel=id;MM.note=!!note;MM.panel=null;MM.el.classList.add('typing');const form=MM.el.querySelector('form'),i=form.querySelector('input'),t=form.querySelector('textarea');form.hidden=false;i.hidden=!!note;t.hidden=!note;const x=note?t:i;x.value=(note?f.n.note:f.n.t)||'';mDraw();x.focus({preventScroll:true});if(!note)x.select();mShow(id)}
+function mAdd(asChild){const f=mFind(MM.sel);if(!f)return;mDone();mSnap();const top=MM.f&&f.n.id===MM.f;if(top)asChild=true;const par=asChild||!f.p?f.n:f.p,n={id:uid(),t:'',c:[]};
+  if(par===mMap().root){const w=s=>par.c.filter(c=>c.s===s).reduce((a,c)=>a+1+mCount(c),0);n.s=w(1)<=w(-1)?1:-1}
+  par.closed=false;if(!asChild&&f.p)par.c.splice(par.c.indexOf(f.n)+1,0,n);else par.c.push(n);mEdit(n.id)}
+/* раскладка: первые ветки делятся на правую и левую стороны, дальше дерево растёт само */
+function mDraw(){const M=mMap();if(!M){mClose();return}const F=MM.f&&mFind(MM.f);if(!F)MM.f=null;const R=F?F.n:M.root;
+  MM.el.querySelector('.mm-stage').hidden=!!MM.list;MM.el.querySelector('.mm-list').hidden=!MM.list;MM.el.querySelector('.mm-back').hidden=!MM.f;
+  if(MM.list){mList(R);mBar();return}const box=MM.el.querySelector('.mm-world>div'),nodes=[];
+  (function walk(n,d,side,col,p){nodes.push({n,d,side,col,p});if(!n.closed)n.c.forEach((c,i)=>walk(c,d+1,d?side:M.right?1:R===M.root?c.s||1:i%2?-1:1,d?col:MMC[i%MMC.length],n))})(R,0,0,'var(--ink)',null);
+  box.innerHTML=nodes.map(({n,d,col})=>`<div class="mm-n d${Math.min(d,2)} ${MM.sel===n.id?'sel':''}" data-n="${n.id}" style="--c:${col}">${n.m?n.m+' ':''}${esc(n.t)||'…'}${n.note?' <u aria-label="есть заметка">≡</u>':''}${n.closed&&n.c.length?`<i>+${mCount(n)}</i>`:''}</div>`).join('');
+  const P={};nodes.forEach((o,i)=>{o.el=box.children[i];o.w=o.el.offsetWidth;o.h=o.el.offsetHeight;P[o.n.id]=o});
+  const H=n=>{const o=P[n.id];return Math.max(o.h,n.closed?0:n.c.reduce((a,c)=>a+H(c)+12,-12))};
+  const r=P[R.id];r.x=-r.w/2;r.y=-r.h/2;
+  const place=(par,kids,side)=>{let y=par.y+par.h/2-(kids.reduce((a,c)=>a+H(c)+12,-12))/2;kids.forEach(c=>{const o=P[c.id],h=H(c);o.x=side>0?par.x+par.w+34:par.x-34-o.w;o.y=y+h/2-o.h/2;y+=h+12;if(!c.closed&&c.c.length)place(o,c.c,side)})};
+  if(!R.closed)[1,-1].forEach(s=>{const K=R.c.filter(c=>P[c.id].side===s);if(K.length)place(r,K,s)});
+  let path='';nodes.forEach(o=>{o.el.style.transform=`translate(${o.x}px,${o.y}px)`;if(!o.p)return;const a=P[o.p.id],x1=o.side>0?a.x+a.w:a.x,y1=a.y+a.h/2,x2=o.side>0?o.x:o.x+o.w,y2=o.y+o.h/2,mx=(x1+x2)/2;path+=`<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" style="stroke:${o.col}"/>`});
+  MM.el.querySelector('svg').innerHTML=path;MM.P=P;mView();mBar()}
+const MMK=['⭐','❗','✅','❓','💡','🔥'];
+function mBar(){const f=MM.sel&&mFind(MM.sel),b=MM.el.querySelector('.mm-act'),hint=MM.el.querySelector('.mm-hint');
+  MM.el.querySelector('.mm-top span').textContent=(MM.f&&mFind(MM.f)?mFind(MM.f).n.t:mMap().root.t);
+  const btn=(m,i,t,cls,v)=>`<button data-m="${m}" class="${cls||''}" ${v!==undefined?`data-v="${v}"`:''}><b>${i}</b>${t}</button>`;
+  let h='';if(f){const sib=f.p&&f.n.id!==MM.f;h=btn('child','＋','Ветка','main')+(sib?btn('sib','⤵','Рядом'):'');
+    if(!MM.ed){h+=btn('edit','✎','Текст')+btn('mark','⭐','Метка',MM.panel==='mark'?'on':'')+btn('more','⋯','Ещё',MM.panel==='more'?'on':'');
+      const row=MM.panel==='mark'?MMK.map(k=>btn('set',k,'',f.n.m===k?'on':'',k)).join('')+btn('set','∅','Без','',''):
+        MM.panel==='more'?btn('note','≡','Заметка')+(f.n.c.length?btn('focus','◎','Фокус')+btn('fold',f.n.closed?'▸':'▾',f.n.closed?'Раскрыть':'Свернуть'):'')+btn('task','✓','В задачи')+(f.p?btn('del','×','Удалить'):''):'';
+      if(row)h=`<div class="mm-sub">${row}</div>`+h}}
+  b.innerHTML=h;hint.textContent=f?(f.n.note?'≡ '+f.n.note.slice(0,90):''):'Нажмите на идею. Двигайте фон, масштабируйте двумя пальцами'}
+function mList(R){const L=MM.el.querySelector('.mm-list');const rows=[];(function w(n,d){rows.push(`<button class="mm-li ${MM.sel===n.id?'sel':''}" data-m="pick" data-v="${n.id}" style="padding-left:${10+d*20}px">${d?'• ':''}${n.m?n.m+' ':''}${esc(n.t)||'…'}${n.closed&&n.c.length?` (+${mCount(n)})`:''}${n.note?`<small>${esc(n.note)}</small>`:''}</button>`);if(!n.closed)n.c.forEach(c=>w(c,d+1))})(R,0);
+  L.innerHTML=rows.join('')+'<button class="mm-copy" data-m="copy">Скопировать как текст</button>'}
+const mText=(n,d=0)=>'  '.repeat(d)+(d?'- ':'')+(n.m?n.m+' ':'')+n.t+(n.note?' ('+n.note+')':'')+'\n'+n.c.map(c=>mText(c,d+1)).join('');
+function mView(){MM.el.querySelector('.mm-world').style.transform=`translate(${MM.x}px,${MM.y}px) scale(${MM.z})`}
+function mFit(){if(MM.list)return;const s=MM.el.querySelector('.mm-stage'),L=Object.values(MM.P),x1=Math.min(...L.map(o=>o.x)),x2=Math.max(...L.map(o=>o.x+o.w)),y1=Math.min(...L.map(o=>o.y)),y2=Math.max(...L.map(o=>o.y+o.h));
+  MM.z=Math.max(.25,Math.min(1.1,(s.clientWidth-32)/(x2-x1),(s.clientHeight-70)/(y2-y1)));MM.x=s.clientWidth/2-(x1+x2)/2*MM.z;MM.y=s.clientHeight/2-(y1+y2)/2*MM.z;mView()}
+/* выбранная идея всегда остаётся на экране */
+function mShow(id){if(MM.list){const e=MM.el.querySelector('.mm-li.sel');if(e)e.scrollIntoView({block:'nearest'});return}const o=MM.P&&MM.P[id],s=MM.el.querySelector('.mm-stage');if(!o)return;if(MM.z<.8){const c=(o.x+o.w/2),d=(o.y+o.h/2);MM.z=.9;MM.x=s.clientWidth/2-c*MM.z;MM.y=s.clientHeight/2-d*MM.z}
+  /* сдвиг минимальный, чтобы соседние идеи оставались перед глазами */
+  const over=(a,b,max)=>a<12?12-a:b>max-12?max-12-b:0;MM.x+=over(MM.x+o.x*MM.z,MM.x+(o.x+o.w)*MM.z,s.clientWidth);MM.y+=over(MM.y+o.y*MM.z,MM.y+(o.y+o.h)*MM.z,MM.ed?s.clientHeight*.45:s.clientHeight-30);mView()}
+/* пока карта небольшая, после ввода она целиком остаётся на экране */
+function mAuto(){if(MM.list)return;const z=MM.z,x=MM.x,y=MM.y;mFit();if(MM.z<.75){MM.z=z;MM.x=x;MM.y=y;mView();if(MM.sel)mShow(MM.sel)}}
+function mZoom(k,cx,cy){const r=MM.el.querySelector('.mm-stage').getBoundingClientRect(),z=Math.max(.25,Math.min(2.5,MM.z*k)),f=z/MM.z;MM.x=cx-r.left-(cx-r.left-MM.x)*f;MM.y=cy-r.top-(cy-r.top-MM.y)*f;MM.z=z;mView()}
+function mDown(e){e.stopPropagation();if(e.target.closest('button'))return;const n=e.target.closest('.mm-n');try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}MM.pt.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  MM.g=MM.pt.size===1?{id:n&&n.dataset.n,x:e.clientX,y:e.clientY,moved:false}:{moved:true}}
+function mMove(e){const p=MM&&MM.pt.get(e.pointerId);if(!p)return;const g=MM.g;
+  if(MM.pt.size===2){const o=[...MM.pt].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);if(d0>0)mZoom(d1/d0,(e.clientX+o.x)/2,(e.clientY+o.y)/2);MM.x+=(e.clientX-p.x)/2;MM.y+=(e.clientY-p.y)/2;mView()}
+  else{if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<8)return;g.moved=true;const f=g.id&&mFind(g.id);
+    if(f&&f.p){const o=MM.P[g.id];o.el.classList.add('drag');o.el.style.transform=`translate(${o.x+(e.clientX-g.x)/MM.z}px,${o.y+(e.clientY-g.y)/MM.z}px)`;
+      const t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList.contains('mm-n')&&x.dataset.n!==g.id&&!mFind(x.dataset.n,f.n));MM.el.querySelectorAll('.mm-n.over').forEach(x=>x.classList.remove('over'));if(t)t.classList.add('over');g.to=t&&t.dataset.n}
+    else{MM.x+=e.clientX-p.x;MM.y+=e.clientY-p.y;mView()}}
+  p.x=e.clientX;p.y=e.clientY}
+function mUp(e){if(!MM||!MM.pt.delete(e.pointerId)||MM.pt.size)return;const g=MM.g;MM.g=null;if(!g)return;
+  if(!g.moved){MM.panel=null;if(g.id){const again=MM.sel===g.id;mDone();if(again)mEdit(g.id);else{MM.sel=g.id;mDraw()}}else{mDone();MM.sel=null;mDraw()}return}
+  if(g.id){if(g.to&&e.type==='pointerup'){const a=mFind(g.id),b=mFind(g.to);if(a&&b&&a.p&&b.n!==a.p){mSnap();a.p.c=a.p.c.filter(x=>x!==a.n);b.n.c.push(a.n);b.n.closed=false;
+        if(!b.p){const o=MM.P[a.n.id];a.n.s=a.n.s||1}else delete a.n.s;mSave()}}mDraw()}}
+function mClick(e){e.stopPropagation();const F=()=>(MM.f&&mFind(MM.f)?mFind(MM.f):mFind(mMap().root.id)).n;const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m,f=MM.sel&&mFind(MM.sel);
+  if(m==='close')return mClose();
+  if(m==='list'){mDone();MM.list=!MM.list;mDraw();return mFit()}
+  if(m==='dir'){mDone();const M=mMap();M.right=!M.right;mSave();mDraw();mFit();toast(M.right?'Ветки идут вправо':'Ветки идут в две стороны');return}
+  if(m==='unfocus'){mDone();MM.f=null;mDraw();return mFit()}
+  if(m==='pick'){mDone();if(MM.sel===b.dataset.v)return mEdit(MM.sel);MM.sel=b.dataset.v;MM.panel=null;return mDraw()}
+  if(m==='copy'){const t=mText(F());const no=()=>toast('Не получилось скопировать');try{navigator.clipboard.writeText(t).then(()=>toast('Скопировано'),no)}catch(x){no()}return}if(m==='fit'){mDone();return mFit()}
+  if(m==='undo'){mDone();const h=MM.hist.pop();if(!h){toast('Отменять нечего');return}mMap().root=JSON.parse(h);MM.sel=null;mSave();return mDraw()}
+  if(!f)return;if(m==='mark'||m==='more'){MM.panel=MM.panel===m?null:m;return mBar()}
+  if(m==='set'){mSnap();f.n.m=b.dataset.v;MM.panel=null;mSave();return mDraw()}
+  if(m==='note'){mSnap();return mEdit(MM.sel,true)}
+  if(m==='focus'){mDone();MM.f=f.n.id;f.n.closed=false;MM.panel=null;mDraw();return mFit()}
+  if(m==='child')return mAdd(true);if(m==='sib')return mAdd(false);if(m==='edit'){mSnap();return mEdit(MM.sel)}
+  mDone();if(m==='fold'){f.n.closed=!f.n.closed;mSave();mDraw()}
+  if(m==='del'){mSnap();const k=mCount(f.n);f.p.c=f.p.c.filter(x=>x!==f.n);MM.sel=f.p.id;mSave();mDraw();toast(k?'Удалена ветка целиком. Вернуть: ↶':'Удалено. Вернуть: ↶')}
+  if(m==='task'){const y=Math.max(new Date().getFullYear(),2027);S.tasks.push({id:uid(),text:f.n.t,date:'',done:false,status:'todo',year:y,note:'Из карты «'+mMap().root.t+'»'});save();toast('Добавлено в канбан, «К выполнению»')}}
+document.addEventListener('keydown',e=>{if(!MM)return;if(e.key==='Escape'){e.preventDefault();MM.ed?mDone():mClose()}else if(e.key==='Tab'&&MM.sel){e.preventDefault();mAdd(true)}else if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'&&MM.sel&&!MM.ed&&e.target.tagName!=='BUTTON'){e.preventDefault();mAdd(false)}});
+if(window.visualViewport)for(const ev of ['resize','scroll'])visualViewport.addEventListener(ev,()=>{mVV();if(MM&&MM.ed)mShow(MM.ed)});
+
 /* --- связи привычек, здоровья и сна --- */
 const nextK=k=>iso(addDays(parse(k),1)),dnW=n=>n%10===1&&n%100!==11?'день':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'дня':'дней';
 const LM=[{n:'сон в эту ночь',v:(k,T)=>k<T?sleepOf(S.base[nextK(k)]):null},{n:'самочувствие',v:k=>{const x=(S.base[k]||{}).well;return x?x*20:null}},{n:'нейробаланс',v:k=>moodPct((S.base[k]||{}).mood)},{n:'спокойствие',v:k=>{const x=(S.base[k]||{}).stress;return x?(6-x)*20:null}}];
@@ -1607,7 +1724,7 @@ function xKToday(){const T=iso(new Date()),it=dayItems(T),n=it.filter(t=>t.done)
   return `<h2>Сегодня · ${fmt(T)}</h2>${odH}${it.length?`<div class="sub" style="margin-bottom:6px">Из календаря: выполнено ${n} из ${it.length}</div>`:''}${it.slice(0,lim).map(row).join('')||'<div class="empty">На сегодня в календаре задач нет.</div>'}${it.length>4?`<button class="link2" data-a="x_kt">${XT.kt?'Свернуть':'Показать все ('+it.length+')'}</button>`:''}`}
 
 /* ===== Дневник ===== */
-const NOTE_CATS=[['note','Заметки'],['insight','Инсайты'],['list','Списки'],['table','Таблицы'],['diary','Дневник']];
+const NOTE_CATS=[['note','Заметки'],['insight','Инсайты'],['list','Списки'],['table','Таблицы'],['map','Карты'],['diary','Дневник']];
 const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const wcnt=t=>{const n=(t.trim().match(/\S+/g)||[]).length;return n+' '+(n%10===1&&n%100!==11?'слово':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'слова':'слов')};
 function jdForm(){const d=XT.jd;return `<div class="jf"><h3 class="h3" style="margin-top:0">${ic('pen',17)}${d.id?'Редактировать запись':'Новая запись'}</h3>
@@ -1703,6 +1820,9 @@ function xAct(a,el){const T=iso(new Date()),id=el.dataset.id,base=()=>cur<=T?(S.
   case 'x_jump':{if(id==='sec-an'&&!XT.an){XT.an=true;render()}const t=document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
   case 'x_gadd':cur=el.dataset.d;XT.pre={d:cur,tm:id};addC=true;break;
   case 'x_kt':XT.kt=!XT.kt;break;
+  case 'x_mnew':{const m={id:uid(),upd:Date.now(),root:{id:uid(),t:'Главная идея',c:[]}};(S.maps=S.maps||[]).push(m);mOpen(m.id,true);break}
+  case 'x_mopen':mOpen(id);break;
+  case 'x_mdel':{const m=S.maps.find(x=>x.id===id);S.maps=S.maps.filter(x=>x.id!==id);toast('Карта удалена',()=>{S.maps.push(m);save();render()});break}
   case 'x_gp':XT.gp=id;break;
   case 'x_gi':{const n=gridItems().length;XT.gi=((XT.gi||0)+ +id+n)%n;break}
   case 'x_go':seenTop();tab='stats';XT.st=id;if(id==='dyn')setTimeout(()=>{const h=[...document.querySelectorAll('h2')].find(x=>x.textContent.includes('рефлексия'));if(h)h.scrollIntoView()},60);break;
@@ -1820,7 +1940,7 @@ const FEAT=[
  {id:'board',n:'Канбан',i:'list',tab:'tab_board',items:[['kb_today','Блок «Сегодня»'],['kb_over','Просроченные задачи'],['kb_cols','Подсказка про столбцы'],['kb_goals','Кнопка «Цели года»']]},
  {id:'base',n:'Забота о себе',i:'heart',tab:'tab_base',items:[['c_day','Оценка дня сверху'],['c_jump','Полоса заполнения разделов'],['c_mood','Нейробаланс (утро и вечер)'],['c_well','Самочувствие'],['c_sleep','Сон'],['c_ritual','Ритуалы'],['c_food','Оценка питания'],['c_diary','Пищевой дневник'],['c_act','Активность'],['c_rest','Восстановление'],['c_stress','Стресс'],['c_breath','Дыхательная практика'],['c_tips','Советы дня'],['c_eff','Что даст максимальный эффект'],['c_an','Аналитика и отчёты']]},
  {id:'stats',n:'Планёрка',i:'trend',tab:'tab_stats',items:[['s_cards','Три карточки вверху'],['s_week7','График за 7 дней'],['s_heat','Отметки по дням месяца'],['s_wins','Победы месяца'],['s_disc','Дисциплина'],['s_hid','Неочевидные победы'],['s_sum','Итог месяца'],['s_hist','История изменений'],['s_more','Долгосрочные показатели и инсайты']]},
- {id:'notes',n:'Заметки',i:'book',tab:'tab_notes',items:[['n_note','Заметки'],['n_insight','Инсайты'],['n_list','Списки'],['n_table','Таблицы'],['n_diary','Дневник']]}];
+ {id:'notes',n:'Заметки',i:'book',tab:'tab_notes',items:[['n_note','Заметки'],['n_insight','Инсайты'],['n_list','Списки'],['n_table','Таблицы'],['n_map','Майнд-карты'],['n_diary','Дневник']]}];
 const FMIN=['t_ring','t_joy','t_tips','cal_free','cal_year','kb_cols','c_jump','c_ritual','c_diary','c_rest','c_breath','c_tips','c_eff','c_an','s_week7','s_heat','s_hid','s_sum','s_hist','s_more','n_insight','n_table'];
 const fsw=(k,t,dis)=>`<label class="sw ${dis?'dis':''}"><span>${t}</span><input type="checkbox" role="switch" data-x="ftog" data-id="${k}" ${fon(k)?'checked':''}><i></i></label>`;
 function xFeatSettings(){const fs=(S.ui&&S.ui.fs)||0;return `<h2>Размер текста</h2><div class="chips">${['Обычный','Крупнее','Ещё крупнее'].map((n,i)=>`<button class="chip ${fs===i?'a':''}" data-a="x_fs" data-id="${i}">${n}</button>`).join('')}</div><h2>Нужные элементы</h2><div class="sub">Выберите, что показывать в приложении. Отключённое не удаляется: данные остаются, и всё можно вернуть.</div>`+FEAT.map(g=>{const tabOff=g.tab&&!fon(g.tab),all=g.items.length+(g.tab?1:0),on=g.items.filter(x=>fon(x[0])).length+(g.tab&&fon(g.tab)?1:0);
